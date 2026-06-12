@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>混酸硝化</title>
+<style>
+@font-face{font-display:block;font-family:KaTeX_AMS;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_AMS-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_AMS-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_AMS-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Caligraphic;font-style:normal;font-weight:700;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Caligraphic-Bold.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Caligraphic-Bold.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Caligraphic-Bold.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Caligraphic;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Caligraphic-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Caligraphic-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Caligraphic-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Fraktur;font-style:normal;font-weight:700;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Fraktur-Bold.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Fraktur-Bold.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Fraktur-Bold.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Fraktur;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Fraktur-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Fraktur-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Fraktur-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:normal;font-weight:700;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Bold.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Bold.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Bold.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:italic;font-weight:700;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-BoldItalic.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-BoldItalic.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-BoldItalic.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:italic;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Italic.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Italic.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Italic.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Math;font-style:italic;font-weight:700;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Math-BoldItalic.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Math-BoldItalic.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Math-BoldItalic.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Math;font-style:italic;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Math-Italic.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Math-Italic.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Math-Italic.ttf) format("truetype")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:normal;font-weight:700;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Bold.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Bold.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Bold.ttf) format("truetype")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:italic;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Italic.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Italic.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Italic.ttf) format("truetype")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Script;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Script-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Script-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Script-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size1;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size1-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size1-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size1-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size2;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size2-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size2-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size2-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size3;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size3-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size3-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size3-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size4;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size4-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size4-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size4-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Typewriter;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Typewriter-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Typewriter-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Typewriter-Regular.ttf) format("truetype")}.katex{font:normal 1.21em KaTeX_Main,Times New Roman,serif;line-height:1.2;position:relative;text-indent:0;text-rendering:auto}.katex *{-ms-high-contrast-adjust:none!important;border-color:currentColor}.katex .katex-version:after{content:"0.16.45"}.katex .katex-mathml{clip:rect(1px,1px,1px,1px);border:0;height:1px;overflow:hidden;padding:0;position:absolute;width:1px}.katex .katex-html>.newline{display:block}.katex .base{position:relative;white-space:nowrap;width:-webkit-min-content;width:-moz-min-content;width:min-content}.katex .base,.katex .strut{display:inline-block}.katex .textbf{font-weight:700}.katex .textit{font-style:italic}.katex .textrm{font-family:KaTeX_Main}.katex .textsf{font-family:KaTeX_SansSerif}.katex .texttt{font-family:KaTeX_Typewriter}.katex .mathnormal{font-family:KaTeX_Math;font-style:italic}.katex .mathit{font-family:KaTeX_Main;font-style:italic}.katex .mathrm{font-style:normal}.katex .mathbf{font-family:KaTeX_Main;font-weight:700}.katex .boldsymbol{font-family:KaTeX_Math;font-style:italic;font-weight:700}.katex .amsrm,.katex .mathbb,.katex .textbb{font-family:KaTeX_AMS}.katex .mathcal{font-family:KaTeX_Caligraphic}.katex .mathfrak,.katex .textfrak{font-family:KaTeX_Fraktur}.katex .mathboldfrak,.katex .textboldfrak{font-family:KaTeX_Fraktur;font-weight:700}.katex .mathtt{font-family:KaTeX_Typewriter}.katex .mathscr,.katex .textscr{font-family:KaTeX_Script}.katex .mathsf,.katex .textsf{font-family:KaTeX_SansSerif}.katex .mathboldsf,.katex .textboldsf{font-family:KaTeX_SansSerif;font-weight:700}.katex .mathitsf,.katex .mathsfit,.katex .textitsf{font-family:KaTeX_SansSerif;font-style:italic}.katex .mainrm{font-family:KaTeX_Main;font-style:normal}.katex .vlist-t{border-collapse:collapse;display:inline-table;table-layout:fixed}.katex .vlist-r{display:table-row}.katex .vlist{display:table-cell;position:relative;vertical-align:bottom}.katex .vlist>span{display:block;height:0;position:relative}.katex .vlist>span>span{display:inline-block}.katex .vlist>span>.pstrut{overflow:hidden;width:0}.katex .vlist-t2{margin-right:-2px}.katex .vlist-s{display:table-cell;font-size:1px;min-width:2px;vertical-align:bottom;width:2px}.katex .vbox{align-items:baseline;display:inline-flex;flex-direction:column}.katex .hbox{width:100%}.katex .hbox,.katex .thinbox{display:inline-flex;flex-direction:row}.katex .thinbox{max-width:0;width:0}.katex .msupsub{text-align:left}.katex .mfrac>span>span{text-align:center}.katex .mfrac .frac-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .hdashline,.katex .hline,.katex .mfrac .frac-line,.katex .overline .overline-line,.katex .rule,.katex .underline .underline-line{min-height:1px}.katex .mspace{display:inline-block}.katex .smash{display:inline;line-height:0}.katex .clap,.katex .llap,.katex .rlap{position:relative;width:0}.katex .clap>.inner,.katex .llap>.inner,.katex .rlap>.inner{position:absolute}.katex .clap>.fix,.katex .llap>.fix,.katex .rlap>.fix{display:inline-block}.katex .llap>.inner{right:0}.katex .clap>.inner,.katex .rlap>.inner{left:0}.katex .clap>.inner>span{margin-left:-50%;margin-right:50%}.katex .rule{border:0 solid;display:inline-block;position:relative}.katex .hline,.katex .overline .overline-line,.katex .underline .underline-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .hdashline{border-bottom-style:dashed;display:inline-block;width:100%}.katex .sqrt>.root{margin-left:.2777777778em;margin-right:-.5555555556em}.katex .fontsize-ensurer.reset-size1.size1,.katex .sizing.reset-size1.size1{font-size:1em}.katex .fontsize-ensurer.reset-size1.size2,.katex .sizing.reset-size1.size2{font-size:1.2em}.katex .fontsize-ensurer.reset-size1.size3,.katex .sizing.reset-size1.size3{font-size:1.4em}.katex .fontsize-ensurer.reset-size1.size4,.katex .sizing.reset-size1.size4{font-size:1.6em}.katex .fontsize-ensurer.reset-size1.size5,.katex .sizing.reset-size1.size5{font-size:1.8em}.katex .fontsize-ensurer.reset-size1.size6,.katex .sizing.reset-size1.size6{font-size:2em}.katex .fontsize-ensurer.reset-size1.size7,.katex .sizing.reset-size1.size7{font-size:2.4em}.katex .fontsize-ensurer.reset-size1.size8,.katex .sizing.reset-size1.size8{font-size:2.88em}.katex .fontsize-ensurer.reset-size1.size9,.katex .sizing.reset-size1.size9{font-size:3.456em}.katex .fontsize-ensurer.reset-size1.size10,.katex .sizing.reset-size1.size10{font-size:4.148em}.katex .fontsize-ensurer.reset-size1.size11,.katex .sizing.reset-size1.size11{font-size:4.976em}.katex .fontsize-ensurer.reset-size2.size1,.katex .sizing.reset-size2.size1{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size2.size2,.katex .sizing.reset-size2.size2{font-size:1em}.katex .fontsize-ensurer.reset-size2.size3,.katex .sizing.reset-size2.size3{font-size:1.1666666667em}.katex .fontsize-ensurer.reset-size2.size4,.katex .sizing.reset-size2.size4{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size2.size5,.katex .sizing.reset-size2.size5{font-size:1.5em}.katex .fontsize-ensurer.reset-size2.size6,.katex .sizing.reset-size2.size6{font-size:1.6666666667em}.katex .fontsize-ensurer.reset-size2.size7,.katex .sizing.reset-size2.size7{font-size:2em}.katex .fontsize-ensurer.reset-size2.size8,.katex .sizing.reset-size2.size8{font-size:2.4em}.katex .fontsize-ensurer.reset-size2.size9,.katex .sizing.reset-size2.size9{font-size:2.88em}.katex .fontsize-ensurer.reset-size2.size10,.katex .sizing.reset-size2.size10{font-size:3.4566666667em}.katex .fontsize-ensurer.reset-size2.size11,.katex .sizing.reset-size2.size11{font-size:4.1466666667em}.katex .fontsize-ensurer.reset-size3.size1,.katex .sizing.reset-size3.size1{font-size:.7142857143em}.katex .fontsize-ensurer.reset-size3.size2,.katex .sizing.reset-size3.size2{font-size:.8571428571em}.katex .fontsize-ensurer.reset-size3.size3,.katex .sizing.reset-size3.size3{font-size:1em}.katex .fontsize-ensurer.reset-size3.size4,.katex .sizing.reset-size3.size4{font-size:1.1428571429em}.katex .fontsize-ensurer.reset-size3.size5,.katex .sizing.reset-size3.size5{font-size:1.2857142857em}.katex .fontsize-ensurer.reset-size3.size6,.katex .sizing.reset-size3.size6{font-size:1.4285714286em}.katex .fontsize-ensurer.reset-size3.size7,.katex .sizing.reset-size3.size7{font-size:1.7142857143em}.katex .fontsize-ensurer.reset-size3.size8,.katex .sizing.reset-size3.size8{font-size:2.0571428571em}.katex .fontsize-ensurer.reset-size3.size9,.katex .sizing.reset-size3.size9{font-size:2.4685714286em}.katex .fontsize-ensurer.reset-size3.size10,.katex .sizing.reset-size3.size10{font-size:2.9628571429em}.katex .fontsize-ensurer.reset-size3.size11,.katex .sizing.reset-size3.size11{font-size:3.5542857143em}.katex .fontsize-ensurer.reset-size4.size1,.katex .sizing.reset-size4.size1{font-size:.625em}.katex .fontsize-ensurer.reset-size4.size2,.katex .sizing.reset-size4.size2{font-size:.75em}.katex .fontsize-ensurer.reset-size4.size3,.katex .sizing.reset-size4.size3{font-size:.875em}.katex .fontsize-ensurer.reset-size4.size4,.katex .sizing.reset-size4.size4{font-size:1em}.katex .fontsize-ensurer.reset-size4.size5,.katex .sizing.reset-size4.size5{font-size:1.125em}.katex .fontsize-ensurer.reset-size4.size6,.katex .sizing.reset-size4.size6{font-size:1.25em}.katex .fontsize-ensurer.reset-size4.size7,.katex .sizing.reset-size4.size7{font-size:1.5em}.katex .fontsize-ensurer.reset-size4.size8,.katex .sizing.reset-size4.size8{font-size:1.8em}.katex .fontsize-ensurer.reset-size4.size9,.katex .sizing.reset-size4.size9{font-size:2.16em}.katex .fontsize-ensurer.reset-size4.size10,.katex .sizing.reset-size4.size10{font-size:2.5925em}.katex .fontsize-ensurer.reset-size4.size11,.katex .sizing.reset-size4.size11{font-size:3.11em}.katex .fontsize-ensurer.reset-size5.size1,.katex .sizing.reset-size5.size1{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size5.size2,.katex .sizing.reset-size5.size2{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size5.size3,.katex .sizing.reset-size5.size3{font-size:.7777777778em}.katex .fontsize-ensurer.reset-size5.size4,.katex .sizing.reset-size5.size4{font-size:.8888888889em}.katex .fontsize-ensurer.reset-size5.size5,.katex .sizing.reset-size5.size5{font-size:1em}.katex .fontsize-ensurer.reset-size5.size6,.katex .sizing.reset-size5.size6{font-size:1.1111111111em}.katex .fontsize-ensurer.reset-size5.size7,.katex .sizing.reset-size5.size7{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size5.size8,.katex .sizing.reset-size5.size8{font-size:1.6em}.katex .fontsize-ensurer.reset-size5.size9,.katex .sizing.reset-size5.size9{font-size:1.92em}.katex .fontsize-ensurer.reset-size5.size10,.katex .sizing.reset-size5.size10{font-size:2.3044444444em}.katex .fontsize-ensurer.reset-size5.size11,.katex .sizing.reset-size5.size11{font-size:2.7644444444em}.katex .fontsize-ensurer.reset-size6.size1,.katex .sizing.reset-size6.size1{font-size:.5em}.katex .fontsize-ensurer.reset-size6.size2,.katex .sizing.reset-size6.size2{font-size:.6em}.katex .fontsize-ensurer.reset-size6.size3,.katex .sizing.reset-size6.size3{font-size:.7em}.katex .fontsize-ensurer.reset-size6.size4,.katex .sizing.reset-size6.size4{font-size:.8em}.katex .fontsize-ensurer.reset-size6.size5,.katex .sizing.reset-size6.size5{font-size:.9em}.katex .fontsize-ensurer.reset-size6.size6,.katex .sizing.reset-size6.size6{font-size:1em}.katex .fontsize-ensurer.reset-size6.size7,.katex .sizing.reset-size6.size7{font-size:1.2em}.katex .fontsize-ensurer.reset-size6.size8,.katex .sizing.reset-size6.size8{font-size:1.44em}.katex .fontsize-ensurer.reset-size6.size9,.katex .sizing.reset-size6.size9{font-size:1.728em}.katex .fontsize-ensurer.reset-size6.size10,.katex .sizing.reset-size6.size10{font-size:2.074em}.katex .fontsize-ensurer.reset-size6.size11,.katex .sizing.reset-size6.size11{font-size:2.488em}.katex .fontsize-ensurer.reset-size7.size1,.katex .sizing.reset-size7.size1{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size7.size2,.katex .sizing.reset-size7.size2{font-size:.5em}.katex .fontsize-ensurer.reset-size7.size3,.katex .sizing.reset-size7.size3{font-size:.5833333333em}.katex .fontsize-ensurer.reset-size7.size4,.katex .sizing.reset-size7.size4{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size7.size5,.katex .sizing.reset-size7.size5{font-size:.75em}.katex .fontsize-ensurer.reset-size7.size6,.katex .sizing.reset-size7.size6{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size7.size7,.katex .sizing.reset-size7.size7{font-size:1em}.katex .fontsize-ensurer.reset-size7.size8,.katex .sizing.reset-size7.size8{font-size:1.2em}.katex .fontsize-ensurer.reset-size7.size9,.katex .sizing.reset-size7.size9{font-size:1.44em}.katex .fontsize-ensurer.reset-size7.size10,.katex .sizing.reset-size7.size10{font-size:1.7283333333em}.katex .fontsize-ensurer.reset-size7.size11,.katex .sizing.reset-size7.size11{font-size:2.0733333333em}.katex .fontsize-ensurer.reset-size8.size1,.katex .sizing.reset-size8.size1{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size8.size2,.katex .sizing.reset-size8.size2{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size8.size3,.katex .sizing.reset-size8.size3{font-size:.4861111111em}.katex .fontsize-ensurer.reset-size8.size4,.katex .sizing.reset-size8.size4{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size8.size5,.katex .sizing.reset-size8.size5{font-size:.625em}.katex .fontsize-ensurer.reset-size8.size6,.katex .sizing.reset-size8.size6{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size8.size7,.katex .sizing.reset-size8.size7{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size8.size8,.katex .sizing.reset-size8.size8{font-size:1em}.katex .fontsize-ensurer.reset-size8.size9,.katex .sizing.reset-size8.size9{font-size:1.2em}.katex .fontsize-ensurer.reset-size8.size10,.katex .sizing.reset-size8.size10{font-size:1.4402777778em}.katex .fontsize-ensurer.reset-size8.size11,.katex .sizing.reset-size8.size11{font-size:1.7277777778em}.katex .fontsize-ensurer.reset-size9.size1,.katex .sizing.reset-size9.size1{font-size:.2893518519em}.katex .fontsize-ensurer.reset-size9.size2,.katex .sizing.reset-size9.size2{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size9.size3,.katex .sizing.reset-size9.size3{font-size:.4050925926em}.katex .fontsize-ensurer.reset-size9.size4,.katex .sizing.reset-size9.size4{font-size:.462962963em}.katex .fontsize-ensurer.reset-size9.size5,.katex .sizing.reset-size9.size5{font-size:.5208333333em}.katex .fontsize-ensurer.reset-size9.size6,.katex .sizing.reset-size9.size6{font-size:.5787037037em}.katex .fontsize-ensurer.reset-size9.size7,.katex .sizing.reset-size9.size7{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size9.size8,.katex .sizing.reset-size9.size8{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size9.size9,.katex .sizing.reset-size9.size9{font-size:1em}.katex .fontsize-ensurer.reset-size9.size10,.katex .sizing.reset-size9.size10{font-size:1.2002314815em}.katex .fontsize-ensurer.reset-size9.size11,.katex .sizing.reset-size9.size11{font-size:1.4398148148em}.katex .fontsize-ensurer.reset-size10.size1,.katex .sizing.reset-size10.size1{font-size:.2410800386em}.katex .fontsize-ensurer.reset-size10.size2,.katex .sizing.reset-size10.size2{font-size:.2892960463em}.katex .fontsize-ensurer.reset-size10.size3,.katex .sizing.reset-size10.size3{font-size:.337512054em}.katex .fontsize-ensurer.reset-size10.size4,.katex .sizing.reset-size10.size4{font-size:.3857280617em}.katex .fontsize-ensurer.reset-size10.size5,.katex .sizing.reset-size10.size5{font-size:.4339440694em}.katex .fontsize-ensurer.reset-size10.size6,.katex .sizing.reset-size10.size6{font-size:.4821600771em}.katex .fontsize-ensurer.reset-size10.size7,.katex .sizing.reset-size10.size7{font-size:.5785920926em}.katex .fontsize-ensurer.reset-size10.size8,.katex .sizing.reset-size10.size8{font-size:.6943105111em}.katex .fontsize-ensurer.reset-size10.size9,.katex .sizing.reset-size10.size9{font-size:.8331726133em}.katex .fontsize-ensurer.reset-size10.size10,.katex .sizing.reset-size10.size10{font-size:1em}.katex .fontsize-ensurer.reset-size10.size11,.katex .sizing.reset-size10.size11{font-size:1.1996142719em}.katex .fontsize-ensurer.reset-size11.size1,.katex .sizing.reset-size11.size1{font-size:.2009646302em}.katex .fontsize-ensurer.reset-size11.size2,.katex .sizing.reset-size11.size2{font-size:.2411575563em}.katex .fontsize-ensurer.reset-size11.size3,.katex .sizing.reset-size11.size3{font-size:.2813504823em}.katex .fontsize-ensurer.reset-size11.size4,.katex .sizing.reset-size11.size4{font-size:.3215434084em}.katex .fontsize-ensurer.reset-size11.size5,.katex .sizing.reset-size11.size5{font-size:.3617363344em}.katex .fontsize-ensurer.reset-size11.size6,.katex .sizing.reset-size11.size6{font-size:.4019292605em}.katex .fontsize-ensurer.reset-size11.size7,.katex .sizing.reset-size11.size7{font-size:.4823151125em}.katex .fontsize-ensurer.reset-size11.size8,.katex .sizing.reset-size11.size8{font-size:.578778135em}.katex .fontsize-ensurer.reset-size11.size9,.katex .sizing.reset-size11.size9{font-size:.6945337621em}.katex .fontsize-ensurer.reset-size11.size10,.katex .sizing.reset-size11.size10{font-size:.8336012862em}.katex .fontsize-ensurer.reset-size11.size11,.katex .sizing.reset-size11.size11{font-size:1em}.katex .delimsizing.size1{font-family:KaTeX_Size1}.katex .delimsizing.size2{font-family:KaTeX_Size2}.katex .delimsizing.size3{font-family:KaTeX_Size3}.katex .delimsizing.size4{font-family:KaTeX_Size4}.katex .delimsizing.mult .delim-size1>span{font-family:KaTeX_Size1}.katex .delimsizing.mult .delim-size4>span{font-family:KaTeX_Size4}.katex .nulldelimiter{display:inline-block;width:.12em}.katex .delimcenter,.katex .op-symbol{position:relative}.katex .op-symbol.small-op{font-family:KaTeX_Size1}.katex .op-symbol.large-op{font-family:KaTeX_Size2}.katex .accent>.vlist-t,.katex .op-limits>.vlist-t{text-align:center}.katex .accent .accent-body{position:relative}.katex .accent .accent-body:not(.accent-full){width:0}.katex .overlay{display:block}.katex .mtable .vertical-separator{display:inline-block;min-width:1px}.katex .mtable .arraycolsep{display:inline-block}.katex .mtable .col-align-c>.vlist-t{text-align:center}.katex .mtable .col-align-l>.vlist-t{text-align:left}.katex .mtable .col-align-r>.vlist-t{text-align:right}.katex .svg-align{text-align:left}.katex svg{fill:currentColor;stroke:currentColor;display:block;height:inherit;position:absolute;width:100%}.katex svg path{stroke:none}.katex svg{fill-rule:nonzero;fill-opacity:1;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1}.katex img{border-style:none;max-height:none;max-width:none;min-height:0;min-width:0}.katex .stretchy{display:block;overflow:hidden;position:relative;width:100%}.katex .stretchy:after,.katex .stretchy:before{content:""}.katex .hide-tail{overflow:hidden;position:relative;width:100%}.katex .halfarrow-left{left:0;overflow:hidden;position:absolute;width:50.2%}.katex .halfarrow-right{overflow:hidden;position:absolute;right:0;width:50.2%}.katex .brace-left{left:0;overflow:hidden;position:absolute;width:25.1%}.katex .brace-center{left:25%;overflow:hidden;position:absolute;width:50%}.katex .brace-right{overflow:hidden;position:absolute;right:0;width:25.1%}.katex .x-arrow-pad{padding:0 .5em}.katex .cd-arrow-pad{padding:0 .55556em 0 .27778em}.katex .mover,.katex .munder,.katex .x-arrow{text-align:center}.katex .boxpad{padding:0 .3em}.katex .fbox,.katex .fcolorbox{border:.04em solid;box-sizing:border-box}.katex .cancel-pad{padding:0 .2em}.katex .cancel-lap{margin-left:-.2em;margin-right:-.2em}.katex .sout{border-bottom-style:solid;border-bottom-width:.08em}.katex .angl{border-right:.049em solid;border-top:.049em solid;box-sizing:border-box;margin-right:.03889em}.katex .anglpad{padding:0 .03889em}.katex .eqn-num:before{content:"(" counter(katexEqnNo) ")";counter-increment:katexEqnNo}.katex .mml-eqn-num:before{content:"(" counter(mmlEqnNo) ")";counter-increment:mmlEqnNo}.katex .mtr-glue{width:50%}.katex .cd-vert-arrow{display:inline-block;position:relative}.katex .cd-label-left{display:inline-block;position:absolute;right:calc(50% + .3em);text-align:left}.katex .cd-label-right{display:inline-block;left:calc(50% + .3em);position:absolute;text-align:right}.katex-display{display:block;margin:1em 0;text-align:center}.katex-display>.katex{display:block;text-align:center;white-space:nowrap}.katex-display>.katex>.katex-html{display:block;position:relative}.katex-display>.katex>.katex-html>.tag{position:absolute;right:0}.katex-display.leqno>.katex>.katex-html>.tag{left:0;right:auto}.katex-display.fleqn>.katex{padding-left:2em;text-align:left}body{counter-reset:katexEqnNo mmlEqnNo}
+
+</style>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid; break-after: avoid-page;
+  page-break-inside: avoid; break-inside: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid; break-after: avoid-page;
+  page-break-inside: avoid; break-inside: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px;
+  page-break-after: avoid; break-after: avoid-page;
+  page-break-inside: avoid; break-inside: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+  page-break-after: avoid; break-after: avoid-page;
+}
+/* 标题与紧跟其后的第一块正文捆绑：分页器不可拆开。 */
+.chapter .heading-group {
+  page-break-inside: avoid; break-inside: avoid-page;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Math (KaTeX) */
+.math-display {
+  margin: 14px 0 18px 0; text-align: center;
+  page-break-inside: avoid; break-inside: avoid-page;
+  font-size: 1.02em;
+}
+.chapter p .katex,
+.chapter li .katex { font-size: 1.02em; }
+.katex-display { margin: 0 !important; }
+.katex .math-error { background: var(--surface, #f5f1ea); color: var(--fg, #1a1815); }
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block, .math-display, .heading-group {
+    page-break-inside: avoid; break-inside: avoid-page;
+  }
+  .chapter h2, .chapter h3, .chapter h4, .chapter h5 {
+    page-break-after: avoid; break-after: avoid-page;
+  }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+  .katex, .katex .mord, .katex .mbin, .katex .mrel, .katex .mopen, .katex .mclose, .katex .mpunct, .katex .minner, .katex .mop {
+    color: black !important;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>混酸硝化</h1><p class="cover-subtitle">concept / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.7</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">解决什么问题</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">工作原理</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">关键公式/方法</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">典型应用</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">与其他概念的对比</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">常见误区</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">08</span>
+          <span class="toc-title">关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">09</span>
+          <span class="toc-title">待探讨</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">10</span>
+          <span class="toc-title">来源</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">11</span>
+          <span class="toc-title">图示</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>定义</h2>
+<p><strong>混酸硝化</strong>是指使用浓硝酸和浓硫酸按一定比例组成的混合物（称为&quot;混酸&quot;）作为硝化试剂，在芳环上引入硝基（-NO₂）的亲电取代反应方法。这是药物合成和有机化工中最重要、应用最广泛的硝化工艺之一。</p>
+<p>从化学本质上讲，混酸硝化属于<strong>亲电取代反应</strong>（Electrophilic Aromatic Substitution，简称 EAS）。与传统的单一硝酸硝化相比，混酸体系具有反应温和、选择性可控、副产物少等显著优势，因而成为工业硝化的首选方法。</p>
+<p>混酸硝化的核心在于硫酸的加入。硫酸不仅作为反应介质，更重要的是它通过强质子化作用和脱水作用，将硝酸转化为高浓度的<strong>硝酰正离子（NO₂⁺）</strong>，后者才是真正参与反应的活性物种。这一发现彻底改变了人们对硝化反应机理的认识。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>解决什么问题</h2>
+<div class="heading-group"><h3>单一硝酸硝化的困境</h3>
+<p>传统的使用单一硝酸进行硝化存在以下问题：</p></div>
+<div class="comparison"><table><thead><tr><th>问题类型</th><th>具体表现</th><th>根本原因</th></tr></thead><tbody><tr><td>活性不足</td><td>对于钝化芳环（如氯苯、硝基苯）反应不完全</td><td>硝酸本身氧化性不够强</td></tr><tr><td>副反应多</td><td>硝酸分解产生<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>等副产物</td><td>反应条件难以精确控制</td></tr><tr><td>温度难控</td><td>强放热导致温度失控风险</td><td>缺乏有效的热平衡手段</td></tr><tr><td>选择性差</td><td>经常发生过度硝化或多硝化</td><td>无法精确控制<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2663em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8115em;"><span style="top:-2.4337em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.1031em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span></span></span></span>浓度</td></tr></tbody></table></div>
+<div class="heading-group"><h3>混酸体系的优势</h3>
+<p>混酸硝化通过以下方式解决了上述问题：</p></div>
+<ol class="numbered"><li><strong>提高活性物种浓度</strong>：硫酸脱水作用使<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2663em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8115em;"><span style="top:-2.4337em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.1031em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span></span></span></span>浓度大幅提高</li><li><strong>稳定反应条件</strong>：硫酸的高比热容有助于热平衡</li><li><strong>精确控制活性</strong>：通过D.V.S.值调节反应活性</li><li><strong>扩大适用范围</strong>：实现对钝化芳环的有效硝化</li></ol>
+<div class="heading-group"><h3>核心困难</h3>
+<p>混酸硝化要解决的根本困难是：<strong>如何在温和条件下高效、可控地将硝基引入芳环，同时确保工艺安全</strong>。这涉及到反应机理的深刻理解和工艺参数的精确控制。</p></div>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>工作原理</h2>
+<div class="heading-group"><h3>反应机理详解</h3>
+<p>混酸硝化的反应机理可以分为以下几个步骤：</p></div>
+<div class="heading-group"><h4>第一步：质子化作用</h4>
+<p>硝酸分子首先被硫酸质子化：</p></div>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2564em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-2.4436em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2564em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2564em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-2.4436em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">−</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2564em;"><span></span></span></span></span></span></span></span></span></span></span></div>
+<p>这一步骤是后续反应的基础，硫酸的强酸性为质子转移提供了驱动力。</p>
+<div class="heading-group"><h4>第二步：脱水生成硝酰正离子</h4>
+<p>质子化的硝酸中间体失去水分子，形成硝酰正离子：</p></div>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2564em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-2.4436em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2564em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2564em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-2.4436em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2564em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span></span></span></span></span></div>
+<p>硫酸在此时起到<strong>脱水剂</strong>的关键作用，不断吸收反应产生的水，维持反应向右进行。</p>
+<div class="heading-group"><h4>第三步：亲电攻击</h4>
+<p>硝酰正离子（<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2663em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8115em;"><span style="top:-2.4337em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.1031em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span></span></span></span>）作为强亲电试剂，进攻芳环的π电子云：</p></div>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2564em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-2.4436em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2564em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2564em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-2.4436em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2564em;"><span></span></span></span></span></span></span><span class="mclose">]</span><span class="mord text"><span class="mord cjk_fallback">（</span><span class="mord">σ-</span><span class="mord cjk_fallback">复合物）</span></span></span></span></span></span></div>
+<p>这一步是速率决定步骤（Rate-Determining Step），σ-复合物的形成需要克服一定的能垒。</p>
+<div class="heading-group"><h4>第四步：去质子化恢复芳香性</h4>
+<p>σ-复合物失去质子，芳香性恢复，得到硝化产物：</p></div>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2564em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-2.4436em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2564em;"><span></span></span></span></span></span></span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2564em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-2.4436em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">−</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2564em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div>
+<h3>能量图示</h3>
+<div class="code-block"><pre>能量
+  ↑
+  │         [ArH-NO₂⁺]‡
+  │            ╱
+  │           ╱
+  │          ╱
+  │    NO₂⁺ + ArH
+  │        ↙
+  │       ╱  [过渡态]
+  │      ╱
+  │     ╱
+  │    ╱
+  │   ╱
+  │  ╱
+  └────────────────────→ 反应坐标
+
+图示：硝化反应势能图
+（NO₂⁺进攻形成σ-复合物为速控步）</pre></div>
+<div class="heading-group"><h3>硫酸的双重作用</h3>
+<p>硫酸在混酸硝化中同时扮演两种角色：</p></div>
+<div class="code-block"><pre>┌─────────────────────────────────────────────┐
+│                 硫酸的双重作用               │
+├────────────────────┬────────────────────────┤
+│      质子化作用      │        脱水作用         │
+├────────────────────┼────────────────────────┤
+│ 提供 H⁺ 质子        │ 吸收反应产生的水         │
+│ 促进$NO_2^+$生成        │ 推动反应向右进行          │
+│ 稳定反应体系          │ 维持高$NO_2^+$浓度          │
+└────────────────────┴────────────────────────┘</pre></div>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>关键公式/方法</h2>
+<div class="heading-group"><h3>硫酸脱水值（D.V.S.）</h3>
+<p><strong>定义公式：</strong></p></div>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">D.V.S.</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1686em;vertical-align:-0.7416em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">废酸中水量（</span><span class="mord">%</span><span class="mord cjk_fallback">）</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">废酸中硫酸含量（</span><span class="mord">%</span><span class="mord cjk_fallback">）</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7416em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p><strong>变量说明：</strong></p>
+<div class="comparison"><table><thead><tr><th>变量</th><th>含义</th><th>单位</th><th>取值范围</th></tr></thead><tbody><tr><td>D.V.S.</td><td>硫酸脱水值</td><td>无量纲</td><td>&gt; 1，通常 2-10</td></tr><tr><td>废酸中硫酸含量</td><td>反应后混酸中剩余的硫酸质量分数</td><td>%</td><td>取决于反应程度</td></tr><tr><td>废酸中水量</td><td>反应后混酸中的水质量分数</td><td>%</td><td>取决于反应程度</td></tr></tbody></table></div>
+<p><strong>物理意义：</strong></p>
+<p>D.V.S.值表征了硫酸的&quot;有效浓度&quot;——即硫酸相对于水的过剩程度。D.V.S.值越高，表示单位水量所对应的硫酸越多，硫酸的吸水能力越强，体系中<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2663em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8115em;"><span style="top:-2.4337em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.1031em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span></span></span></span>的浓度越高，硝化反应活性越强。</p>
+<p><strong>工艺指导原则：</strong></p>
+<div class="comparison"><table><thead><tr><th>D.V.S.值范围</th><th>适用场景</th><th>备注</th></tr></thead><tbody><tr><td>低值（2-4）</td><td>易硝化底物（如苯酚、苯胺）</td><td>避免过度硝化</td></tr><tr><td>中值（4-7）</td><td>普通芳烃（如苯、甲苯）</td><td>常规硝化条件</td></tr><tr><td>高值（7-10）</td><td>难硝化底物（如氯苯、硝基苯）</td><td>需要强活性</td></tr></tbody></table></div>
+<div class="heading-group"><h3>混酸配比计算</h3>
+<p>工业上混酸的典型配比为：</p></div>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6807em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0813em;">H</span><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:-0.0278em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6807em;vertical-align:-0.2501em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:-0.0813em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:-0.0278em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2501em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">30</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">50</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">70</span></span></span></span></span></div>
+<p>具体配比需要根据：</p>
+<ol class="numbered"><li>底物的反应活性</li><li>目标产物的硝化程度</li><li>D.V.S.值要求</li><li>反应温度和时间</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>典型应用</h2>
+<div class="heading-group"><h3>应用一：苯的硝化制硝基苯</h3>
+<p><strong>反应方程式：</strong></p></div>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.2503em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel x-arrow"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1003em;"><span style="top:-3.322em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight x-arrow-pad"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:-0.0813em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3173em;"><span style="top:-2.357em;margin-left:-0.0278em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span><span class="svg-align" style="top:-2.689em;"><span class="pstrut" style="height:2.7em;"></span><span class="hide-tail" style="height:0.522em;min-width:1.469em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="0.522em" viewBox="0 0 400000 522" preserveAspectRatio="xMaxYMin slice"><path d="M0 241v40h399891c-47.3 35.3-84 78-110 128
+-16.7 32-27.7 63.7-33 95 0 1.3-.2 2.7-.5 4-.3 1.3-.5 2.3-.5 3 0 7.3 6.7 11 20
+ 11 8 0 13.2-.8 15.5-2.5 2.3-1.7 4.2-5.5 5.5-11.5 2-13.3 5.7-27 11-41 14.7-44.7
+ 39-84.5 73-119.5s73.7-60.2 119-75.5c6-2 9-5.7 9-11s-3-9-9-11c-45.3-15.3-85
+-40.5-119-75.5s-58.3-74.8-73-119.5c-4.7-14-8.3-27.3-11-40-1.3-6.7-3.2-10.8-5.5
+-12.5-2.3-1.7-7.5-2.5-15.5-2.5-14 0-21 3.7-21 11 0 2 2 10.3 6 25 20.7 83.3 67
+ 151.7 139 205zm0 0v40h399900v-40z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.011em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span></span></span></span></span></div>
+<p><strong>工艺条件：</strong></p>
+<div class="comparison"><table><thead><tr><th>参数</th><th>典型值</th><th>说明</th></tr></thead><tbody><tr><td>混酸配比</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>（摩尔比）</td><td>硫酸过量</td></tr><tr><td>反应温度</td><td>50-55°C</td><td>温度过高副产物增加</td></tr><tr><td>反应时间</td><td>1-2小时</td><td>充分反应</td></tr><tr><td>D.V.S.控制</td><td>2-4</td><td>苯活性较高</td></tr></tbody></table></div>
+<p><strong>工艺流程：</strong></p>
+<div class="code-block"><pre>原料准备 → 混酸配制 → 滴加硝化 → 冷却分离 → 产物纯化
+    ↓           ↓         ↓         ↓          ↓
+  苯 + 浓酸    计算配比   控制温度   静置分层   洗涤干燥</pre></div>
+<div class="heading-group"><h3>应用二：甲苯的硝化制 TNT（前体）</h3>
+<p>甲苯的硝化是工业生产TNT（三硝基甲苯）的重要中间步骤。甲苯的甲基是邻对位定位基，使甲苯比苯更易硝化。</p></div>
+<p><strong>区域选择性：</strong></p>
+<ul><li>邻位硝化产物：约58%</li><li>对位硝化产物：约37%</li><li>间位硝化产物：约5%（极少）</li></ul>
+<p>这说明甲基是<strong>邻对位定位基</strong>，且空间位阻使对位产物比例较高。</p>
+<div class="heading-group"><h3>应用三：氯苯的硝化</h3>
+<p>氯原子是间位定位基且具有吸电子效应，使氯苯比苯更难硝化，需要更高的D.V.S.值。</p></div>
+<p><strong>工艺特点：</strong></p>
+<ul><li>D.V.S.要求：7-10（需要高活性）</li><li>反应温度：100-110°C（较高温度）</li><li>反应时间：延长（3-5小时）</li><li>主要产物：间位硝基氯苯</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>与其他概念的对比</h2>
+<h3>混酸硝化 vs 单一硝酸硝化</h3>
+<div class="comparison"><table><thead><tr><th>对比维度</th><th>混酸硝化</th><th>单一硝酸硝化</th></tr></thead><tbody><tr><td>反应活性</td><td>高（<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2663em;"></span><span class="mord"><span class="mord mathrm">N</span><span class="mord"><span class="mord mathrm">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8115em;"><span style="top:-2.4337em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">2</span></span></span><span style="top:-3.1031em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span></span></span></span></span>浓度高）</td><td>较低</td></tr><tr><td>选择性</td><td>好（可精确控制）</td><td>较差</td></tr><tr><td>安全性</td><td>较好（热平衡易控）</td><td>较差</td></tr><tr><td>适用范围</td><td>广（活化和钝化底物均可）</td><td>窄（仅活化底物）</td></tr><tr><td>废酸处理</td><td>可浓缩回用</td><td>处理困难</td></tr><tr><td>工业应用</td><td>主流方法</td><td>少见</td></tr></tbody></table></div>
+<h3>混酸硝化 vs 其他硝化方法</h3>
+<div class="comparison"><table><thead><tr><th>方法</th><th>活性物种</th><th>特点</th><th>适用场景</th></tr></thead><tbody><tr><td>混酸硝化</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2663em;"></span><span class="mord"><span class="mord mathrm">N</span><span class="mord"><span class="mord mathrm">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8115em;"><span style="top:-2.4337em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">2</span></span></span><span style="top:-3.1031em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span></span></span></span></span></td><td>温和、可控</td><td>芳环硝化（工业主流）</td></tr><tr><td>浓硝酸硝化</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2663em;"></span><span class="mord"><span class="mord mathrm">HN</span><span class="mord"><span class="mord mathrm">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8115em;"><span style="top:-2.4337em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">2</span></span></span><span style="top:-3.1031em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span><span class="mord mathrm">/N</span><span class="mord"><span class="mord mathrm">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8115em;"><span style="top:-2.4337em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">2</span></span></span><span style="top:-3.1031em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span></span></span></span></span></td><td>条件剧烈</td><td>特殊底物</td></tr><tr><td>硝酸酯硝化</td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2663em;"></span><span class="mord"><span class="mord mathrm">N</span><span class="mord"><span class="mord mathrm">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8115em;"><span style="top:-2.4337em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathrm mtight">2</span></span></span><span style="top:-3.1031em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span></span></span></span></span></td><td>温和</td><td>实验室制备</td></tr><tr><td>非传统硝化</td><td>取决于体系</td><td>绿色环保</td><td>新工艺开发</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>常见误区</h2>
+<div class="heading-group"><h3>误区一：D.V.S.越高越好</h3>
+<p><strong>错误认识：</strong> 有观点认为硝化反应应该追求尽可能高的D.V.S.值。</p></div>
+<p><strong>正确理解：</strong> D.V.S.值的选择应根据底物活性确定。对于活性较高的底物（如苯酚、苯胺），过高的D.V.S.会导致过度硝化、多硝化等副反应，甚至引发安全事故。应选择适当的D.V.S.范围以实现选择性控制。</p>
+<div class="heading-group"><h3>误区二：硝酰正离子不重要</h3>
+<p><strong>错误认识：</strong> 只需关注反应条件和原料配比，不必理解<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2663em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8115em;"><span style="top:-2.4337em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.1031em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span></span></span></span>的生成机理。</p></div>
+<p><strong>正确理解：</strong> 深刻理解<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2663em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8115em;"><span style="top:-2.4337em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.1031em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span></span></span></span>的生成机理是优化工艺、解决实际问题的关键。只有掌握了&quot;为什么需要硫酸&quot;&quot;为什么D.V.S.影响反应活性&quot;等基本问题，才能在实际生产中灵活应对各种情况。</p>
+<div class="heading-group"><h3>误区三：废酸可以直接回用</h3>
+<p><strong>错误认识：</strong> 硝化反应后的废酸经简单处理即可重新用于硝化。</p></div>
+<p><strong>正确理解：</strong> 废酸中除含有水和少量硫酸外，还可能含有未反应的硝酸、硝化产物、有机杂质等。需要经过严格的浓缩、净化处理，去除有机物后才能回用。否则会影响产品质量和工艺稳定性。</p>
+<div class="heading-group"><h3>误区四：硝化反应温度越高越好</h3>
+<p><strong>错误认识：</strong> 提高温度可以加快反应速率，缩短反应时间。</p></div>
+<p><strong>正确理解：</strong> 硝化反应是强放热反应，高温不仅增加安全风险，还可能导致过度硝化、氧化副反应增加、产物分解等问题。应根据工艺要求精确控制反应温度，通常采用滴加方式控制温升。</p>
+      </section>
+
+      <section class="chapter" id="chapter-8">
+        <div class="chapter-number">08</div>
+        <h2>关联知识</h2>
+<div class="heading-group"><h3>上位概念</h3>
+<ul><li>[[concept-process-design|工艺设计]]：混酸硝化是制药工艺设计的重要组成部分</li><li>[[concept-heat-balance|热量平衡]]：硝化反应热管理的基础理论</li></ul></div>
+<div class="heading-group"><h3>下位概念</h3>
+<ul><li>[[entity-dvs|硫酸脱水值（D.V.S.）]]：混酸硝化的关键工艺参数</li><li>[[entity-nitronium-ion|硝酰正离子（<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0778em;vertical-align:-0.2663em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8115em;"><span style="top:-2.4337em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.1031em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2663em;"><span></span></span></span></span></span></span></span></span></span>）]]：硝化反应的活性物种</li><li>[[entity-mixed-acid|混酸]]：硝化试剂的组成</li></ul></div>
+<div class="heading-group"><h3>相关概念</h3>
+<ul><li>[[concept-nitrification-safety|硝化安全]]：硝化反应的安全管理</li><li>[[concept-inorganic-reagents|无机试剂应用]]：氯磺酸、高锰酸钾等在制药中的应用</li><li>[[concept-scale-up-methods|工艺放大]]：从实验室到工业规模的技术转移</li><li>[[entity-batch-stirred-tank-reactor|间歇搅拌釜反应器]]：实验室硝化的常用反应器</li><li>[[entity-plug-flow-reactor|管式反应器]]：连续硝化工艺的可能选择</li></ul></div>
+<h3>领域关联</h3>
+<div class="code-block"><pre>┌──────────────────────────────────────────────┐
+│              化学制药工艺体系                  │
+├──────────────────────────────────────────────┤
+│                                              │
+│  ┌─────────────┐    ┌─────────────────────┐  │
+│  │  反应工程    │←──→│    混酸硝化          │  │
+│  │  基础理论    │    │    （本章主题）      │  │
+│  └─────────────┘    └─────────────────────┘  │
+│         ↓                    ↓               │
+│  ┌─────────────┐    ┌─────────────────────┐  │
+│  │  热量平衡    │    │   硝化安全管理       │  │
+│  │  设备选型    │    │   废酸处理回用       │  │
+│  └─────────────┘    └─────────────────────┘  │
+│                                              │
+└──────────────────────────────────────────────┘</pre></div>
+      </section>
+
+      <section class="chapter" id="chapter-9">
+        <div class="chapter-number">09</div>
+        <h2>待探讨</h2>
+<p>以下问题有待进一步学习或实践验证：</p>
+<ol class="numbered"><li><strong>D.V.S.值的精确优化</strong>：如何根据不同底物的 Hammett 常数建立D.V.S.预测模型？</li><li><strong>连续化工艺</strong>：连续流反应器在混酸硝化中的应用优势和技术挑战</li><li><strong>绿色硝化工艺</strong>：离子液体、无溶剂硝化等新型硝化方法的最新进展</li><li><strong>废酸回用经济性</strong>：废酸浓缩回用的能耗分析和经济效益评估</li><li><strong>硝化选择性控制</strong>：通过添加剂或催化剂提高区域选择性的方法</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-10">
+        <div class="chapter-number">10</div>
+        <h2>来源</h2>
+<p>本页面内容整理自《化学制药工艺学》第7章 硝化与混酸、无机试剂相关知识。</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+
+      <section class="chapter" id="chapter-11">
+        <div class="chapter-number">11</div>
+        <h2>图示</h2>
+<div class="code-block"><span class="code-label">MERMAID</span><pre>graph TD
+    A[混酸体系&lt;br&gt;浓硝酸 + 浓硫酸] --&gt; B[硫酸质子化硝酸]
+    B --&gt; C[失水生成]&lt;br&gt;硝酰正离子 $NO_2^+$
+    C --&gt; D[$NO_2^+$ 进攻芳环]
+    D --&gt; E[形成 σ-复合物&lt;br&gt;中间体]
+    E --&gt; F[失去质子]
+    F --&gt; G[恢复芳香性]
+    G --&gt; H[硝基苯&lt;br&gt;产物生成]
+    
+    style A fill:#e1f5fe
+    style C fill:#fff3e0
+    style H fill:#e8f5e9</pre></div>
+<div class="quote"><p>混酸硝化反应机理流程图，展示从混酸配制到硝基产物生成的完整反应路径</p></div>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>混酸硝化</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

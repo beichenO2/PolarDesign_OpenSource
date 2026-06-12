@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>非选择性NSAIDs与选择性COX-2抑制剂对比</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>非选择性NSAIDs与选择性COX-2抑制剂对比</h1><p class="cover-subtitle">comparison / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.75</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">概述</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">对比维度</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">作用机制对比</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">临床选择建议</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">交叉引用</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>概述</h2>
+<p>非甾体抗炎药（NSAIDs）通过抑制环氧化酶（COX）阻断花生四烯酸向炎症介质前列腺素的转化。COX存在两种亚型：COX-1为结构性表达，负责维持胃粘膜完整性、肾血流调节和血小板功能；COX-2为炎症诱导表达，在炎症部位高表达。根据对两种亚型的选择性不同，NSAIDs分为非选择性抑制剂和选择性COX-2抑制剂，两者在临床疗效和安全性方面存在显著差异。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>对比维度</h2>
+<div class="comparison"><table><thead><tr><th>对比维度</th><th>非选择性NSAIDs</th><th>选择性COX-2抑制剂</th></tr></thead><tbody><tr><td><strong>COX选择性</strong></td><td>同时抑制COX-1和COX-2</td><td>主要抑制COX-2，对COX-1影响较小</td></tr><tr><td><strong>代表药物</strong></td><td>阿司匹林、布洛芬、双氯芬酸钠、吲哚美辛</td><td>塞来昔布、艾瑞昔布、罗非昔布</td></tr><tr><td><strong>抗炎疗效</strong></td><td>强</td><td>适度（&quot;适度抑制&quot;理念）</td></tr><tr><td><strong>胃肠道安全性</strong></td><td>较差，可引起胃溃疡、出血</td><td>较好，减少胃粘膜损伤</td></tr><tr><td><strong>心血管风险</strong></td><td>一般人群风险较低</td><td>可能增加心血管血栓事件风险</td></tr><tr><td><strong>肾功能影响</strong></td><td>可能引起水钠潴留</td><td>可能引起肾血流改变</td></tr><tr><td><strong>临床应用</strong></td><td>风湿性关节炎、疼痛、发热</td><td>骨关节炎、类风湿关节炎</td></tr><tr><td><strong>药物命名</strong></td><td>-profen、-xicam等词尾</td><td>-coxib词尾</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>作用机制对比</h2>
+<h3>非选择性NSAIDs</h3>
+<p>非选择性NSAIDs通过竞争性或可逆性结合COX酶的活性位点，同时抑制COX-1和COX-2的活性。</p>
+<p><strong>COX-1抑制的后果：</strong></p>
+<ul><li>胃粘膜前列腺素合成减少 → 胃粘膜保护作用减弱 → 胃肠道溃疡和出血</li><li>血栓素A₂合成减少 → 血小板聚集功能改变</li><li>肾前列腺素合成减少 → 肾血流调节改变</li></ul>
+<p><strong>COX-2抑制的效应：</strong></p>
+<ul><li>炎症部位前列腺素E₂合成减少 → 抗炎、镇痛、解热作用</li><li>血管扩张减弱 → 炎症反应减轻</li></ul>
+<h3>选择性COX-2抑制剂</h3>
+<p>选择性COX-2抑制剂对COX-2的亲和力显著高于COX-1，在有效抗炎的同时减少对COX-1的抑制。</p>
+<p><strong>适度抑制理念（郭宗儒）：</strong></p>
+<ul><li>不是完全抑制COX-2，而是实现适度的酶活性抑制</li><li>平衡抗炎疗效与安全性</li><li>艾瑞昔布是我国科学家郭宗儒基于此理念研发的代表性药物</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>临床选择建议</h2>
+<h3>推荐使用非选择性NSAIDs的情况</h3>
+<ol class="numbered"><li>无胃肠道风险因素的患者</li><li>需要较强抗炎效果时</li><li>心血管疾病低风险人群</li><li>短期使用</li></ol>
+<h3>推荐使用选择性COX-2抑制剂的情况</h3>
+<ol class="numbered"><li>有胃溃疡或胃肠道出血史的患者</li><li>同时使用抗凝药物的患者</li><li>老年患者（胃肠道脆弱）</li><li>需要长期治疗的患者</li></ol>
+<h3>需谨慎或避免使用的情况</h3>
+<div class="comparison"><table><thead><tr><th>情况</th><th>非选择性NSAIDs</th><th>选择性COX-2抑制剂</th></tr></thead><tbody><tr><td>活动性消化性溃疡</td><td>禁用</td><td>慎用</td></tr><tr><td>心血管疾病高危</td><td>可用（短期低剂量）</td><td>避免使用</td></tr><tr><td>肾功能不全</td><td>慎用</td><td>慎用</td></tr><tr><td>妊娠晚期</td><td>禁用</td><td>禁用</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>交叉引用</h2>
+<ul><li>[[concept-cox-inhibition|COX抑制机制]]：NSAIDs的核心作用原理</li><li>[[concept-selective-cox2-inhibitor|选择性COX-2抑制剂]]：详细了解COX-2选择性药物</li><li>[[concept-nsaids|NSAIDs概述]]：非甾体抗炎药的完整知识</li><li>[[entity-aspirin|阿司匹林]]：非选择性NSAIDs代表药物</li><li>[[entity-ibuprofen|布洛芬]]：芳基丙酸类非选择性NSAIDs</li><li>[[entity-celecoxib|塞来昔布]]：选择性COX-2抑制剂代表</li><li>[[entity-diclofenac-sodium|双氯芬酸钠]]：国际上使用最广泛的NSAIDs</li></ul>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>非选择性NSAIDs与选择性COX-2抑制剂对比</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

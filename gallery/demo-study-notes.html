@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学习笔记 — 分布式系统核心概念</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    @page {
+      size: A4;
+      margin: 24mm 20mm;
+    }
+
+    :root {
+      --bg: #faf8f5;
+      --surface: #f4f1ec;
+      --fg: #1a1815;
+      --fg-2: #4a4640;
+      --fg-3: #8a8580;
+      --accent: #e07028;
+      --accent-muted: rgba(224, 112, 40, 0.10);
+      --success: #2d8a50;
+      --info: #3a7ab8;
+      --border: rgba(26, 24, 21, 0.08);
+      --border-2: rgba(26, 24, 21, 0.14);
+      --font-sans: 'Inter', -apple-system, system-ui, sans-serif;
+      --font-serif: 'Lora', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-sans);
+      background: #e8e6e2;
+      color: var(--fg);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+    }
+
+    @media screen {
+      .page {
+        margin: 32px auto;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        border-radius: 2px;
+        min-height: auto;
+      }
+    }
+
+    /* Cover Page */
+    .cover {
+      padding: 120px 64px 80px;
+      border-bottom: 1px solid var(--border-2);
+      page-break-after: always;
+    }
+
+    .cover-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .cover h1 {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+      color: var(--fg);
+    }
+
+    .cover-subtitle {
+      font-size: 18px;
+      color: var(--fg-2);
+      margin-bottom: 48px;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .cover-meta {
+      display: flex;
+      gap: 32px;
+      font-size: 13px;
+      color: var(--fg-3);
+    }
+
+    .cover-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cover-meta-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-3);
+    }
+
+    .cover-meta-value {
+      font-size: 14px;
+      color: var(--fg-2);
+    }
+
+    /* Table of Contents */
+    .toc {
+      padding: 48px 64px;
+      border-bottom: 1px solid var(--border);
+      page-break-after: always;
+    }
+
+    .toc h2 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .toc-list { list-style: none; }
+
+    .toc-item {
+      display: flex;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc-number {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent);
+      width: 32px;
+      flex-shrink: 0;
+    }
+
+    .toc-title {
+      flex: 1;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .toc-dots {
+      flex: 1;
+      border-bottom: 1px dotted var(--border-2);
+      margin: 0 8px;
+      min-width: 40px;
+    }
+
+    .toc-page {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--fg-3);
+    }
+
+    /* Content */
+    .content {
+      padding: 48px 64px;
+    }
+
+    .chapter {
+      margin-bottom: 48px;
+      page-break-inside: avoid;
+    }
+
+    .chapter-number {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .chapter h2 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--fg);
+    }
+
+    .chapter h3 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-top: 32px;
+      margin-bottom: 12px;
+    }
+
+    .chapter p {
+      margin-bottom: 16px;
+      color: var(--fg-2);
+      line-height: 1.7;
+    }
+
+    /* Quote */
+    .quote {
+      border-left: 2px solid var(--accent);
+      padding: 12px 0 12px 20px;
+      margin: 24px 0;
+    }
+
+    .quote p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--fg);
+      line-height: 1.6;
+      margin-bottom: 4px;
+    }
+
+    .quote-source {
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 12px;
+      color: var(--fg-3);
+    }
+
+    /* Code Block */
+    .code-block {
+      background: var(--fg);
+      color: #e8e6e2;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      overflow-x: auto;
+    }
+
+    .code-block pre {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      letter-spacing: 0.015em;
+    }
+
+    .code-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #8a8580;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .code-highlight { color: var(--accent); }
+    .code-string { color: #a8d4a0; }
+    .code-comment { color: #6b7080; }
+    .code-keyword { color: #c9a0dc; }
+
+    /* Key Concept Box */
+    .concept-box {
+      background: var(--accent-muted);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+
+    .concept-box-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .concept-box p {
+      color: var(--fg);
+      margin-bottom: 0;
+    }
+
+    /* Comparison Table */
+    .comparison {
+      margin: 24px 0;
+      border: 1px solid var(--border-2);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .comparison table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .comparison thead {
+      background: var(--surface);
+    }
+
+    .comparison th {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-3);
+      padding: 10px 16px;
+      text-align: left;
+    }
+
+    .comparison td {
+      padding: 10px 16px;
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--fg-2);
+      vertical-align: top;
+    }
+
+    .comparison td:first-child {
+      font-weight: 500;
+      color: var(--fg);
+    }
+
+    /* Ordered List */
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 16px 0;
+    }
+
+    .steps li {
+      counter-increment: step;
+      padding: 8px 0 8px 36px;
+      position: relative;
+      color: var(--fg-2);
+    }
+
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border-2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fg-3);
+    }
+
+    /* Diagram */
+    .diagram {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 32px;
+      margin: 24px 0;
+      text-align: center;
+    }
+
+    .diagram-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-3);
+      margin-bottom: 20px;
+    }
+
+    .diagram-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .diagram-node {
+      background: var(--bg);
+      border: 1px solid var(--border-2);
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .diagram-node.primary {
+      border-color: var(--accent);
+      background: var(--accent-muted);
+    }
+
+    .diagram-arrow {
+      color: var(--fg-3);
+      font-size: 16px;
+    }
+
+    /* Summary */
+    .summary {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 24px;
+      margin: 32px 0;
+    }
+
+    .summary h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .summary ul {
+      list-style: none;
+      margin: 0;
+    }
+
+    .summary li {
+      padding: 4px 0;
+      color: var(--fg-2);
+      font-size: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .summary li::before {
+      content: "—";
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .page-footer {
+      padding: 24px 64px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--fg-3);
+    }
+
+    @media print {
+      body { background: white; }
+      .page { box-shadow: none; margin: 0; max-width: none; }
+      .chapter { page-break-inside: avoid; }
+    }
+
+    @media (max-width: 640px) {
+      .cover, .toc, .content { padding-left: 24px; padding-right: 24px; }
+      .cover h1 { font-size: 32px; }
+      .page-footer { padding-left: 24px; padding-right: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Cover -->
+    <div class="cover">
+      <div class="cover-eyebrow">STUDY NOTES</div>
+      <h1>分布式系统<br>核心概念</h1>
+      <p class="cover-subtitle">从 CAP 定理到一致性模型，理解分布式系统设计的关键权衡与实践模式。</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">AUTHOR</span>
+          <span class="cover-meta-value">Polarisor Team</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">DATE</span>
+          <span class="cover-meta-value">2026 年 5 月</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">VERSION</span>
+          <span class="cover-meta-value">v1.0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOC -->
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">CAP 定理</span>
+          <span class="toc-dots"></span>
+          <span class="toc-page">3</span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">一致性模型</span>
+          <span class="toc-dots"></span>
+          <span class="toc-page">5</span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">共识算法</span>
+          <span class="toc-dots"></span>
+          <span class="toc-page">7</span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">实践模式</span>
+          <span class="toc-dots"></span>
+          <span class="toc-page">9</span>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <!-- Chapter 1 -->
+      <div class="chapter">
+        <div class="chapter-number">01</div>
+        <h2>CAP 定理</h2>
+
+        <p>CAP 定理（也称 Brewer 定理）指出，一个分布式数据存储系统不可能同时满足以下三个属性中的两个以上：一致性（Consistency）、可用性（Availability）和分区容忍性（Partition tolerance）。</p>
+
+        <div class="concept-box">
+          <div class="concept-box-label">KEY INSIGHT</div>
+          <p>在实际的分布式系统中，网络分区是必然发生的，因此真正的选择是在一致性和可用性之间权衡 — 而不是三选二。</p>
+        </div>
+
+        <h3>三个属性</h3>
+
+        <div class="comparison">
+          <table>
+            <thead>
+              <tr>
+                <th>PROPERTY</th>
+                <th>DEFINITION</th>
+                <th>TRADE-OFF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Consistency</td>
+                <td>所有节点在同一时间看到相同的数据</td>
+                <td>牺牲延迟和可用性</td>
+              </tr>
+              <tr>
+                <td>Availability</td>
+                <td>每个请求都能收到非错误的响应</td>
+                <td>可能返回过时数据</td>
+              </tr>
+              <tr>
+                <td>Partition Tolerance</td>
+                <td>系统在网络分区时继续运行</td>
+                <td>分布式系统的前提条件</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="diagram">
+          <div class="diagram-title">CAP TRADE-OFF TRIANGLE</div>
+          <div class="diagram-flow">
+            <div class="diagram-node primary">CP 系统</div>
+            <div class="diagram-arrow">←→</div>
+            <div class="diagram-node">Network Partition</div>
+            <div class="diagram-arrow">←→</div>
+            <div class="diagram-node primary">AP 系统</div>
+          </div>
+          <div style="margin-top:12px; font-size:12px; color:var(--fg-3);">
+            CP: ZooKeeper, HBase, MongoDB &nbsp;&nbsp;|&nbsp;&nbsp; AP: Cassandra, DynamoDB, CouchDB
+          </div>
+        </div>
+
+        <div class="quote">
+          <p>You can't sacrifice partition tolerance in a distributed system, so you're really choosing between consistency and availability.</p>
+          <span class="quote-source">— Martin Kleppmann, Designing Data-Intensive Applications</span>
+        </div>
+      </div>
+
+      <!-- Chapter 2 -->
+      <div class="chapter">
+        <div class="chapter-number">02</div>
+        <h2>一致性模型</h2>
+
+        <p>一致性模型定义了系统对数据读写的保证程度。从强到弱排列，常见的模型包括：</p>
+
+        <h3>线性一致性（Linearizability）</h3>
+        <p>最强的一致性保证。所有操作看起来像是在某个时间点瞬间完成的，且全局有序。相当于系统表现得像只有一个数据副本。</p>
+
+        <div class="code-block">
+          <span class="code-label">LINEARIZABLE OPERATIONS EXAMPLE</span>
+          <pre><span class="code-comment">// Thread A writes x=1 at T1</span>
+<span class="code-keyword">write</span>(x, <span class="code-string">1</span>)  <span class="code-comment">// completes at T2</span>
+
+<span class="code-comment">// Thread B reads x after T2</span>
+<span class="code-keyword">read</span>(x)   <span class="code-comment">// must return 1 (not stale value)</span>
+
+<span class="code-comment">// Any read that starts after write completes</span>
+<span class="code-comment">// MUST see the new value</span></pre>
+        </div>
+
+        <h3>因果一致性（Causal Consistency）</h3>
+        <p>保证因果相关的操作按顺序被所有节点观察到，但不保证并发操作的顺序。比线性一致性弱，但实用性更强，延迟更低。</p>
+
+        <h3>最终一致性（Eventual Consistency）</h3>
+        <p>如果没有新的更新，所有副本最终会收敛到相同的值。这是最弱但最常用的模型 — DynamoDB、Cassandra 和 S3 默认使用此模型。</p>
+
+        <div class="comparison">
+          <table>
+            <thead>
+              <tr>
+                <th>MODEL</th>
+                <th>GUARANTEE</th>
+                <th>LATENCY</th>
+                <th>USE CASE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Linearizable</td>
+                <td>Total order, real-time</td>
+                <td>High</td>
+                <td>Leader election, locks</td>
+              </tr>
+              <tr>
+                <td>Sequential</td>
+                <td>Total order, no real-time</td>
+                <td>Medium</td>
+                <td>Replicated logs</td>
+              </tr>
+              <tr>
+                <td>Causal</td>
+                <td>Partial order</td>
+                <td>Low</td>
+                <td>Social feeds, chat</td>
+              </tr>
+              <tr>
+                <td>Eventual</td>
+                <td>Convergence only</td>
+                <td>Lowest</td>
+                <td>DNS, CDN, shopping cart</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Chapter 3 -->
+      <div class="chapter">
+        <div class="chapter-number">03</div>
+        <h2>共识算法</h2>
+
+        <p>共识算法解决的核心问题：如何让一组分布式节点在某个值上达成一致，即使部分节点故障？</p>
+
+        <h3>Raft 协议</h3>
+        <p>Raft 将共识问题分解为三个子问题：领导选举、日志复制和安全性。相比 Paxos，Raft 更易理解和实现。</p>
+
+        <ol class="steps">
+          <li>Leader Election — 节点通过随机超时触发选举，获得多数票成为 Leader</li>
+          <li>Log Replication — Leader 接收客户端请求，将日志条目复制到 Follower</li>
+          <li>Commit — 多数节点确认后，Leader 提交并通知所有 Follower</li>
+          <li>Safety — 只有包含所有已提交条目的节点才能当选 Leader</li>
+        </ol>
+
+        <div class="diagram">
+          <div class="diagram-title">RAFT STATE MACHINE</div>
+          <div class="diagram-flow">
+            <div class="diagram-node">Follower</div>
+            <div class="diagram-arrow">→ timeout →</div>
+            <div class="diagram-node primary">Candidate</div>
+            <div class="diagram-arrow">→ majority →</div>
+            <div class="diagram-node primary">Leader</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter 4 -->
+      <div class="chapter">
+        <div class="chapter-number">04</div>
+        <h2>实践模式</h2>
+
+        <p>将理论映射到工程实践，以下是最常用的分布式系统设计模式。</p>
+
+        <h3>Saga 模式</h3>
+        <p>将分布式事务拆分为一系列本地事务，每个事务发布事件触发下一步。失败时执行补偿事务回滚。适用于跨服务的业务流程。</p>
+
+        <h3>CQRS（命令查询职责分离）</h3>
+        <p>读模型和写模型分离。写入使用事件溯源存储命令，读取使用优化的物化视图。适用于读写比例极端不平衡的场景。</p>
+
+        <h3>Sidecar 模式</h3>
+        <p>将跨切面功能（日志、监控、服务发现、TLS）部署为主进程旁边的辅助进程。Service Mesh（如 Istio、Linkerd）是这一模式的典型实现。</p>
+
+        <div class="summary">
+          <h4>本章要点</h4>
+          <ul>
+            <li>CAP 的真正选择是 CP vs AP，分区容忍不可放弃</li>
+            <li>一致性模型从强到弱：线性 → 顺序 → 因果 → 最终</li>
+            <li>Raft 比 Paxos 更易实现，是现代系统的首选共识算法</li>
+            <li>Saga 解决跨服务事务，CQRS 解决读写分离，Sidecar 解决跨切面</li>
+            <li>没有银弹 — 根据业务需求在一致性、延迟和可用性之间权衡</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Polarisor Study Notes — Distributed Systems</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

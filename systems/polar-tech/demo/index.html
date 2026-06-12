@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolarDesign — Tech Utility 预览</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --surface-1: #161820;
+      --surface-2: #1e2028;
+      --surface-3: #262830;
+      --fg: #f0f1f3;
+      --fg-secondary: #b0b4bc;
+      --fg-tertiary: #6b7080;
+      --fg-quaternary: #464b58;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-muted: rgba(59, 130, 246, 0.12);
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --border-subtle: rgba(255,255,255,0.06);
+      --border-standard: rgba(255,255,255,0.10);
+      --border-strong: rgba(255,255,255,0.16);
+      --radius: 6px;
+      --radius-lg: 8px;
+      --font-sans: 'Inter Variable', 'SF Pro Display', -apple-system, system-ui, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Berkeley Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-sans);
+      font-feature-settings: "cv01", "ss03";
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .showcase {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 32px;
+    }
+
+    .showcase-header {
+      margin-bottom: 64px;
+    }
+
+    .showcase-header h1 {
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .showcase-header p {
+      font-size: 18px;
+      color: var(--fg-secondary);
+      max-width: 560px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-tertiary);
+      margin-bottom: 16px;
+    }
+
+    .section { margin-bottom: 48px; }
+
+    /* Color Swatches */
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .swatch {
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .swatch-color {
+      height: 48px;
+    }
+
+    .swatch-info {
+      padding: 8px 12px;
+    }
+
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .swatch-value {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-tertiary);
+      letter-spacing: 0.015em;
+    }
+
+    /* Typography Samples */
+    .type-sample {
+      margin-bottom: 20px;
+      padding: 16px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+
+    .type-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-tertiary);
+      margin-bottom: 8px;
+      letter-spacing: 0.015em;
+    }
+
+    .type-display { font-size: 48px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+    .type-h1 { font-size: 36px; font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; }
+    .type-h2 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+    .type-h3 { font-size: 22px; font-weight: 500; line-height: 1.3; }
+    .type-body { font-size: 15px; line-height: 1.6; color: var(--fg-secondary); }
+    .type-small { font-size: 13px; color: var(--fg-tertiary); letter-spacing: 0.01em; }
+    .type-caps { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg-tertiary); }
+
+    /* Component Samples */
+    .components-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .comp-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .comp-card h3 {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fg-secondary);
+      margin-bottom: 16px;
+    }
+
+    /* Buttons */
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      border: none;
+      transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--surface-3);
+      color: var(--fg);
+      border: 1px solid var(--border-subtle);
+    }
+    .btn-secondary:hover { border-color: var(--border-standard); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--fg-secondary);
+    }
+    .btn-ghost:hover { background: var(--surface-2); color: var(--fg); }
+
+    /* Input */
+    .input-demo {
+      width: 100%;
+      padding: 8px 12px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 150ms;
+    }
+    .input-demo:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-muted); }
+    .input-demo::placeholder { color: var(--fg-tertiary); }
+
+    /* Status */
+    .status-row { display: flex; gap: 16px; }
+    .status-item { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+    .status-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+    }
+
+    /* KPI Card */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-tertiary);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-change {
+      font-size: 13px;
+      margin-top: 4px;
+      letter-spacing: 0.01em;
+    }
+
+    .kpi-up { color: var(--success); }
+    .kpi-down { color: var(--error); }
+
+    /* Table */
+    .table-wrapper {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: var(--surface-2); }
+    th {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-tertiary);
+      padding: 10px 16px;
+      text-align: left;
+    }
+    td {
+      padding: 10px 16px;
+      font-size: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    tr:hover { background: var(--surface-2); }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.015em;
+    }
+
+    @media (max-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .showcase { padding: 32px 16px; }
+      .showcase-header h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="showcase" data-pd-id="showcase-root">
+    <div class="showcase-header" data-pd-id="header">
+      <h1>Tech Utility</h1>
+      <p>暗色精准型设计系统。为开发者工具和 AI Agent 界面而生，信息清晰度优先。</p>
+    </div>
+
+    <div class="section" data-pd-id="colors">
+      <div class="section-label">COLOR PALETTE</div>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-color" style="background:#0c0d10"></div><div class="swatch-info"><div class="swatch-name">Canvas</div><div class="swatch-value">#0c0d10</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#161820"></div><div class="swatch-info"><div class="swatch-name">Surface 1</div><div class="swatch-value">#161820</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#1e2028"></div><div class="swatch-info"><div class="swatch-name">Surface 2</div><div class="swatch-value">#1e2028</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#3b82f6"></div><div class="swatch-info"><div class="swatch-name">Accent</div><div class="swatch-value">#3b82f6</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#f0f1f3"></div><div class="swatch-info"><div class="swatch-name">Primary</div><div class="swatch-value">#f0f1f3</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#22c55e"></div><div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-value">#22c55e</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#f59e0b"></div><div class="swatch-info"><div class="swatch-name">Warning</div><div class="swatch-value">#f59e0b</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#ef4444"></div><div class="swatch-info"><div class="swatch-name">Error</div><div class="swatch-value">#ef4444</div></div></div>
+      </div>
+    </div>
+
+    <div class="section" data-pd-id="typography">
+      <div class="section-label">TYPOGRAPHY</div>
+      <div class="type-sample"><div class="type-meta">Display — 48px / 600 / -0.02em</div><div class="type-display">Polarisor Design</div></div>
+      <div class="type-sample"><div class="type-meta">H1 — 36px / 600 / -0.015em</div><div class="type-h1">Agent Dashboard</div></div>
+      <div class="type-sample"><div class="type-meta">H2 — 28px / 600 / -0.01em</div><div class="type-h2">系统监控面板</div></div>
+      <div class="type-sample"><div class="type-meta">H3 — 22px / 500</div><div class="type-h3">实时数据概览</div></div>
+      <div class="type-sample"><div class="type-meta">Body — 15px / 400 / 1.6</div><div class="type-body">PolarDesign 为 Polarisor 生态提供统一的视觉语言。每个设计系统包含完整的色彩、排版、间距和组件规范，确保所有项目的视觉一致性。</div></div>
+      <div class="type-sample"><div class="type-meta">Small — 13px / 0.01em · Caption — 11px / CAPS / 0.08em</div><div class="type-small">最后更新于 2 分钟前</div><div class="type-caps" style="margin-top:8px">SYSTEM STATUS</div></div>
+    </div>
+
+    <div class="section" data-pd-id="components">
+      <div class="section-label">COMPONENTS</div>
+      <div class="components-grid">
+        <div class="comp-card">
+          <h3>Buttons</h3>
+          <div class="btn-row">
+            <button class="btn btn-primary">Primary</button>
+            <button class="btn btn-secondary">Secondary</button>
+            <button class="btn btn-ghost">Ghost</button>
+          </div>
+        </div>
+        <div class="comp-card">
+          <h3>Input</h3>
+          <input class="input-demo" type="text" placeholder="搜索 Agent 或输入命令..." />
+        </div>
+        <div class="comp-card">
+          <h3>Status Indicators</h3>
+          <div class="status-row">
+            <div class="status-item"><div class="status-dot" style="background:var(--success)"></div> Running</div>
+            <div class="status-item"><div class="status-dot" style="background:var(--warning)"></div> Pending</div>
+            <div class="status-item"><div class="status-dot" style="background:var(--error)"></div> Failed</div>
+            <div class="status-item"><div class="status-dot" style="background:var(--fg-quaternary)"></div> Idle</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" data-pd-id="kpi">
+      <div class="section-label">KPI CARDS</div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">ACTIVE AGENTS</div>
+          <div class="kpi-value">12</div>
+          <div class="kpi-change kpi-up">+3 vs yesterday</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">TASKS COMPLETED</div>
+          <div class="kpi-value">847</div>
+          <div class="kpi-change kpi-up">+12.4%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">AVG RESPONSE</div>
+          <div class="kpi-value">1.2s</div>
+          <div class="kpi-change kpi-down">+0.3s</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">ERROR RATE</div>
+          <div class="kpi-value">0.8%</div>
+          <div class="kpi-change kpi-up">-0.2%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" data-pd-id="table">
+      <div class="section-label">DATA TABLE</div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>AGENT</th>
+              <th>STATUS</th>
+              <th>TASKS</th>
+              <th>LAST ACTIVE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>solo-web-alpha</td>
+              <td><div class="status-item"><div class="status-dot" style="background:var(--success)"></div> Running</div></td>
+              <td class="mono">142</td>
+              <td class="type-small">Just now</td>
+            </tr>
+            <tr>
+              <td>claw-feishu</td>
+              <td><div class="status-item"><div class="status-dot" style="background:var(--success)"></div> Running</div></td>
+              <td class="mono">89</td>
+              <td class="type-small">2m ago</td>
+            </tr>
+            <tr>
+              <td>autooffice-gen</td>
+              <td><div class="status-item"><div class="status-dot" style="background:var(--warning)"></div> Pending</div></td>
+              <td class="mono">56</td>
+              <td class="type-small">15m ago</td>
+            </tr>
+            <tr>
+              <td>knowlever-sync</td>
+              <td><div class="status-item"><div class="status-dot" style="background:var(--fg-quaternary)"></div> Idle</div></td>
+              <td class="mono">234</td>
+              <td class="type-small">1h ago</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

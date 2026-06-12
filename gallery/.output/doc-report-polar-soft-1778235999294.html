@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>前药设计</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>前药设计</h1><p class="cover-subtitle">concept / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.7</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">解决什么问题</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">工作原理</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">关键公式与方法</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">典型应用</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">与其他概念的对比</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">常见误区</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">08</span>
+          <span class="toc-title">关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">09</span>
+          <span class="toc-title">待探讨</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">10</span>
+          <span class="toc-title">参考文献</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>定义</h2>
+<p>前药（Prodrug）是一类在体外无活性或活性较小，在体内经酶或非酶作用，释放出活性物质而产生药理作用的化合物。前药设计（Prodrug Design）是药物化学中重要的修饰和优化策略之一，通过对活性药物分子进行化学改造，使其在体内特定条件下转化为原药（Parent Drug）发挥治疗作用。</p>
+<p>前药应具备以下基本特征：首先，前药本身在体外应基本无活性或活性显著低于原药；其次，前药在体内能够在特定部位或特定条件下被代谢活化，释放出原药；第三，前药的设计应使原药的药理活性不被掩盖或改变；最后，前药的代谢产物应无毒或低毒。</p>
+<p>前药概念最早由Albert等人在20世纪50年代提出，经过数十年的发展，已成为药物研发中不可或缺的重要策略。据统计，目前临床使用的药物中约有10%属于前药，这充分说明了前药设计在药物开发中的重要地位。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>解决什么问题</h2>
+<p>前药设计主要解决以下药物开发中的实际问题：</p>
+<p><strong>提高药物的选择性</strong>：某些药物在全身给药时会产生非预期的毒副作用，通过前药设计可以提高药物对靶组织的选择性。例如，己烯雌酚二磷酸酯是一种前药，它在肿瘤组织中被磷酸酶水解后释放出己烯雌酚，选择性作用于乳腺癌组织。</p>
+<p><strong>增加药物的稳定性</strong>：有些活性药物在储存或给药过程中容易发生分解，通过前药设计可以提高药物的化学稳定性。如前列腺素E2的C-9羰基的缩酮类前药，增加了药物的稳定性。</p>
+<p><strong>延长药物的作用时间</strong>：某些药物的半衰期较短，需要频繁给药，通过前药设计可以延长药物的作用时间。如氟奋乃静癸酸酯，通过酯化修饰后作用时间显著延长。</p>
+<p><strong>改善药物的吸收、提高其生物利用度</strong>：有些药物由于水溶性或脂溶性不佳，导致口服吸收差、生物利用度低，通过前药设计可以改善这一状况。如匹氨西林是氨苄西林的前药，口服吸收优于原药。</p>
+<p><strong>掩盖不良味道或气味</strong>：某些药物具有令人不愉快的味道或气味，影响患者用药依从性，前药设计可以解决这一问题。</p>
+<p><strong>克服药物的给药障碍</strong>：如血脑屏障、皮肤屏障等，前药设计可以使药物更好地透过这些屏障到达作用部位。</p>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>工作原理</h2>
+<h3>前药设计的基本原理</h3>
+<p>前药设计的基本原理是将活性药物分子与某种载体（Carrier）或联结基团（Linker）通过共价键连接，形成前药化合物。在体内特定条件下（如酶催化、pH变化、氧化还原反应等），前药发生裂解，释放出原药和载体或联结基团。</p>
+<div class="code-block"><pre>前药 = 原药 + 载体/联结基团
+         ↓
+      体内代谢
+         ↓
+原药（活性）+ 载体/代谢产物（无活性或低毒）</pre></div>
+<h3>前药活化的主要机制</h3>
+<h4>1. 酶催化活化</h4>
+<p>酶催化是前药活化的主要机制，常见的催化酶包括：</p>
+<div class="comparison"><table><thead><tr><th>酶类型</th><th>催化反应</th><th>代表性前药</th></tr></thead><tbody><tr><td>酯酶</td><td>酯键水解</td><td>阿司匹林、匹氨西林</td></tr><tr><td>磷酸酶</td><td>磷酸酯水解</td><td>己烯雌酚二磷酸酯</td></tr><tr><td>酰胺酶</td><td>酰胺键水解</td><td>某些肽类前药</td></tr><tr><td>糖苷酶</td><td>糖苷键水解</td><td>某些靶向糖苷前药</td></tr><tr><td>还原酶</td><td>偶氮键、硝基还原</td><td>某些抗肿瘤前药</td></tr></tbody></table></div>
+<h4>2. 非酶活化</h4>
+<p>某些前药可以在体内特定pH条件下自发水解活化，如：</p>
+<ul><li>肠道的碱性环境（pH 7-8）可促进某些前药的水解</li><li>肿瘤组织的酸性微环境（pH 6.5-7.0）可用于设计选择性活化的抗肿瘤前药</li></ul>
+<h4>3. 氧化还原活化</h4>
+<p>某些前药利用体内氧化还原电势的差异进行选择性活化：</p>
+<ul><li>硝基还原活化：厌氧条件下，硝基还原为氨基，释放活性药物</li><li>二硫键还原：利用肿瘤细胞高浓度的谷胱甘肽还原二硫键</li></ul>
+<h3>前药设计的化学策略</h3>
+<h4>1. 酯类前药</h4>
+<p>最常用的前药类型，通过将羧基或羟基与有机酸形成酯键：</p>
+<p><strong>羧酸酯前药</strong>：R-COOH + HO-R' → R-COO-R' + H2O</p>
+<ul><li>例子：匹氨西林（氨苄西林的口服前药）</li></ul>
+<p><strong>磷酸酯前药</strong>：R-OH + H3PO4 → R-O-PO(OH)2 + 2H2O</p>
+<ul><li>例子：己烯雌酚二磷酸酯</li></ul>
+<p><strong>氨基酸酯前药</strong>：将羧酸与氨基酸形成酯</p>
+<ul><li>例子：氟奋乃静癸酸酯</li></ul>
+<h4>2. 酰胺类前药</h4>
+<p>通过酰胺键连接，常用于提高药物的稳定性：</p>
+<p><strong>设计要点</strong>：酰胺键通常比酯键稳定，需要在特定酶（如酰胺酶）作用下才能活化</p>
+<h4>3. 缩酮类前药</h4>
+<p>用于保护羰基化合物，提高稳定性：</p>
+<p><strong>例子</strong>：前列腺素E2的C-9羰基的缩酮类前药</p>
+<h4>4. 偶氮类前药</h4>
+<p>利用偶氮键在肠道厌氧菌作用下还原活化：</p>
+<p><strong>例子</strong>：某些靶向结肠的前药</p>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>关键公式与方法</h2>
+<h3>前药设计的关键考量</h3>
+<h4>1. 前药活化率计算</h4>
+<p>前药的体内活化效率可表示为：</p>
+<p>$$\eta = \frac{[原药]_{组织}}{[前药]_{给药}} \times 100\%$$</p>
+<p>其中：</p>
+<ul><li>η：前药活化率</li><li>[原药]组织：目标组织中原药的浓度</li><li>[前药]给药：给药剂量的前药浓度</li></ul>
+<h4>2. 前药稳定性评估</h4>
+<p>前药在储存条件下的稳定性可用半衰期（t₁/₂）表示：</p>
+<p>$$t_{1/2} = \frac{\ln 2}{k}$$</p>
+<p>其中：</p>
+<ul><li>t₁/₂：半衰期</li><li>k：一级降解速率常数</li></ul>
+<h4>3. 前药设计的选择性指数</h4>
+<p>评估前药对靶组织的选择性：</p>
+<p>$$SI = \frac{[原药]_{靶组织}/[原药]_{非靶组织}}{[前药]_{靶组织}/[前药]_{非靶组织}}$$</p>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>典型应用</h2>
+<h3>应用一：代谢活化型前药——贝诺酯</h3>
+<p><strong>问题</strong>：阿司匹林和对乙酰氨基酚都是常用的解热镇痛药，但单独使用时各有局限。</p>
+<p><strong>解决方案</strong>：利用代谢活化反应进行前药设计，将阿司匹林与对乙酰氨基酚通过酯键连接形成贝诺酯。</p>
+<p><strong>活化过程</strong>：</p>
+<div class="code-block"><pre>贝诺酯
+    ↓（体内酯酶水解）
+阿司匹林 + 对乙酰氨基酚
+    ↓
+水杨酸 + 对乙酰氨基酚
+（发挥解热镇痛抗炎作用）</pre></div>
+<p><strong>优势</strong>：贝诺酯同时具有阿司匹林和对乙酰氨基酚的疗效，毒性低于单独使用两种药物。</p>
+<h3>应用二：延长作用时间——氟奋乃静癸酸酯</h3>
+<p><strong>问题</strong>：氟奋乃静是高效抗精神病药，但作用时间短，需要频繁注射。</p>
+<p><strong>解决方案</strong>：将氟奋乃静的羟基与癸酸形成酯键，制备成长效前药。</p>
+<p><strong>活化过程</strong>：</p>
+<div class="code-block"><pre>氟奋乃静癸酸酯
+    ↓（体内酯酶水解）
+氟奋乃静 + 癸酸
+    ↓
+抗精神病作用</pre></div>
+<p><strong>优势</strong>：氟奋乃静癸酸酯肌肉注射后可在体内缓慢释放氟奋乃静，作用时间可达2-4周，大大减少了给药频率，提高了患者依从性。</p>
+<h3>应用三：提高选择性——己烯雌酚二磷酸酯</h3>
+<p><strong>问题</strong>：己烯雌酚用于乳腺癌治疗时，全身给药会产生心血管系统等毒副作用。</p>
+<p><strong>解决方案</strong>：合成己烯雌酚二磷酸酯前药，选择性富集于肿瘤组织。</p>
+<p><strong>活化机制</strong>：肿瘤组织中磷酸酶活性较高，可将二磷酸酯水解为单磷酸酯和己烯雌酚。</p>
+<p><strong>优势</strong>：提高药物对肿瘤组织的选择性，减少对正常组织的毒副作用。</p>
+<h3>应用四：改善口服吸收——匹氨西林</h3>
+<p><strong>问题</strong>：氨苄西林口服吸收差，生物利用度仅约40%。</p>
+<p><strong>解决方案</strong>：将氨苄西林与匹伐酸（Pivalic Acid）形成酯，制备成匹氨西林。</p>
+<p><strong>优势</strong>：匹氨西林的脂溶性增加，口服吸收明显改善，生物利用度提高至约80%。</p>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>与其他概念的对比</h2>
+<h3>前药设计 vs 软药设计</h3>
+<div class="comparison"><table><thead><tr><th>对比维度</th><th>前药设计</th><th>软药设计</th></tr></thead><tbody><tr><td><strong>设计目的</strong></td><td>解决活性药物的递送问题</td><td>解决活性药物的代谢解毒问题</td></tr><tr><td><strong>体内过程</strong></td><td>前药→活性药物→代谢物</td><td>软药→无活性代谢物</td></tr><tr><td><strong>代谢方向</strong></td><td>由无活性→有活性</td><td>由有活性→无活性</td></tr><tr><td><strong>代表性例子</strong></td><td>贝诺酯、匹氨西林</td><td>阿曲库铵</td></tr><tr><td><strong>优点</strong></td><td>提高选择性、稳定性、生物利用度</td><td>避免积蓄中毒、提高安全性</td></tr><tr><td><strong>风险</strong></td><td>前药活化不完全可能降低疗效</td><td>软药本身活性可能仍然存在</td></tr></tbody></table></div>
+<h3>前药设计 vs 传统结构修饰</h3>
+<div class="comparison"><table><thead><tr><th>对比维度</th><th>前药设计</th><th>传统结构修饰</th></tr></thead><tbody><tr><td><strong>活性变化</strong></td><td>前药无活性，体内活化后有活性</td><td>修饰物本身有活性</td></tr><tr><td><strong>代谢特点</strong></td><td>需要代谢活化</td><td>本身就是活性形式</td></tr><tr><td><strong>设计重点</strong></td><td>化学键的选择（酯键、酰胺键等）</td><td>母核结构、取代基的变化</td></tr><tr><td><strong>构效关系</strong></td><td>需要考虑载体对药代动力学的影响</td><td>主要考虑与靶点的相互作用</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>常见误区</h2>
+<h3>误区一：前药一定是无活性的</h3>
+<p><strong>澄清</strong>：前药的定义是&quot;在体外无活性或活性较小&quot;，并非绝对无活性。有些前药在体外可能表现出轻微的活性，但在体内的主要作用是通过活化后释放的原药实现的。</p>
+<h3>误区二：前药的载体一定是无害的</h3>
+<p><strong>澄清</strong>：虽然前药设计中通常选择低毒或无毒的载体，但并非所有载体都是完全惰性的。某些载体或其代谢产物可能具有一定的毒副作用，需要在设计时充分考虑。</p>
+<h3>误区三：前药活化越快越好</h3>
+<p><strong>澄清</strong>：前药的活化速度应根据治疗目的进行优化。过快活化可能导致血药浓度峰值过高，增加毒副作用；过慢活化则可能影响疗效。理想的前药应能在恰当的时机和部位被活化。</p>
+<h3>误区四：所有药物都适合做前药</h3>
+<p><strong>澄清</strong>：前药设计有其适用范围。对于本身具有良好药代动力学性质的药物，通常不需要进行前药设计。前药设计主要用于解决特定的问题，如选择性、稳定性、生物利用度等。</p>
+      </section>
+
+      <section class="chapter" id="chapter-8">
+        <div class="chapter-number">08</div>
+        <h2>关联知识</h2>
+<h3>相关概念</h3>
+<ul><li>[[concept-lead-compound-optimization]] — 先导化合物优化：前药设计是优化先导化合物的重要手段之一</li><li>[[concept-soft-drug-design]] — 软药设计：与前药设计相对应的药物设计策略</li><li>[[concept-drug-metabolism]] — 药物代谢：前药设计依赖于药物代谢酶的作用</li><li>[[concept-drug-nomenclature]] — 药物命名：了解药物命名规律有助于识别前药</li></ul>
+<h3>相关实体</h3>
+<ul><li>[[src-20260504-ch05-第五章-镇静催眠药和抗癫痫药]] — 包含前药设计的具体应用案例</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-9">
+        <div class="chapter-number">09</div>
+        <h2>待探讨</h2>
+<ol class="numbered"><li>前药设计与抗体偶联药物（ADC）的异同点及设计策略差异</li><li>智能响应型前药（利用肿瘤微环境特异性活化）的最新研究进展</li><li>前药设计中的载体选择对药物动力学的影响机制</li><li>口服前药在小肠上皮细胞中的吸收机制优化</li><li>前药活化效率的无创评估方法</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-10">
+        <div class="chapter-number">10</div>
+        <h2>参考文献</h2>
+<ol class="numbered"><li>2025版药物化学（合集），药学院学促会出品，2025年1月</li><li>Test ID: 2-46、2-47 — 巴比妥类药物合成与化学性质相关内容</li><li>药物化学教材相关章节</li></ol>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>前药设计</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

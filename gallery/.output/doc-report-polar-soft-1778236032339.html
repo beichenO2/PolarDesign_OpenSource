@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>艾瑞昔布</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>艾瑞昔布</h1><p class="cover-subtitle">entity / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.75</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">详细属性</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">工作原理</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">使用场景</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">原文证据</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">来源</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>定义</h2>
+<p>艾瑞昔布（Imrecoxib）是一种新型的选择性环氧化酶-2（COX-2）抑制剂类非甾体抗炎药，化学结构属于1,1-二甲基乙基-4-甲基苯基类化合物。该药物由我国科学家郭宗儒教授研发，基于&quot;适度抑制&quot;的设计理念，在发挥抗炎镇痛作用的同时尽量减少对机体的不良影响。艾瑞昔布属于非甾体抗炎药中的选择性COX-2抑制剂亚类，与传统的非选择性NSAIDs相比，在胃肠道安全性方面具有明显优势。</p>
+<p>在非甾体抗炎药的知识体系中，艾瑞昔布位于[[concept-nsaids|非甾体抗炎药]]的分类下，属于[[concept-selective-cox2-inhibitor|选择性COX-2抑制剂]]这一重要亚类。与同类的[[entity-celecoxib|塞来昔布]]相比，艾瑞昔布的设计理念更强调&quot;适度抑制&quot;，即在保证疗效的前提下，尽量减少对COX-2的过度抑制，从而降低心血管等不良反应的风险。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>详细属性</h2>
+<div class="comparison"><table><thead><tr><th>属性名称</th><th>属性值</th></tr></thead><tbody><tr><td>药物名称</td><td>艾瑞昔布（Imrecoxib）</td></tr><tr><td>药物类别</td><td>选择性COX-2抑制剂</td></tr><tr><td>结构类型</td><td>1,1-二甲基乙基-4-甲基苯基类</td></tr><tr><td>研发国家</td><td>中国</td></tr><tr><td>研发科学家</td><td>郭宗儒</td></tr><tr><td>词尾命名</td><td>-coxib（昔布类）</td></tr><tr><td>主要适应症</td><td>骨关节炎、风湿性关节炎引起的疼痛</td></tr><tr><td>给药途径</td><td>口服</td></tr><tr><td>作用机制</td><td>选择性抑制COX-2</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>工作原理</h2>
+<h3>COX-2选择性抑制机制</h3>
+<p>艾瑞昔布通过选择性抑制环氧化酶-2（COX-2）发挥抗炎、镇痛和解热作用。COX-2是炎症反应中前列腺素合成的主要酶，在炎症部位被诱导表达，参与介导炎症反应、疼痛和发热。当艾瑞昔布与COX-2的活性位点结合后，可阻断花生四烯酸向前列腺素E₂（PGE₂）等的转化，从而减少炎症介质的产生，缓解炎症症状。</p>
+<p>与COX-1相比，COX-2在正常组织中的表达水平很低，主要分布在肾、胃、脑血管等部位。传统非选择性NSAIDs同时抑制COX-1和COX-2，COX-1被抑制后会导致胃粘膜保护作用减弱，这是非选择性NSAIDs引起胃肠道不良反应的主要原因。选择性COX-2抑制剂通过优先抑制COX-2，可在保持抗炎疗效的同时减少对胃粘膜的损伤。</p>
+<h3>&quot;适度抑制&quot;设计理念</h3>
+<p>艾瑞昔布的研发体现了郭宗儒教授提出的&quot;适度抑制&quot;理念。这一理念的核心思想是：药物对靶点的抑制程度并非越强越好，而是应该在保证疗效的前提下，实现对靶点的适度抑制。过度的COX-2抑制可能增加心血管不良反应的风险，而适度的抑制则可以在保持抗炎效果的同时，降低这种风险。艾瑞昔布的设计正是基于这一理念，在分子结构上进行了优化，使其具有适度的COX-2抑制活性。</p>
+<h3>花生四烯酸代谢途径</h3>
+<p>艾瑞昔布的作用离不开花生四烯酸代谢途径。当细胞膜受到刺激时，由磷脂酶A₂和磷脂酶C催化细胞膜磷脂水解释放花生四烯酸（AA）。花生四烯酸主要有两条代谢途径：在[[entity-cyclooxygenase|环氧化酶（COX）]]催化下生成前列腺素（PG）和血栓素（TX），这条途径是NSAIDs的主要作用靶点；在脂氧合酶（LOX）催化下生成白三烯（LT），LTs是一类炎症介质，可增加血管通透性，促进血浆渗出。艾瑞昔布通过抑制COX途径，减少前列腺素的生成，从而发挥抗炎镇痛作用。</p>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>使用场景</h2>
+<h3>临床适应症</h3>
+<p>艾瑞昔布主要用于治疗以下疾病引起的疼痛和炎症：</p>
+<ul><li><strong>骨关节炎</strong>：老年人常见的退行性关节疾病，表现为关节疼痛、僵硬和功能障碍</li><li><strong>风湿性关节炎</strong>：一种自身免疫性疾病，导致关节慢性炎症</li><li><strong>其他疼痛状态</strong>：如牙痛、术后疼痛等</li></ul>
+<h3>优势</h3>
+<p>与传统的非选择性NSAIDs相比，艾瑞昔布具有以下优势：</p>
+<ol class="numbered"><li><strong>胃肠道安全性更高</strong>：由于主要抑制COX-2而非COX-1，对胃粘膜的保护作用影响较小，胃肠道不良反应显著减少</li><li><strong>基于适度抑制理念</strong>：避免了过度抑制COX-2可能带来的心血管风险</li><li><strong>中国自主研发</strong>：作为国产药物，在临床应用中积累了丰富的中国人群数据</li></ol>
+<h3>注意事项</h3>
+<p>使用艾瑞昔布时需注意以下事项：</p>
+<ol class="numbered"><li><strong>心血管风险</strong>：虽然适度抑制降低了风险，但选择性COX-2抑制剂仍可能增加心血管事件风险</li><li><strong>胃肠道监测</strong>：长期使用仍需关注胃肠道情况</li><li><strong>肾功能</strong>：NSAIDs可能影响肾功能，肾功能不全者慎用</li><li><strong>与其他NSAIDs的相互作用</strong>：避免与其他NSAIDs联合使用</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>原文证据</h2>
+<p>根据教材原文记载：</p>
+<div class="quote"><p>&quot;艾瑞昔布 非甾体抗炎药-选择性COX-2 抑制剂 要点：我国科学家郭宗儒提出&quot;适度抑制&quot;&quot;</p></div>
+<div class="quote"><p>&quot;-coxib 昔布 COX-2抑制剂 艾瑞昔布&quot;</p></div>
+<p>艾瑞昔布的命名遵循了NSAIDs药物的命名规则，以&quot;-coxib&quot;（昔布）为词尾，表明其属于选择性COX-2抑制剂类药物。这一命名特征使其在结构分类上一目了然，便于识别和记忆。</p>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>关联知识</h2>
+<p>艾瑞昔布作为选择性COX-2抑制剂，与以下知识内容密切相关：</p>
+<ul><li>[[concept-nsaids|非甾体抗炎药]]：艾瑞昔布所属的上一级药物分类</li><li>[[concept-selective-cox2-inhibitor|选择性COX-2抑制剂]]：艾瑞昔布所属的具体药物亚类</li><li>[[concept-cox-inhibition|COX抑制机制]]：艾瑞昔布发挥作用的分子机制</li><li>[[entity-celecoxib|塞来昔布]]：同类药物，塞来昔布是首个上市的选择性COX-2抑制剂</li><li>[[entity-aspirin|阿司匹林]]：非选择性NSAIDs的代表药物</li><li>[[entity-ibuprofen|布洛芬]]：芳基丙酸类非选择性NSAIDs的代表</li><li>[[entity-diclofenac-sodium|双氯芬酸钠]]：国际上使用最广泛的非选择性NSAIDs</li><li>[[concept-nsaids-sar|NSAIDs构效关系]]：理解艾瑞昔布结构与活性关系的基础</li><li>[[entity-cyclooxygenase|环氧化酶(COX)]]：艾瑞昔布的作用靶点</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>来源</h2>
+<p>[^1]: 2025版药物化学（合集）- 第九章 非甾体抗炎药</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>艾瑞昔布</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

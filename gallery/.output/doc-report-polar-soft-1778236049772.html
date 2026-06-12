@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中枢神经系统药物化学总览</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>中枢神经系统药物化学总览</h1><p class="cover-subtitle">synthesis / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.7</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">概述</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">知识体系架构</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">核心概念关系</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">药物命名规律总汇</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">代表药物知识网络</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">药物化学修饰方法</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">应用场景分类</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">08</span>
+          <span class="toc-title">知识关联图谱</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">09</span>
+          <span class="toc-title">学习要点总结</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>概述</h2>
+<p>中枢神经系统药物是药物化学中最重要的类别之一，主要包括镇静催眠药、抗焦虑药、抗癫痫药、抗精神病药、抗抑郁药等。本知识体系聚焦于镇静催眠药和抗癫痫药两大类别，系统阐述其结构分类、作用机制、构效关系和体内代谢过程。</p>
+<p>这两类药物在作用靶点上存在显著重叠，主要涉及GABAergic系统。GABA（γ-氨基丁酸）是中枢神经系统最重要的抑制性神经递质，GABA_A受体是其主要作用靶点。通过调节GABA系统的功能，可以产生镇静、催眠、抗焦虑、抗惊厥等多种药理作用。</p>
+<p>在学习中枢神经系统药物时，需要特别关注以下知识要点：药物命名规律与结构类型的关系、受体亚型与药理作用的关系、构效关系与药物优化的方向、以及药物代谢与临床应用的关系。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>知识体系架构</h2>
+<h3>层级结构图</h3>
+<div class="code-block"><pre>中枢神经系统药物
+├── 镇静催眠药
+│   ├── 苯二氮䓬类
+│   │   ├── 地西泮
+│   │   ├── 艾司唑仑
+│   │   └── 咪达唑仑
+│   ├── 非苯二氮䓬类
+│   │   ├── 吡咯烷酮类（佐匹克隆）
+│   │   ├── 咪唑并吡啶类（唑吡坦）
+│   │   └── 褪黑素受体激动剂（雷美替胺）
+│   └── 其他
+└── 抗癫痫药
+    ├── 巴比妥类（苯巴比妥）
+    ├── 乙内酰脲类（苯妥英钠）
+    ├── 二苯并氮杂䓬类（卡马西平）
+    ├── GABA类似物（普瑞巴林）
+    └── 脂肪羧酸类（丙戊酸钠）</pre></div>
+<h3>作用机制网络</h3>
+<div class="code-block"><pre>GABA_A受体激动
+    │
+    ├──┬─ BZ1受体 ──→ 镇静作用
+    │
+    └──┬─ BZ2受体 ──→ 认知、记忆、精神运动
+
+其他靶点
+    ├── 褪黑素受体 ──→ 调节睡眠-觉醒周期
+    ├── 钠通道 ──→ 抑制神经元异常放电
+    └── 钙通道 ──→ 调节神经递质释放</pre></div>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>核心概念关系</h2>
+<h3>GABA系统与药物作用</h3>
+<p>GABA（γ-氨基丁酸）是中枢神经系统的主要抑制性神经递质，其受体分为GABA_A、GABA_B和GABA_C三种类型。与镇静催眠药和抗癫痫药相关的主要是GABA_A受体。</p>
+<p><strong>GABA_A受体结构</strong>：</p>
+<ul><li>由五个亚基组成，形成氯离子通道</li><li>含有苯二氮䓬受体结合位点</li><li>亚单位构成BZ1和BZ2两种受体亚型</li></ul>
+<p><strong>GABA_A受体激动后的效应</strong>：</p>
+<ol class="numbered"><li>Cl-通道开放</li><li>Cl-内流增加</li><li>神经元膜电位超极化</li><li>神经元兴奋性降低</li><li>中枢抑制效应</li></ol>
+<h3>受体亚型与药理作用</h3>
+<div class="comparison"><table><thead><tr><th>受体亚型</th><th>主要分布</th><th>相关作用</th><th>选择性激动剂效果</th></tr></thead><tbody><tr><td>BZ1受体</td><td>大脑皮层、小脑</td><td>镇静、催眠</td><td>保留镇静作用，减少认知副作用</td></tr><tr><td>BZ2受体</td><td>海马、皮层</td><td>认知、记忆、精神运动</td><td>避免则减少宿醉和记忆障碍</td></tr></tbody></table></div>
+<p><strong>临床意义</strong>：</p>
+<ul><li>非选择性激动两种受体：宿醉效应、反跳性失眠</li><li>选择性激动BZ1受体：减少认知方面的不良反应</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>药物命名规律总汇</h2>
+<h3>镇静催眠药和抗癫痫药命名词根</h3>
+<div class="comparison"><table><thead><tr><th>词根</th><th>中文含义</th><th>结构类型</th><th>作用机制</th><th>代表药物</th></tr></thead><tbody><tr><td>-zepam</td><td>西泮</td><td>苯二氮䓬类</td><td>GABA_A受体激动</td><td>地西泮</td></tr><tr><td>-zolam</td><td>唑仑</td><td>苯二氮䓬类</td><td>GABA_A受体激动</td><td>艾司唑仑</td></tr><tr><td>-barbital</td><td>巴比妥</td><td>巴比妥类</td><td>GABA受体激动</td><td>苯巴比妥</td></tr><tr><td>-toin</td><td>妥英</td><td>乙内酰脲类</td><td>钠通道阻滞</td><td>苯妥英钠</td></tr><tr><td>-zepine</td><td>西平</td><td>二苯并氮杂䓬类</td><td>钠通道阻滞</td><td>卡马西平</td></tr></tbody></table></div>
+<h3>其他中枢神经系统药物命名词根</h3>
+<div class="comparison"><table><thead><tr><th>词根</th><th>中文含义</th><th>结构类型</th><th>作用机制</th><th>代表药物</th></tr></thead><tbody><tr><td>-nazine</td><td>乃静</td><td>酚噻嗪类</td><td>多巴胺受体阻断</td><td>奋乃静</td></tr><tr><td>-thixol</td><td>噻吨</td><td>硫杂蒽类</td><td>多巴胺受体阻断</td><td>氯普塞吨</td></tr><tr><td>-zapine</td><td>氮平</td><td>二苯二氮䓬类</td><td>多巴胺受体阻断</td><td>氯氮平</td></tr><tr><td>-piride</td><td>必利</td><td>苯甲酰胺类</td><td>多巴胺受体阻断</td><td>舒必利</td></tr><tr><td>-tyline</td><td>替林</td><td>三环类</td><td>NE再摄取抑制</td><td>阿米替林</td></tr><tr><td>-xetine</td><td>西汀</td><td>SSRI类</td><td>5-HT再摄取抑制</td><td>帕罗西汀</td></tr></tbody></table></div>
+<p><strong>记忆技巧</strong>：</p>
+<ul><li>&quot;-zepam/-zolam/-zepine&quot;系列多与GABAergic系统相关</li><li>&quot;-nazine/-thixol/-zapine&quot;系列多与多巴胺系统相关</li><li>&quot;-tyline/-parmine/-xetine&quot;系列多与单胺类神经递质相关</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>代表药物知识网络</h2>
+<h3>地西泮（Diazepam）</h3>
+<div class="code-block"><pre>地西泮
+├── 结构：苯二氮䓬类
+├── 机制：GABA_A受体激动
+├── 作用：镇静、催眠、抗焦虑、抗癫痫、抗惊厥
+├── 代谢：N-去甲基、1,2位开环、C3位羟基化
+└── 产物：与葡萄糖醛酸结合排出</pre></div>
+<h3>艾司唑仑（Estazolam）</h3>
+<div class="code-block"><pre>艾司唑仑
+├── 结构：苯二氮䓬类（1,2位并入三唑环）
+├── 特点：代谢稳定性和活性均高于西泮类
+├── 机制：GABA_A受体激动
+└── 代谢：与艾司唑仑类似</pre></div>
+<h3>苯巴比妥（Phenobarbital）</h3>
+<div class="code-block"><pre>苯巴比妥
+├── 结构：巴比妥类
+├── 机制：GABA受体激动
+├── 特点：弱酸性，粉针剂，临用前配制
+├── 化学：内酰亚胺醇-内酰胺互变异构
+└── 用途：镇静催眠、抗癫痫</pre></div>
+<h3>苯妥英钠（Phenytoin Sodium）</h3>
+<div class="code-block"><pre>苯妥英钠
+├── 结构：乙内酰脲类
+├── 机制：钠通道阻滞
+├── 特点：最常用的三环类抗癫痫药
+├── 代谢：主要氧化，两个苯环只有一个氧化
+└── 排泄：与葡萄糖醛酸结合</pre></div>
+<h3>卡马西平（Carbamazepine）</h3>
+<div class="code-block"><pre>卡马西平
+├── 结构：二苯并氮杂䓬类
+├── 机制：钠通道阻滞
+├── 特点：用于难治性癫痫
+├── 适应症：大发作、部分性发作、其他全身性发作
+└── 地位：苯妥英钠等难以控制时的选择</pre></div>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>药物化学修饰方法</h2>
+<h3>先导化合物优化</h3>
+<p><strong>优化目的</strong>：</p>
+<ol class="numbered"><li>提高化合物对靶标分子的选择性或特异性</li><li>具有足够的细胞或功能性活性强度</li><li>提高化合物对代谢酶的稳定性</li><li>改善药动学性能</li></ol>
+<p><strong>优化方法</strong>：</p>
+<ul><li><strong>结构修饰</strong>：改变取代基团</li><li><strong>优势结构</strong>：利用不同药理活性药物间共有的结构片段</li><li><strong>骨架跃迁</strong>：变换分子的母核结构</li></ul>
+<h3>前药设计</h3>
+<p><strong>定义</strong>：在体外无活性或活性较小，在体内经酶或非酶作用释放出活性物质的化合物。</p>
+<p><strong>设计目的</strong>：</p>
+<ol class="numbered"><li>提高药物的选择性</li><li>增加药物的稳定性</li><li>延长药物的作用时间</li><li>改善药物的吸收、提高生物利用度</li></ol>
+<p><strong>设计策略</strong>：</p>
+<ol class="numbered"><li>利用代谢活化反应（&quot;做前药&quot;）</li><li>利用药物代谢避免积蓄副作用（&quot;软药设计&quot;）</li><li>利用首过代谢避免全身副作用（&quot;免毒性&quot;）</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>应用场景分类</h2>
+<h3>失眠类型与药物选择</h3>
+<div class="comparison"><table><thead><tr><th>失眠类型</th><th>推荐药物</th><th>特点</th></tr></thead><tbody><tr><td>入睡困难</td><td>唑吡坦、雷美替胺</td><td>起效快，作用时间短</td></tr><tr><td>睡眠维持障碍</td><td>佐匹克隆</td><td>作用时间较长</td></tr><tr><td>伴焦虑症状</td><td>地西泮、艾司唑仑</td><td>兼有抗焦虑作用</td></tr><tr><td>短期失眠</td><td>非苯二氮䓬类</td><td>停药反应轻</td></tr></tbody></table></div>
+<h3>癫痫类型与药物选择</h3>
+<div class="comparison"><table><thead><tr><th>癫痫类型</th><th>推荐药物</th><th>注意事项</th></tr></thead><tbody><tr><td>大发作</td><td>苯妥英钠、丙戊酸钠</td><td>注意血药浓度</td></tr><tr><td>小发作</td><td>丙戊酸钠、苯巴比妥</td><td>苯巴比妥嗜睡明显</td></tr><tr><td>部分性发作</td><td>卡马西平、普瑞巴林</td><td>卡马西平需监测</td></tr><tr><td>难治性癫痫</td><td>卡马西平、普瑞巴林</td><td>多药联合</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-8">
+        <div class="chapter-number">08</div>
+        <h2>知识关联图谱</h2>
+<h3>核心概念链接</h3>
+<ul><li>[[concept-benzodiazepines]] — 苯二氮䓬类的详细构效关系</li><li>[[concept-barbiturates]] — 巴比妥类的化学性质和药理作用</li><li>[[concept-non-benzodiazepines]] — 非苯二氮䓬类的选择性优势</li><li>[[concept-gaba-receptor]] — GABA受体的分子机制</li><li>[[concept-drug-nomenclature]] — 系统性药物命名规律</li><li>[[concept-prodrug-design]] — 前药设计的原理</li><li>[[concept-privileged-structure]] — 优势结构与骨架跃迁</li></ul>
+<h3>核心实体链接</h3>
+<ul><li>[[entity-diazepam]] — 地西泮（苯二氮䓬类代表）</li><li>[[entity-estazolam]] — 艾司唑仑（含三唑环）</li><li>[[entity-phenobarbital]] — 苯巴比妥（巴比妥类代表）</li><li>[[entity-phenytoin-sodium]] — 苯妥英钠（乙内酰脲类代表）</li><li>[[entity-carbamazepine]] — 卡马西平（二苯并氮杂䓬类代表）</li><li>[[entity-pregabalin]] — 普瑞巴林（GABA类似物代表）</li><li>[[entity-zopiclone]] — 佐匹克隆（非苯二氮䓬类代表）</li></ul>
+<h3>对比页面链接</h3>
+<ul><li>[[comparison-benzodiazepines-vs-non-benzodiazepines]] — 苯二氮䓬类与非苯二氮䓬类的详细对比</li><li>[[comparison-sedative-hypnotics-vs-antiepileptic-drugs]] — 镇静催眠药与抗癫痫药的对比</li><li>[[comparison-antiepileptic-drug-types]] — 各类抗癫痫药的对比</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-9">
+        <div class="chapter-number">09</div>
+        <h2>学习要点总结</h2>
+<h3>必须掌握的知识点</h3>
+<ol class="numbered"><li><strong>命名规律</strong>：-zepam/-zolam/-barbital/-toin/-zepine词根对应的药物类型</li><li><strong>作用机制</strong>：GABA_A受体激动使Cl-通道开放</li><li><strong>受体亚型</strong>：BZ1与镇静相关，BZ2与认知记忆相关</li><li><strong>构效关系</strong>：1,2位并入三唑环提高代谢稳定性</li><li><strong>化学性质</strong>：巴比妥类的弱酸性和水解性</li><li><strong>代谢特点</strong>：主要代谢途径和排泄方式</li></ol>
+<h3>考试重点</h3>
+<ol class="numbered"><li>认结构/写结构（高频考点）</li><li>词根识别药物类型</li><li>构效关系分析</li><li>代谢途径描述</li></ol>
+<hr>
+<p><strong>来源</strong>：2025版药物化学（合集）- 第五章 镇静催眠药和抗癫痫药</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>中枢神经系统药物化学总览</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

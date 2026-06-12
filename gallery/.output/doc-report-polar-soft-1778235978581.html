@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抗癫痫药分类</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>抗癫痫药分类</h1><p class="cover-subtitle">concept / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.75</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">解决什么问题</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">工作原理</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">关键药物一览</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">命名规律</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">与其他概念的对比</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">典型应用</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">08</span>
+          <span class="toc-title">常见误区</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">09</span>
+          <span class="toc-title">关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">10</span>
+          <span class="toc-title">待探讨</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">11</span>
+          <span class="toc-title">来源</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">12</span>
+          <span class="toc-title">图示</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>定义</h2>
+<p>抗癫痫药是指用于预防和治疗癫痫发作的药物，根据化学结构可分为多个类别。抗癫痫药分类体系是一套系统化的药物分类方法，将具有相似化学结构和作用机制的抗癫痫药物归为一类，便于理解药物特性和临床应用。</p>
+<p>主要分类包括：</p>
+<ul><li><strong>巴比妥类</strong>：如[[entity-phenobarbital]]（苯巴比妥）</li><li><strong>乙内酰脲类</strong>：如[[entity-phenytoin-sodium]]（苯妥英钠）</li><li><strong>二苯并氮杂䓬类</strong>：如[[entity-carbamazepine]]（卡马西平）</li><li><strong>GABA类似物</strong>：如[[entity-pregabalin]]（普瑞巴林）</li><li><strong>脂肪羧酸类</strong>：如丙戊酸钠</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>解决什么问题</h2>
+<p>癫痫是一种以脑神经元异常放电引起反复痫性发作为特征的慢性神经系统疾病。抗癫痫药分类体系旨在解决以下问题：</p>
+<ol class="numbered"><li><strong>药物选择困难</strong>：不同类型的癫痫发作需要不同的抗癫痫药物，分类体系帮助临床医生根据发作类型选择合适的药物</li><li><strong>理解作用机制</strong>：同一类别的药物通常具有相似的作用机制，便于理解药理学基础</li><li><strong>预测不良反应</strong>：同类药物往往具有相似的不良反应谱，有助于不良反应的预防和处理</li><li><strong>药物研发指导</strong>：基于分类体系的构效关系研究，指导新药研发</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>工作原理</h2>
+<h3>共同作用机制</h3>
+<p>各类抗癫痫药均以<strong>GABA系统</strong>（γ-氨基丁酸系统）为主要作用靶点，通过增强GABA介导的抑制性神经传递来发挥抗癫痫作用。</p>
+<p><strong>GABA抑制性传递机制</strong>：</p>
+<div class="code-block"><pre>GABA（γ-氨基丁酸）
+      ↓
+GABA_A受体激活
+      ↓
+Cl⁻通道开放
+      ↓
+Cl⁻内流
+      ↓
+神经元超极化
+      ↓
+抑制性突触后电位（IPSP）
+      ↓
+神经元兴奋性降低
+      ↓
+抗癫痫作用</pre></div>
+<h3>各类药物作用特点</h3>
+<h4>巴比妥类</h4>
+<ul><li><strong>作用机制</strong>：作用于GABA受体（与苯二氮䓬类不同的结合位点），增强GABA介导的氯离子内流</li><li><strong>特点</strong>：属于第一代抗癫痫药，副作用较大，现主要用于抗癫痫</li></ul>
+<h4>乙内酰脲类</h4>
+<ul><li><strong>结构特点</strong>：属于巴比妥类同型药物</li><li><strong>代表药物</strong>：[[entity-phenytoin-sodium]]（苯妥英钠）</li><li><strong>代谢特点</strong>：主要氧化代谢，两个苯环只有一个氧化，与葡萄糖醛酸结合排出体外</li><li><strong>地位</strong>：最常用的三环类抗癫痫药</li></ul>
+<h4>二苯并氮杂䓬类</h4>
+<ul><li><strong>代表药物</strong>：[[entity-carbamazepine]]（卡马西平）</li><li><strong>适应症</strong>：用于[[entity-phenytoin-sodium]]（苯妥英钠）等难以控制的癫痫大发作部分性发作或其他全身性发作</li></ul>
+<h4>GABA类似物</h4>
+<ul><li><strong>代表药物</strong>：[[entity-pregabalin]]（普瑞巴林）</li><li><strong>特点</strong>：S-异构体具有活性</li><li><strong>作用</strong>：可抑制神经元兴奋性</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>关键药物一览</h2>
+<div class="comparison"><table><thead><tr><th>药物名称</th><th>分类</th><th>适应症</th><th>特点</th></tr></thead><tbody><tr><td>[[entity-phenobarbital]]（苯巴比妥）</td><td>巴比妥类</td><td>癫痫大发作</td><td>弱酸性，粉针剂临用前配制</td></tr><tr><td>[[entity-phenytoin-sodium]]（苯妥英钠）</td><td>乙内酰脲类</td><td>癫痫大发作首选</td><td>最常用的三环类抗癫痫药</td></tr><tr><td>[[entity-carbamazepine]]（卡马西平）</td><td>二苯并氮杂䓬类</td><td>难治性癫痫</td><td>用于其他药物难控制的发作</td></tr><tr><td>丙戊酸钠</td><td>脂肪羧酸类</td><td>广谱</td><td>用于多种类型癫痫发作</td></tr><tr><td>[[entity-pregabalin]]（普瑞巴林）</td><td>GABA类似物</td><td>部分性发作</td><td>S-异构体具有活性</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>命名规律</h2>
+<p>抗癫痫药的命名遵循严格的词根规律，掌握这些规律可快速推断药物的结构类型：</p>
+<div class="comparison"><table><thead><tr><th>词根</th><th>含义</th><th>结构类别</th></tr></thead><tbody><tr><td><strong>-barbital（巴比妥）</strong></td><td>巴比妥类</td><td>含环酰脲结构</td></tr><tr><td><strong>-toin（妥英）</strong></td><td>乙内酰脲类</td><td>乙内酰脲衍生物</td></tr><tr><td><strong>-zepine（西平）</strong></td><td>二苯并氮杂䓬类</td><td>含二苯并氮杂䓬母核</td></tr></tbody></table></div>
+<p><strong>记忆口诀</strong>：</p>
+<div class="quote"><p>抗癫痫药命名巧，barbital巴比妥，toin结尾妥英类，zepine结尾西平类</p></div>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>与其他概念的对比</h2>
+<h3>抗癫痫药 vs 镇静催眠药</h3>
+<div class="comparison"><table><thead><tr><th>对比项</th><th>抗癫痫药</th><th>镇静催眠药</th></tr></thead><tbody><tr><td><strong>主要目的</strong></td><td>预防和治疗癫痫发作</td><td>治疗失眠和焦虑</td></tr><tr><td><strong>主要分类</strong></td><td>巴比妥类、乙内酰脲类、二苯并氮杂䓬类</td><td>苯二氮䓬类、非苯二氮䓬类</td></tr><tr><td><strong>作用机制</strong></td><td>增强GABA抑制性传递</td><td>激动GABA_A受体</td></tr><tr><td><strong>代表药物</strong></td><td>苯巴比妥、苯妥英钠、卡马西平</td><td>地西泮、艾司唑仑、佐匹克隆</td></tr><tr><td><strong>临床应用</strong></td><td>癫痫大发作、小发作、部分性发作</td><td>失眠、焦虑、惊厥</td></tr></tbody></table></div>
+<h3>各类抗癫痫药对比</h3>
+<div class="comparison"><table><thead><tr><th>类别</th><th>代表药物</th><th>作用靶点</th><th>适应症</th></tr></thead><tbody><tr><td>巴比妥类</td><td>苯巴比妥</td><td>GABA受体</td><td>癫痫大发作</td></tr><tr><td>乙内酰脲类</td><td>苯妥英钠</td><td>GABA受体</td><td>癫痫大发作（首选）</td></tr><tr><td>二苯并氮杂䓬类</td><td>卡马西平</td><td>GABA受体</td><td>难治性癫痫部分性发作</td></tr><tr><td>GABA类似物</td><td>普瑞巴林</td><td>GABA受体</td><td>部分性发作</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>典型应用</h2>
+<h3>临床药物选择</h3>
+<p><strong>场景</strong>：癫痫大发作患者的药物治疗</p>
+<p><strong>方案选择</strong>：</p>
+<ol class="numbered"><li><strong>首选药物</strong>：[[entity-phenytoin-sodium]]（苯妥英钠）<br>- 最常用的三环类抗癫痫药<br>- 主要氧化代谢，两个苯环只有一个氧化<br>- 与葡萄糖醛酸结合排出体外</li></ol>
+<ol class="numbered"><li><strong>替代药物</strong>：<br>- [[entity-phenobarbital]]（苯巴比妥）：适用于需要肌肉注射的情况（粉针剂）<br>- 丙戊酸钠：广谱抗癫痫药</li></ol>
+<ol class="numbered"><li><strong>难治性病例</strong>：<br>- [[entity-carbamazepine]]（卡马西平）<br>- 用于其他药物难以控制的大发作部分性发作或其他全身性发作</li></ol>
+<h3>苯巴比妥的制剂特点</h3>
+<p><strong>问题</strong>：苯巴比妥具有弱酸性，其钠盐水溶液不稳定</p>
+<p><strong>解决方案</strong>：制成粉针剂，临用前配制</p>
+<p><strong>注意事项</strong>：</p>
+<ul><li>在吸湿情况下也能水解</li><li>必须临用前配制使用</li><li>不可提前溶解保存</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-8">
+        <div class="chapter-number">08</div>
+        <h2>常见误区</h2>
+<h3>误区一：所有抗癫痫药作用机制相同</h3>
+<p><strong>错误认知</strong>：认为所有抗癫痫药通过完全相同的机制发挥作用。</p>
+<p><strong>正确理解</strong>：虽然都以GABA系统为靶点，但不同类别的药物作用位点和方式有所不同：</p>
+<ul><li>巴比妥类作用于GABA受体的巴比妥酸结合位点</li><li>苯二氮䓬类增强GABA与受体的结合</li><li>乙内酰脲类稳定神经元膜电位</li></ul>
+<h3>误区二：新型抗癫痫药一定比传统药物好</h3>
+<p><strong>错误认知</strong>：盲目认为新型抗癫痫药（如普瑞巴林）优于传统药物。</p>
+<p><strong>正确理解</strong>：</p>
+<ul><li>传统药物（如苯妥英钠）疗效确切，价格低廉</li><li>新型药物可能有更好的耐受性或药代动力学特性</li><li>临床应根据具体情况选择合适的药物</li></ul>
+<h3>误区三：可以自行换用抗癫痫药</h3>
+<p><strong>错误认知</strong>：认为同类药物可以随意替换。</p>
+<p><strong>正确理解</strong>：</p>
+<ul><li>不同药物的代谢途径和相互作用不同</li><li>更换药物需要逐步过渡，避免癫痫发作</li><li>必须在医生指导下进行</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-9">
+        <div class="chapter-number">09</div>
+        <h2>关联知识</h2>
+<h3>上位概念</h3>
+<ul><li>[[concept-benzodiazepines|苯二氮䓬类]] - 镇静催眠药的主要类别</li><li>[[concept-barbiturates|巴比妥类]] - 包含苯巴比妥的药物类别</li><li>中枢神经系统药物分类</li></ul>
+<h3>相关实体</h3>
+<ul><li>[[entity-phenobarbital]]（苯巴比妥）- 巴比妥类代表药物</li><li>[[entity-phenytoin-sodium]]（苯妥英钠）- 乙内酰脲类代表药物</li><li>[[entity-carbamazepine]]（卡马西平）- 二苯并氮杂䓬类代表药物</li><li>[[entity-pregabalin]]（普瑞巴林）- GABA类似物代表药物</li><li>[[entity-gaba-a-receptor]]（GABA_A受体）- 药物作用靶点</li></ul>
+<h3>相关概念</h3>
+<ul><li>[[concept-drug-nomenclature|药物命名规律]] - 药物词根命名系统</li><li>[[concept-gaba-receptor-chloride-channel|GABA受体与氯离子通道]] - 作用机制详解</li><li>[[comparison-sedative-hypnotics-vs-antiepileptic-drugs|镇静催眠药与抗癫痫药对比]] - 类别对比分析</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-10">
+        <div class="chapter-number">10</div>
+        <h2>待探讨</h2>
+<ol class="numbered"><li><strong>新型抗癫痫药物的作用机制研究</strong>：随着药物化学的发展，不断有新型抗癫痫药物涌现，其作用机制可能涉及除GABA系统外的其他靶点</li><li><strong>抗癫痫药物的个体化治疗</strong>：基于药物基因组学的精准用药策略</li><li><strong>耐药性机制</strong>：癫痫患者长期用药后产生耐药性的分子机制</li><li><strong>药物联合应用</strong>：不同类别抗癫痫药物的协同作用机制</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-11">
+        <div class="chapter-number">11</div>
+        <h2>来源</h2>
+<p>[^1]: 《药物化学》第五章 镇静催眠药和抗癫痫药，2025版-药物化学（合集）</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+
+      <section class="chapter" id="chapter-12">
+        <div class="chapter-number">12</div>
+        <h2>图示</h2>
+<div class="code-block"><span class="code-label">MERMAID</span><pre>mindmap
+  root((抗癫痫药))
+    巴比妥类
+      苯巴比妥
+      异戊巴比妥
+      硫喷妥
+    乙内酰脲类
+      苯妥英钠
+    二苯并氮杂䓬类
+      卡马西平
+    脂肪羧酸类
+      丙戊酸钠
+    GABA类似物
+      普瑞巴林</pre></div>
+<div class="quote"><p>抗癫痫药分类思维导图：展示五大类及主要代表药物</p></div>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>抗癫痫药分类</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

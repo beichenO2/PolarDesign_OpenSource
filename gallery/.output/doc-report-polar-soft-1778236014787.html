@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>环氧化酶（COX）</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>环氧化酶（COX）</h1><p class="cover-subtitle">entity / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.75</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">详细属性</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">工作原理</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">使用场景</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">优缺点</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">注意事项</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">原文证据</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">08</span>
+          <span class="toc-title">关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">09</span>
+          <span class="toc-title">来源</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>定义</h2>
+<p>环氧化酶（Cyclooxygenase，COX）是花生四烯酸代谢途径中的关键酶，全称为前列腺素内过氧化物合成酶（Prostaglandin Endoperoxide Synthase）。该酶具有双重催化功能：一是环氧化活性，将花生四烯酸转化为PGG₂；二是过氧化物酶活性，将PGG₂还原为PGH₂。PGH₂随后被各特异性合酶转化为多种前列腺素（PGD₂、PGE₂、PGF₂α、PGI₂）和血栓素（TXA₂）。</p>
+<p>环氧化酶是非甾体抗炎药（NSAIDs）发挥抗炎、解热、镇痛作用的主要分子靶点。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>详细属性</h2>
+<h3>基本信息</h3>
+<div class="comparison"><table><thead><tr><th>属性</th><th>说明</th></tr></thead><tbody><tr><td>全称</td><td>前列腺素内过氧化物合成酶（Prostaglandin Endoperoxide Synthase）</td></tr><tr><td>英文缩写</td><td>COX</td></tr><tr><td>酶分类</td><td>氧化还原酶（EC 1.14.99.1）</td></tr><tr><td>基因位置</td><td>COX-1: 染色体9q32-q33.3; COX-2: 染色体1q25.2-q25.3</td></tr><tr><td>蛋白结构</td><td>同源二聚体，每个亚基约600个氨基酸残基</td></tr></tbody></table></div>
+<h3>COX-1与COX-2比较</h3>
+<div class="comparison"><table><thead><tr><th>特征</th><th>COX-1</th><th>COX-2</th></tr></thead><tbody><tr><td>又称</td><td>结构型（Constitutive）</td><td>诱导型（Inducible）</td></tr><tr><td>表达特点</td><td>组成性表达</td><td>需诱导表达</td></tr><tr><td>组织分布</td><td>胃肠道、肾脏、血小板、血管内皮</td><td>炎症部位、肿瘤组织</td></tr><tr><td>生理功能</td><td>维持胃黏膜完整、调节血小板功能、保护肾脏</td><td>参与炎症、疼痛、发热</td></tr><tr><td>抑制剂副作用</td><td>胃肠道损伤、出血</td><td>心血管风险</td></tr></tbody></table></div>
+<h3>催化反应</h3>
+<p><strong>总体反应式：</strong></p>
+<div class="code-block"><pre>花生四烯酸 + 2O₂ + NAD(P)H → PGH₂ + H₂O + NAD(P)⁺</pre></div>
+<p><strong>反应步骤：</strong></p>
+<ol class="numbered"><li>花生四烯酸 + O₂ → PGG₂（环氧化反应）</li><li>PGG₂ + NAD(P)H → PGH₂（过氧化物酶反应）</li><li>PGH₂ → 各种前列腺素（通过特异性合酶）</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>工作原理</h2>
+<h3>催化机制</h3>
+<p>环氧化酶的催化中心位于酶蛋白内部的长疏水性通道。花生四烯酸从膜双分子层进入通道，在活性位点发生以下反应：</p>
+<ol class="numbered"><li><strong>酪氨酸残基自由基形成</strong>：活性位点的Tyr385失去一个电子形成酪氨酰自由基</li><li><strong>氢原子提取</strong>：Tyr385•从花生四烯酸C13位置提取氢原子，形成花生四烯酸自由基</li><li><strong>氧分子插入</strong>：两个氧分子依次插入，形成五元环内过氧化物中间体</li><li><strong>环化与还原</strong>：中间体发生内酯化形成PGG₂，再被还原为PGH₂</li></ol>
+<h3>NSAIDs抑制机制</h3>
+<p>NSAIDs通过竞争性或非竞争性方式抑制COX活性：</p>
+<ul><li><strong>竞争性抑制</strong>：大多数NSAIDs与花生四烯酸竞争结合活性位点</li><li><strong>非竞争性抑制</strong>：阿司匹林通过共价修饰丝氨酸残基（Ser530）实现不可逆抑制</li><li><strong>双抑制位点</strong>：某些NSAIDs同时作用于COX-1和COX-2的不同结合位点</li></ul>
+<p><strong>阿司匹林的特异性机制：</strong></p>
+<p>阿司匹林乙酰化COX-1的Ser530残基，阻止花生四烯酸进入活性位点。由于血小板COX-1的抑制不可逆，需要等新生血小板生成（约7-10天）才能恢复功能。</p>
+<h3>选择性抑制的分子基础</h3>
+<p>COX-1和COX-2活性位点的差异：</p>
+<ul><li>COX-2的活性位点比COX-1大约20%（由于Ile523→Val523取代）</li><li>这一差异使得大体积的coxib类药物只能选择性结合COX-2</li><li>COX-2还有一个侧袋（side pocket），可与特异性抑制剂形成额外氢键</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>使用场景</h2>
+<h3>临床应用</h3>
+<ol class="numbered"><li><strong>抗炎镇痛</strong>：通过抑制COX-2减少前列腺素合成</li><li><strong>解热治疗</strong>：PGE₂作用于下丘脑体温调定点</li><li><strong>抗血小板聚集</strong>：通过抑制COX-1减少TXA₂生成</li><li><strong>抗肿瘤</strong>：选择性COX-2抑制剂可抑制肿瘤生长和血管生成</li></ol>
+<h3>代表性药物</h3>
+<div class="comparison"><table><thead><tr><th>药物</th><th>COX选择性</th><th>抑制特点</th></tr></thead><tbody><tr><td>阿司匹林</td><td>COX-1 &gt; COX-2</td><td>不可逆抑制</td></tr><tr><td>布洛芬</td><td>非选择性</td><td>可逆性抑制</td></tr><tr><td>双氯芬酸钠</td><td>非选择性</td><td>可逆性抑制</td></tr><tr><td>塞来昔布</td><td>选择性COX-2</td><td>可逆性抑制</td></tr><tr><td>罗非昔布</td><td>选择性COX-2</td><td>可逆性抑制（已撤市）</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>优缺点</h2>
+<h3>作为药物靶点的优点</h3>
+<ul><li>参与炎症、疼痛、发热等多种病理过程，是理想的治疗靶点</li><li>两亚型的差异表达为选择性药物开发提供空间</li><li>抑制效果与临床疗效呈正相关</li></ul>
+<h3>作为药物靶点的缺点</h3>
+<ul><li>抑制COX-1导致胃肠道不良反应</li><li>抑制COX-2可能增加心血管事件风险</li><li>两种亚型的功能存在部分重叠，完全区分困难</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>注意事项</h2>
+<h3>临床用药注意</h3>
+<ol class="numbered"><li><strong>胃肠道保护</strong>：长期使用NSAIDs时应加用质子泵抑制剂</li><li><strong>心血管评估</strong>：有心血管疾病史者慎用选择性COX-2抑制剂</li><li><strong>剂量个体化</strong>：根据患者反应调整药物剂量</li><li><strong>避免联用</strong>：同类NSAIDs不宜联用</li></ol>
+<h3>特殊人群用药</h3>
+<ul><li><strong>老年人</strong>：肾功能下降，需减量</li><li><strong>孕妇</strong>：可能影响胎儿动脉导管闭合</li><li><strong>儿童</strong>：病毒感染时禁用阿司匹林（瑞氏综合征）</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>原文证据</h2>
+<div class="quote"><p>&quot;在环氧合酶（COX）催化下，氧化代谢成前列腺素（PG）和血栓素（TX）等&quot;</p></div>
+<div class="quote"><p>&quot;AA经LOX催化生成LTs，LTs是一类炎症介质，其中LTC₄、LTD₄、LTE₄为过敏性慢反应物质主要成分&quot;</p></div>
+<div class="quote"><p>&quot;解热镇痛药阿司匹林具有抗血栓素的作用→用于治疗心血管疾病&quot;</p></div>
+      </section>
+
+      <section class="chapter" id="chapter-8">
+        <div class="chapter-number">08</div>
+        <h2>关联知识</h2>
+<ul><li>[[entity-arachidonic-acid]]：环氧化酶的底物，花生四烯酸</li><li>[[entity-prostaglandin]]：环氧化酶的主要产物，炎症介质</li><li>[[concept-nsaids]]：非甾体抗炎药通过抑制COX发挥作用</li><li>[[entity-aspirin]]：通过不可逆乙酰化COX-1发挥作用的典型药物</li><li>[[entity-ibuprofen]]：非选择性COX抑制剂的代表药物</li><li>[[entity-celecoxib]]：选择性COX-2抑制剂的代表药物</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-9">
+        <div class="chapter-number">09</div>
+        <h2>来源</h2>
+<p>[^1]: 2025版药物化学（合集）—— 第九章 非甾体抗炎药</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>环氧化酶（COX）</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双氯芬酸钠</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>双氯芬酸钠</h1><p class="cover-subtitle">entity / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.75</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">一、定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">二、详细属性</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">三、工作原理</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">四、使用场景</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">五、构效关系</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">六、相关知识链接</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">七、来源</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>一、定义</h2>
+<p>双氯芬酸钠（Diclofenac Sodium）是一种常用的非甾体抗炎药（NSAIDs），属于芳基乙酸类药物。它通过抑制环氧化酶（COX）活性，阻断花生四烯酸向前列腺素的转化，从而发挥解热、镇痛和抗炎作用。双氯芬酸钠是国际上使用最广泛的非甾体抗炎药，在临床上广泛用于治疗各种炎症性疾病和疼痛症状。</p>
+<p>在药物化学分类体系中，双氯芬酸钠属于：</p>
+<ul><li><strong>上级概念</strong>：[[concept-nsaids]]（非甾体抗炎药）</li><li><strong>药物类别</strong>：芳基乙酸类（与吲哚美辛同类）</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>二、详细属性</h2>
+<h3>2.1 基本信息表</h3>
+<div class="comparison"><table><thead><tr><th>属性</th><th>内容</th></tr></thead><tbody><tr><td>化学分类</td><td>芳基乙酸类</td></tr><tr><td>药物类别</td><td>非选择性NSAIDs</td></tr><tr><td>作用靶点</td><td>环氧化酶（COX-1和COX-2）</td></tr><tr><td>作用机制</td><td>COX抑制剂，减少前列腺素合成</td></tr><tr><td>临床地位</td><td>国际上使用最广泛的NSAIDs</td></tr><tr><td>特殊性质</td><td>对光敏感</td></tr></tbody></table></div>
+<h3>2.2 药理学特性</h3>
+<div class="comparison"><table><thead><tr><th>特性</th><th>说明</th></tr></thead><tbody><tr><td>抗炎作用</td><td>强效</td></tr><tr><td>镇痛作用</td><td>强效</td></tr><tr><td>解热作用</td><td>有效</td></tr><tr><td>起效速度</td><td>起效较快</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>三、工作原理</h2>
+<h3>3.1 作用机制</h3>
+<p>双氯芬酸钠的作用机制与[[concept-nsaids|NSAIDs]]类药物一致，通过抑制[[entity-cyclooxygenase|环氧化酶]]（COX）发挥作用。当细胞膜受到刺激时，磷脂酶催化细胞膜磷脂水解释放花生四烯酸（AA）。花生四烯酸在正常情况下经COX催化生成前列腺素（PG）和血栓素（TX），这些物质是重要的炎症介质，可导致：</p>
+<ul><li><strong>发热</strong>：前列腺素作用于下丘脑体温调节中枢</li><li><strong>疼痛</strong>：前列腺素降低痛阈，增强对疼痛刺激的敏感性</li><li><strong>炎症</strong>：前列腺素引起血管扩张、渗出增加</li></ul>
+<p>双氯芬酸钠通过抑制COX酶活性，阻断前列腺素的合成，从而减轻炎症反应、缓解疼痛和降低体温。</p>
+<h3>3.2 与其他NSAIDs的比较</h3>
+<p>作为芳基乙酸类NSAIDs，双氯芬酸钠与同类药物（如吲哚美辛）具有相似的化学结构和作用机制。与[[entity-ibuprofen|布洛芬]]（芳基丙酸类）相比，双氯芬酸钠的抗炎镇痛作用通常更强。与选择性COX-2抑制剂（如[[entity-celecoxib|塞来昔布]]）相比，双氯芬酸钠对COX-1和COX-2均有抑制作用，因此可能具有更强的胃肠道刺激风险。</p>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>四、使用场景</h2>
+<h3>4.1 临床适应症</h3>
+<p>双氯芬酸钠主要用于以下疾病的治疗：</p>
+<ul><li>类风湿性关节炎</li><li>骨关节炎</li><li>强直性脊柱炎</li><li>痛风性关节炎</li><li>术后疼痛</li><li>各种软组织损伤引起的疼痛</li><li>头痛、牙痛等中等程度疼痛</li></ul>
+<h3>4.2 使用注意事项</h3>
+<div class="comparison"><table><thead><tr><th>注意事项</th><th>说明</th></tr></thead><tbody><tr><td>光敏反应</td><td>双氯芬酸钠对光敏感，应避光保存，避免长时间阳光照射</td></tr><tr><td>胃肠道反应</td><td>可能引起恶心、呕吐、消化不良，严重者可致消化道溃疡出血</td></tr><tr><td>心血管风险</td><td>与其他NSAIDs一样，可能增加心血管事件风险</td></tr><tr><td>肝肾功能</td><td>长期使用需监测肝肾功能</td></tr><tr><td>妊娠期</td><td>孕妇慎用，尤其是妊娠晚期</td></tr></tbody></table></div>
+<h3>4.3 优缺点总结</h3>
+<p><strong>优点</strong>：</p>
+<ul><li>国际上使用最广泛的NSAIDs之一，临床经验丰富</li><li>抗炎镇痛作用强</li><li>起效较快</li><li>有多种剂型可供选择（口服、注射、外用等）</li></ul>
+<p><strong>缺点</strong>：</p>
+<ul><li>可能引起胃肠道刺激和溃疡</li><li>对光敏感，保存条件要求较高</li><li>可能增加心血管风险</li><li>长期使用需监测肝肾功能</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>五、构效关系</h2>
+<h3>5.1 芳基乙酸类药物共同特征</h3>
+<p>双氯芬酸钠作为芳基乙酸类药物，与同类的吲哚美辛等具有相似的构效关系特征：</p>
+<ul><li>乙酸侧链连接在芳环上</li><li>芳环上的取代基影响药物活性和药代动力学</li><li>分子结构决定了与COX酶的结合能力</li></ul>
+<h3>5.2 记忆要点</h3>
+<div class="comparison"><table><thead><tr><th>药物</th><th>分类</th><th>记忆要点</th></tr></thead><tbody><tr><td>双氯芬酸钠</td><td>芳基乙酸类</td><td>国际上使用最广泛的NSAIDs</td></tr><tr><td>吲哚美辛</td><td>芳基乙酸类</td><td>对光敏感</td></tr><tr><td>布洛芬</td><td>芳基丙酸类</td><td>以外消旋形式应用</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>六、相关知识链接</h2>
+<h3>6.1 药物分类体系</h3>
+<p>双氯芬酸钠在NSAIDs药物分类体系中的位置：</p>
+<div class="code-block"><pre>非甾体抗炎药（NSAIDs）
+├── 非选择性COX抑制剂
+│   ├── 芳基乙酸类
+│   │   ├── 双氯芬酸钠 ←
+│   │   └── 吲哚美辛
+│   ├── 芳基丙酸类
+│   │   ├── 布洛芬
+│   │   └── 萘普生
+│   ├── 水杨酸类
+│   │   └── 阿司匹林
+│   └── 1,2-苯并噻嗪类
+│       └── 吡罗昔康
+└── 选择性COX-2抑制剂
+    ├── 塞来昔布
+    └── 艾瑞昔布</pre></div>
+<h3>6.2 交叉引用</h3>
+<ul><li>[[concept-nsaids]] - 非甾体抗炎药总概念</li><li>[[concept-cox-inhibition]] - COX抑制机制</li><li>[[concept-arachidonic-acid-pathway]] - 花生四烯酸代谢途径</li><li>[[entity-aspirin]] - 阿司匹林（比较：水杨酸类）</li><li>[[entity-ibuprofen]] - 布洛芬（比较：芳基丙酸类）</li><li>[[entity-celecoxib]] - 塞来昔布（比较：选择性COX-2抑制剂）</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>七、来源</h2>
+<p>[^1]: 2025版药物化学（合集）—— 第九章 非甾体抗炎药</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>双氯芬酸钠</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

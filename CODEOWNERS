@@ -1,0 +1,11 @@
+# CODEOWNERS — PolarDesign 沙箱内 / 沙箱外 写权限分发
+
+# 默认（沙箱内）：仅 PolarDesign 负责 Agent
+*                       @polardesign-agent
+
+# 沙箱外：所有 Agent 可读写
+/contracts/             @polardesign-agent @other-agents
+/tests/contracts/       @polardesign-agent @other-agents
+
+# 项目龙虾目录：PolarPilot 写
+/lobster/               @polarpilot-agent

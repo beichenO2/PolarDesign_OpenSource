@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花生四烯酸途径</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>花生四烯酸途径</h1><p class="cover-subtitle">concept / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.8</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">一、定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">二、解决什么问题</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">三、工作原理</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">四、关键分子与功能</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">五、典型应用</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">六、与其他概念的对比</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">七、常见误区</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">08</span>
+          <span class="toc-title">八、关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">09</span>
+          <span class="toc-title">九、来源</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">10</span>
+          <span class="toc-title">图示</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>一、定义</h2>
+<p>花生四烯酸途径（Arachidonic Acid Pathway）是机体重要的炎症介质合成通路。当细胞膜受到各种刺激（如创伤、感染、免疫复合物沉积等）时，细胞膜磷脂在磷脂酶A₂和磷脂酶C的催化下水解释放出花生四烯酸（Arachidonic Acid，AA）。游离的花生四烯酸随后进入两条主要的代谢途径：</p>
+<ol class="numbered"><li><strong>环氧化酶（COX）途径</strong>：经COX催化与氧气结合，生成前列腺素（Prostaglandins，PG）和血栓素（Thromboxanes，TX）</li><li><strong>脂氧合酶（LOX）途径</strong>：经LOX催化生成白三烯（Leukotrienes，LT）</li></ol>
+<p>这两类炎症介质在炎症反应、疼痛传导、发热调节、血小板聚集等生理病理过程中发挥重要作用。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>二、解决什么问题</h2>
+<p>花生四烯酸途径的存在说明了炎症反应是如何在分子水平上被启动和放大的。当机体受到损伤或感染时，需要一种机制来：</p>
+<ol class="numbered"><li><strong>传递损伤信号</strong>：通过前列腺素等介质将信号传递给神经系统，产生疼痛感</li><li><strong>启动炎症反应</strong>：前列腺素导致血管扩张、通透性增加，引起红肿热痛</li><li><strong>调节体温</strong>：前列腺素作用于下丘脑体温调节中枢，引起发热</li><li><strong>保护机体</strong>：适度的炎症反应有助于清除病原体和促进组织修复</li></ol>
+<p>然而，过度的炎症反应会导致疾病症状，因此需要[[concept-cox-inhibition|NSAIDs类药物]]来调控这一途径。</p>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>三、工作原理</h2>
+<h3>3.1 花生四烯酸的释放</h3>
+<div class="code-block"><pre>细胞膜磷脂
+    ↓ 磷脂酶A₂ / 磷脂酶C
+花生四烯酸（AA）
+    ↓
+┌─────────────────────────────────────┐
+│                                     │
+│   ┌──────────┐      ┌──────────┐    │
+│   │ COX途径  │      │ LOX途径  │    │
+│   └────┬─────┘      └────┬─────┘    │
+│        ↓                 ↓           │
+│   前列腺素(PG)      白三烯(LT)       │
+│   血栓素(TX)           │           │
+│        │               │           │
+└────────┼─────────────────┼───────────┘
+         ↓                 ↓
+      炎症反应         炎症反应</pre></div>
+<h3>3.2 COX途径详解</h3>
+<p>环氧化酶（Cyclooxygenase，COX）途径的过程：</p>
+<ol class="numbered"><li><strong>酶催化反应</strong>：花生四烯酸在COX催化下与O₂结合</li><li><strong>产物生成</strong>：<br>- 前列腺素G₂（PGG₂）→ 前列腺素H₂（PGH₂）→ 其他前列腺素<br>- 血栓素A₂（TXA₂）</li><li><strong>主要产物</strong>：<br>- PGE₂：致热、致痛、扩血管<br>- PGI₂（前列环素）：扩血管、抑制血小板聚集<br>- TXA₂：缩血管、促进血小板聚集</li></ol>
+<p><strong>COX的两种亚型</strong>：</p>
+<ul><li><strong>COX-1（结构型）</strong>：生理条件下表达，保护胃粘膜、维持血小板功能</li><li><strong>COX-2（诱导型）</strong>：炎症时诱导表达，参与炎症反应</li></ul>
+<h3>3.3 LOX途径详解</h3>
+<p>脂氧合酶（Lipoxygenase，LOX）途径的过程：</p>
+<ol class="numbered"><li><strong>酶催化反应</strong>：花生四烯酸在LOX催化下氧化</li><li><strong>产物生成</strong>：<br>- 5-脂氧合酶生成白三烯A₄（LTA₄）<br>- LTA₄进一步转化为LTC₄、LTD₄、LTE₄</li><li><strong>主要产物功能</strong>：<br>- LTC₄、LTD₄、LTE₄：过敏性慢反应物质的主要成分<br>- 增加血管通透性<br>- 促进血浆渗出<br>- 支气管收缩（哮喘的病理基础）</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>四、关键分子与功能</h2>
+<h3>4.1 主要炎症介质一览表</h3>
+<div class="comparison"><table><thead><tr><th>介质类型</th><th>代表物质</th><th>主要功能</th></tr></thead><tbody><tr><td>前列腺素</td><td>PGE₂</td><td>致热、致痛、扩血管、增强毛细血管通透性</td></tr><tr><td>前列腺素</td><td>PGI₂</td><td>扩血管、抑制血小板聚集</td></tr><tr><td>血栓素</td><td>TXA₂</td><td>缩血管、促进血小板聚集</td></tr><tr><td>白三烯</td><td>LTC₄/LTD₄/LTE₄</td><td>增加血管通透性、支气管收缩、过敏反应</td></tr></tbody></table></div>
+<h3>4.2 花生四烯酸途径的调控</h3>
+<p><strong>上游调控</strong>：</p>
+<ul><li>磷脂酶A₂抑制剂可阻断花生四烯酸释放</li><li>糖皮质激素诱导脂皮素合成，抑制磷脂酶A₂</li></ul>
+<p><strong>下游调控</strong>：</p>
+<ul><li>NSAIDs抑制COX活性，减少前列腺素生成</li><li>选择性COX-2抑制剂特异性抑制炎症部位的COX-2</li><li>LOX抑制剂可减少白三烯生成</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>五、典型应用</h2>
+<h3>5.1 发热的发生机制</h3>
+<div class="code-block"><pre>感染/损伤
+    ↓
+免疫细胞释放IL-1、IL-6、TNF-α
+    ↓
+诱导下丘脑COX-2表达
+    ↓
+PGE₂合成增加
+    ↓
+体温调定点上移
+    ↓
+发热</pre></div>
+<p><strong>临床应用</strong>：NSAIDs通过抑制COX减少PGE₂合成，从而降低体温。</p>
+<h3>5.2 痛风的病理机制</h3>
+<p>痛风与花生四烯酸途径的关系：</p>
+<div class="code-block"><pre>尿酸代谢异常
+    ↓
+尿酸钠沉积于关节
+    ↓
+炎症反应激活
+    ↓
+白细胞吞噬尿酸钠结晶
+    ↓
+释放炎症介质（PG、LT等）
+    ↓
+急性关节红肿热痛</pre></div>
+<p><strong>治疗策略</strong>：</p>
+<ul><li>别嘌醇/非布司他：抑制黄嘌呤氧化酶，减少尿酸生成</li><li>秋水仙碱：抑制中性粒细胞趋化和吞噬</li><li>NSAIDs：抑制炎症介质合成</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>六、与其他概念的对比</h2>
+<h3>6.1 COX途径 vs LOX途径</h3>
+<div class="comparison"><table><thead><tr><th>特征</th><th>COX途径</th><th>LOX途径</th></tr></thead><tbody><tr><td>催化酶</td><td>环氧化酶</td><td>脂氧合酶</td></tr><tr><td>主要产物</td><td>前列腺素、血栓素</td><td>白三烯</td></tr><tr><td>致炎作用</td><td>直接致热、致痛</td><td>增强血管通透性、支气管收缩</td></tr><tr><td>药物靶点</td><td>NSAIDs抑制此途径</td><td>LOX抑制剂</td></tr><tr><td>代表药物</td><td>阿司匹林、布洛芬</td><td>齐留通</td></tr></tbody></table></div>
+<h3>6.2 COX-1 vs COX-2</h3>
+<div class="comparison"><table><thead><tr><th>特征</th><th>COX-1</th><th>COX-2</th></tr></thead><tbody><tr><td>别名</td><td>结构型</td><td>诱导型</td></tr><tr><td>表达条件</td><td>生理条件下持续表达</td><td>炎症时诱导表达</td></tr><tr><td>生理功能</td><td>保护胃粘膜、维持肾血流、调节血小板</td><td>参与炎症反应</td></tr><tr><td>被抑制后果</td><td>胃肠道不良反应、血小板功能减退</td><td>抗炎作用、心血管风险增加</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>七、常见误区</h2>
+<h3>7.1 误区一：NSAIDs只抑制COX</h3>
+<p>实际上，部分NSAIDs同时对LOX有一定抑制作用，这也是某些NSAIDs在治疗哮喘方面可能有益的原因（阿司匹林诱发哮喘除外）。</p>
+<h3>7.2 误区二：选择性COX-2抑制剂完全安全</h3>
+<p>选择性COX-2抑制剂虽然减少胃肠道副作用，但由于抑制了血管内皮PGI₂的合成而未抑制血小板TXA₂，可能导致血栓素/前列环素失衡，增加心血管事件风险。</p>
+<h3>7.3 误区三：白三烯只参与过敏反应</h3>
+<p>白三烯也是重要的炎症介质，参与慢性炎症、动脉粥样硬化、肿瘤转移等病理过程。</p>
+      </section>
+
+      <section class="chapter" id="chapter-8">
+        <div class="chapter-number">08</div>
+        <h2>八、关联知识</h2>
+<h3>8.1 上游通路</h3>
+<ul><li>[[entity-arachidonic-acid|花生四烯酸]]：本途径的起始底物</li><li>磷脂酶A₂：催化磷脂水解释放花生四烯酸的关键酶</li></ul>
+<h3>8.2 下游产物</h3>
+<ul><li>[[entity-prostaglandin|前列腺素]]：COX途径的主要产物</li><li>白三烯（LT）：LOX途径的主要产物</li></ul>
+<h3>8.3 药物靶点</h3>
+<ul><li>[[entity-cyclooxygenase|环氧化酶]]：NSAIDs的作用靶点</li><li>脂氧合酶：抗白三烯药物的作用靶点</li></ul>
+<h3>8.4 相关疾病</h3>
+<ul><li>[[concept-nsaids|非甾体抗炎药]]：基于此途径的抗炎药物</li><li>[[concept-gout-treatment|痛风治疗药]]：针对尿酸代谢异常的药物</li><li>支气管哮喘：白三烯在哮喘发病中起重要作用</li></ul>
+<h3>8.5 待探讨问题</h3>
+<ol class="numbered"><li>LOX抑制剂与NSAIDs联用是否能提高抗炎疗效？</li><li>是否存在同时抑制COX和LOX的双重抑制剂？</li><li>花生四烯酸途径与其他炎症通路（如NF-κB通路）的交互作用如何？</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-9">
+        <div class="chapter-number">09</div>
+        <h2>九、来源</h2>
+<p>[^1]: 2025版药物化学（合集）—— 第九章 非甾体抗炎药 [^2]: 药化掌握结构汇总-打印版</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+
+      <section class="chapter" id="chapter-10">
+        <div class="chapter-number">10</div>
+        <h2>图示</h2>
+<div class="code-block"><span class="code-label">MERMAID</span><pre>flowchart TD
+    A[细胞膜磷脂] --&gt;|磷脂酶A₂/磷脂酶C| B[花生四烯酸AA]
+    B --&gt; C[代谢途径选择]
+    
+    C --&gt; D[COX途径]
+    C --&gt; E[LOX途径]
+    
+    D --&gt; D1[环氧合酶COX]
+    D1 --&gt; D2[PGG₂]
+    D2 --&gt; D3[PGH₂]
+    D3 --&gt; D4[PGE₂]
+    D3 --&gt; D5[PGI₂]
+    D3 --&gt; D6[TXA₂]
+    
+    E --&gt; E1[脂氧合酶LOX]
+    E1 --&gt; E2[5-HPETE]
+    E2 --&gt; E3[LTA₄]
+    E3 --&gt; E4[LTB₄]
+    E3 --&gt; E5[LTC₄ LTD₄ LTE₄]
+    
+    D4 --&gt; F[致热 致痛 扩血管]
+    D5 --&gt; G[抑制血小板聚集]
+    D6 --&gt; H[促进血小板聚集]
+    E4 --&gt; I[趋化炎症细胞]
+    E5 --&gt; J[过敏反应 支气管收缩]
+    
+    style A fill:#FFE66D,stroke:#333
+    style B fill:#FF6B6B,stroke:#333
+    style D fill:#4ECDC4,stroke:#333
+    style E fill:#45B7D1,stroke:#333</pre></div>
+<div class="quote"><p>花生四烯酸代谢途径流程图</p></div>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>花生四烯酸途径</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

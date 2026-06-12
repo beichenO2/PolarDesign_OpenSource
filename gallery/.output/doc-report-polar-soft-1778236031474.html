@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布洛芬</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>布洛芬</h1><p class="cover-subtitle">entity / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.85</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">一、定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">二、化学结构特征</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">三、药理学特征</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">四、临床应用</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">五、记忆要点</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">六、注意事项</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">七、关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">08</span>
+          <span class="toc-title">八、来源</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>一、定义</h2>
+<p>布洛芬（Ibuprofen）是一种芳基丙酸类非甾体抗炎药（NSAIDs），化学名称为2-(4-异丁基苯基)丙酸，分子式C₁₃H₁₈O₂。作为-Profen（洛芬）类药物的代表，布洛芬通过抑制环氧化酶（COX）活性，阻断花生四烯酸向前列腺素的转化，从而发挥解热、镇痛和抗炎作用。</p>
+<p>布洛芬属于[[concept-nsaids]]范畴下的芳基丙酸类药物，与[[entity-diclofenac-sodium|双氯芬酸钠]]（芳基乙酸类）、[[entity-aspirin|阿司匹林]]（水杨酸类）共同构成非选择性COX抑制剂的主要成员。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>二、化学结构特征</h2>
+<h3>2.1 基本结构</h3>
+<p>布洛芬的化学结构包含以下关键特征：</p>
+<ul><li><strong>芳环结构</strong>：4-异丁基苯基作为药效团的核心</li><li><strong>丙酸侧链</strong>：-CH(CH₃)COOH 是保持抗炎活性的必需基团</li><li><strong>手性中心</strong>：α-碳原子产生一对对映异构体</li></ul>
+<h3>2.2 命名规则</h3>
+<div class="comparison"><table><thead><tr><th>词根</th><th>含义</th><th>药物举例</th></tr></thead><tbody><tr><td>-profen（洛芬）</td><td>芳基丙酸类COX抑制剂</td><td>布洛芬、萘普生、酮洛芬</td></tr></tbody></table></div>
+<h3>2.3 立体化学</h3>
+<p>布洛芬分子中含有一个手性碳原子，存在R-(-)和S-(+)两种对映异构体。</p>
+<p><strong>构型-活性关系</strong>：</p>
+<ul><li><strong>S-(+)构型</strong>：活性构型，抗炎活性强</li><li><strong>R-(-)构型</strong>：无活性或低活性</li><li><strong>活性差异</strong>：S-(+)构型活性是R-(-)构型的<strong>100倍</strong></li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>三、药理学特征</h2>
+<h3>3.1 作用机制</h3>
+<p>布洛芬通过[[concept-cox-inhibition]]发挥以下作用：</p>
+<ol class="numbered"><li><strong>解热作用</strong>：作用于下丘脑体温调节中枢，使发热病人体温降至正常</li><li><strong>镇痛作用</strong>：提高痛阈，对慢性钝痛有效，对创伤性剧痛及绞痛无效</li><li><strong>抗炎作用</strong>：减轻炎症反应，缓解红肿热痛症状</li></ol>
+<h3>3.2 体内代谢与构型转化</h3>
+<p>布洛芬的最大特点是其<strong>体内构型逆转</strong>现象：</p>
+<div class="quote"><p>在体内酶催化下，R-(-)-布洛芬发生构型逆转，转变为S-(+)布洛芬。在消化道滞留的时间越长，其S:R的比值就越大。</p></div>
+<p>这一特性使得布洛芬可以以外消旋体形式给药，具有重要的临床意义：</p>
+<ul><li>R-(-)进入体内后，可被酶催化转化为有活性的S-(+)形式</li><li>不需要分离提纯光学异构体，简化生产工艺</li><li>降低药物研发和生产成本</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>四、临床应用</h2>
+<h3>4.1 适应症</h3>
+<p>布洛芬主要用于：</p>
+<ul><li>感冒、流感等引起的发热</li><li>头痛、牙痛、肌肉痛、神经痛等中等程度疼痛</li><li>风湿性关节炎、骨关节炎等炎症性疾病</li><li>痛经</li></ul>
+<h3>4.2 给药特点</h3>
+<div class="comparison"><table><thead><tr><th>特点</th><th>说明</th></tr></thead><tbody><tr><td>光学异构体</td><td>外消旋体（RS混合物）</td></tr><tr><td>口服吸收</td><td>吸收良好，1-2小时达血药峰浓度</td></tr><tr><td>代谢特点</td><td>R→S构型体内转化，滞留时间影响S:R比值</td></tr><tr><td>安全性</td><td>相比阿司匹林，胃肠道刺激较轻</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>五、记忆要点</h2>
+<h3>5.1 考试重点</h3>
+<p><strong>为什么布洛芬以消旋体给药？</strong></p>
+<p>这是药化考试经典题目：</p>
+<div class="quote"><p>布洛芬S-(+)为活性体，但R-(-)在体内可代谢转化为S-(+)构型，所以布洛芬使用外消旋体。</p></div>
+<h3>5.2 构效关系总结</h3>
+<div class="code-block"><pre>芳基丙酸类通式
+    │
+    ├── Ar = 苯基或取代苯基
+    │       └── 4-异丁基取代 → 布洛芬
+    │
+    ├── -CH(CH₃)COOH = 丙酸侧链（必需）
+    │
+    └── 立体化学：S-(+) &gt;&gt; R-(-)
+             └── R可在体内转化为S</pre></div>
+<h3>5.3 类比记忆</h3>
+<p>布洛芬与其他NSAIDs的对比：</p>
+<div class="comparison"><table><thead><tr><th>药物</th><th>分类</th><th>光学活性</th><th>记忆口诀</th></tr></thead><tbody><tr><td>布洛芬</td><td>芳基丙酸类</td><td>外消旋体</td><td>&quot;洛芬消旋，R变S&quot;</td></tr><tr><td>萘普生</td><td>芳基丙酸类</td><td>外消旋体</td><td>同上</td></tr><tr><td>阿司匹林</td><td>水杨酸类</td><td>无手性</td><td>&quot;乙酰水杨酸，百年老药&quot;</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>六、注意事项</h2>
+<h3>6.1 不良反应</h3>
+<ul><li>胃肠道反应：恶心、呕吐、腹痛（较阿司匹林轻）</li><li>肾功能损害：长期大剂量使用可能影响肾功能</li><li>心血管风险：与其他NSAIDs类似，可能增加心血管事件风险</li></ul>
+<h3>6.2 禁忌症</h3>
+<ul><li>对布洛芬或其他NSAIDs过敏者</li><li>活动性消化性溃疡或出血</li><li>严重心功能不全</li><li>妊娠晚期</li></ul>
+<h3>6.3 药物相互作用</h3>
+<ul><li>与阿司匹林：可能减弱阿司匹林的心血管保护作用</li><li>与抗凝药：增加出血风险</li><li>与利尿剂：可能降低利尿效果</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>七、关联知识</h2>
+<h3>7.1 知识体系归属</h3>
+<div class="code-block"><pre>非甾体抗炎药（NSAIDs）
+    │
+    ├── 解热镇痛药
+    │   ├── 对乙酰氨基酚（苯胺类）
+    │   └── 阿司匹林（水杨酸类）
+    │
+    └── 非选择性NSAIDs
+        ├── 芳基乙酸类：双氯芬酸钠、吲哚美辛
+        ├── 芳基丙酸类：布洛芬、萘普生 ←
+        └── 1,2-苯并噻嗪类：吡罗昔康</pre></div>
+<h3>7.2 相关实体</h3>
+<ul><li>[[entity-aspirin|阿司匹林]]：水杨酸类NSAIDs，不可逆抑制COX-1</li><li>[[entity-diclofenac-sodium|双氯芬酸钠]]：芳基乙酸类，国际上使用最广泛的NSAIDs</li><li>[[entity-celecoxib|塞来昔布]]：选择性COX-2抑制剂，-coxib词根</li></ul>
+<h3>7.3 相关概念</h3>
+<ul><li>[[concept-nsaids|非甾体抗炎药]]：布洛芬所属的大类概念</li><li>[[concept-cox-inhibition|COX抑制机制]]：布洛芬的作用原理</li><li>[[concept-chiral-drug-metabolism|手性药物体内转化]]：解释R→S转化的概念</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-8">
+        <div class="chapter-number">08</div>
+        <h2>八、来源</h2>
+<p>[^1]: 2025版药物化学——第九章 非甾体抗炎药 [^2]: 药物化学重点习题——关于布洛芬构型逆转的考题分析</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>布洛芬</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

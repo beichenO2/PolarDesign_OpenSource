@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>催化加氢</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>催化加氢</h1><p class="cover-subtitle">entity / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.7</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">详细属性</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">工作原理</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">使用场景</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">原文证据</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">来源</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>定义</h2>
+<p>催化加氢是指在适当催化剂存在下，氢气（H₂）与有机底物发生加合反应的化学过程。在反应过程中，氢分子首先被催化剂表面吸附并活化，形成活性的氢原子或氢物种，随后与底物分子中的不饱和基团（如硝基- NO₂、双键C=C、羰基C=O等）发生加成反应。</p>
+<p><strong>所属领域</strong>：化学制药工艺学 · 单元反应</p>
+<p><strong>在知识体系中的位置</strong>：</p>
+<ul><li>上级概念：[[concept-mixed-acid-nitrification|混酸硝化]]（硝化反应的配套下游反应）</li><li>相关领域：还原反应、选择性催化、绿色化学工艺</li></ul>
+<p>催化加氢是化学制药中实现选择性还原的核心技术之一，尤其适用于将硝基还原为氨基（-NO₂ → -NH₂）的工艺步骤，这与[[concept-mixed-acid-nitrification|混酸硝化]]形成完整的&quot;硝化-还原&quot;工艺链。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>详细属性</h2>
+<h3>常用催化剂规格</h3>
+<div class="comparison"><table><thead><tr><th>催化剂</th><th>符号</th><th>形态</th><th>特点</th><th>适用反应</th></tr></thead><tbody><tr><td>钯碳</td><td>Pd/C</td><td>黑色粉末负载型</td><td>活性高，选择性好</td><td>硝基还原、双键加氢</td></tr><tr><td>氧化铂</td><td>PtO₂</td><td>淡黄色粉末</td><td>加氢活性强</td><td>多种不饱和键还原</td></tr><tr><td>雷尼镍</td><td>Raney Ni</td><td>多孔海绵状</td><td>廉价，活性高</td><td>双键、芳环加氢</td></tr><tr><td>铑碳</td><td>Rh/C</td><td>黑色粉末负载型</td><td>选择性加氢</td><td>羰基还原</td></tr></tbody></table></div>
+<h3>工作条件</h3>
+<div class="comparison"><table><thead><tr><th>参数</th><th>典型范围</th><th>说明</th></tr></thead><tbody><tr><td>反应温度</td><td>室温 ~ 100°C</td><td>取决于底物和催化剂活性</td></tr><tr><td>氢气压力</td><td>1 ~ 100 atm</td><td>高压加速反应但需注意安全</td></tr><tr><td>溶剂</td><td>醇类、酯类、醚类</td><td>必须不含催化剂毒物</td></tr><tr><td>反应时间</td><td>数分钟 ~ 数小时</td><td>取决于底物转化率要求</td></tr><tr><td>催化剂用量</td><td>0.1% ~ 10% (wt)</td><td>与底物质量比</td></tr></tbody></table></div>
+<h3>适用范围</h3>
+<p><strong>可进行的反应类型</strong>：</p>
+<ol class="numbered"><li><strong>硝基还原</strong>：-NO₂ → -NH₂（制药中最重要的应用）</li><li><strong>双键加氢</strong>：C=C → C-C</li><li><strong>芳环加氢</strong>：部分或完全氢化</li><li><strong>羰基还原</strong>：C=O → CH-OH</li><li><strong>脱卤反应</strong>：C-X → C-H</li><li><strong>炔烃还原</strong>：C≡C → C=C → C-C</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>工作原理</h2>
+<h3>催化循环机制</h3>
+<p>催化加氢遵循经典的<strong>Horiuti-Polanyi机理</strong>，主要步骤包括：</p>
+<ol class="numbered"><li><strong>氢气活化</strong>：H₂分子被催化剂表面吸附，在金属活性位点上解离为两个活性的氢原子（H*）</li></ol>
+<ol class="numbered"><li><strong>底物吸附</strong>：不饱和底物（如硝基苯）扩散到催化剂表面，被活性位点吸附</li></ol>
+<ol class="numbered"><li><strong>氢转移</strong>：活化的氢原子依次转移到被吸附底物的不饱和键上<br>- 对于硝基还原：-NO₂ → -NO → -NHOH → -NH₂</li></ol>
+<ol class="numbered"><li><strong>产物脱附</strong>：还原产物从催化剂表面解吸，释放活性位点</li></ol>
+<div class="code-block"><pre>┌────────────┐    H₂吸附解离    ┌────────────┐
+│  催化剂表面 │ ─────────────→ │  2H* + 催化剂 │
+└────────────┘                 └────────────┘
+                                    ↓
+                            底物吸附 + 氢转移
+                                    ↓
+                              ┌────────────┐
+                              │  产物脱附    │
+                              └────────────┘</pre></div>
+<h3>硝基还原的电子转移过程</h3>
+<p>对于硝基（-NO₂）还原为氨基（-NH₂），在催化加氢条件下的具体机制：</p>
+<ul><li>硝基中氮原子带正电性，易接受带负电的氢原子</li><li>每个硝基需要2个H₂分子（4个氢原子）才能完全还原</li><li>中间产物可能包括亚硝基（-NO）和羟胺（-NHOH）</li><li>催化加氢通常比化学还原更温和、选择性更好</li></ul>
+<h3>选择性控制因素</h3>
+<p>催化加氢的选择性主要受以下因素影响：</p>
+<div class="comparison"><table><thead><tr><th>影响因素</th><th>对选择性的作用</th></tr></thead><tbody><tr><td>催化剂种类</td><td>不同金属对不同基团有不同选择性</td></tr><tr><td>载体类型</td><td>影响金属分散度和电子性质</td></tr><tr><td>反应温度</td><td>低温通常提高选择性</td></tr><tr><td>氢气压力</td><td>高压可能降低选择性</td></tr><tr><td>添加剂</td><td>某些抑制剂可提高特定选择性</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>使用场景</h2>
+<h3>制药工艺中的应用</h3>
+<h4>1. 硝基还原</h4>
+<p>硝基还原为氨基是化学制药中最常见的催化加氢应用之一。许多药物分子（如[[entity-phenytoin-sodium|苯妥英钠]]、苯胺类化合物）的合成路线中都包含硝基还原步骤。</p>
+<p><strong>典型工艺流程</strong>：</p>
+<div class="code-block"><pre>硝化反应 → 硝基化合物 → 催化加氢还原 → 粗品 → 精制 → 原料药</pre></div>
+<p>这与[[concept-mixed-acid-nitrification|混酸硝化]]形成完整的&quot;硝化-还原&quot;工艺链，体现了硝化和还原作为配套反应的重要关系。</p>
+<h4>2. 双键加氢</h4>
+<p>用于饱和药物分子中的不饱和键，提高化学稳定性。例如：</p>
+<ul><li>不饱和脂肪酸衍生物的合成</li><li>芳香族化合物的部分加氢</li><li>甾体化合物的加氢修饰</li></ul>
+<h3>优缺点分析</h3>
+<h4>优点</h4>
+<div class="comparison"><table><thead><tr><th>优点</th><th>说明</th></tr></thead><tbody><tr><td>选择性高</td><td>可在多种敏感基团存在下选择性还原目标基团</td></tr><tr><td>后处理简单</td><td>催化剂通过过滤即可除去，产物纯度高</td></tr><tr><td>环境友好</td><td>唯一的&quot;废物&quot;是氢气，副产物少</td></tr><tr><td>反应条件温和</td><td>相比LiAlH₄等强还原剂，条件更可控</td></tr><tr><td>原子经济性</td><td>氢气作为唯一试剂，原子利用率100%</td></tr></tbody></table></div>
+<h4>缺点</h4>
+<div class="comparison"><table><thead><tr><th>缺点</th><th>说明</th></tr></thead><tbody><tr><td>安全要求高</td><td>氢气易燃易爆，需要防爆设施</td></tr><tr><td>催化剂成本</td><td>贵金属催化剂（如Pd/C）价格较高</td></tr><tr><td>催化剂中毒</td><td>硫、卤素等杂质会导致催化剂失活</td></tr><tr><td>反应设备要求</td><td>需要高压反应釜或加氢反应器</td></tr></tbody></table></div>
+<h3>注意事项</h3>
+<ol class="numbered"><li><strong>催化剂毒物</strong>：硫化物、卤代烃、重金属离子等会使催化剂永久失活</li><li><strong>溶剂选择</strong>：避免使用含有潜在毒物的溶剂</li><li><strong>反应监控</strong>：实时监测氢气消耗量判断反应进程</li><li><strong>安全防护</strong>：反应釜必须接地，操作人员需防静电培训</li><li><strong>催化剂回收</strong>：贵金属催化剂可再生循环使用</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>原文证据</h2>
+<p>根据《化学制药工艺学》第7章记载：</p>
+<div class="quote"><p><strong>催化加氢</strong>：Pd/C、PtO₂等催化剂，用于硝基还原、双键加氢等。</p></div>
+<div class="quote"><p>硝化反应废酸处理：含有机物的废酸需特殊处理，而硝基还原产物处理相对简单。</p></div>
+<p>这表明催化加氢作为配套的还原工艺，在工艺经济性和环保性方面具有优势。</p>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>关联知识</h2>
+<h3>上游知识</h3>
+<ul><li>[[concept-mixed-acid-nitrification|混酸硝化]]：催化加氢的配套反应，提供硝基化合物原料</li></ul>
+<h3>下游应用</h3>
+<ul><li>[[entity-phenytoin-sodium|苯妥英钠]]：需要硝基还原步骤的典型药物</li><li>[[entity-carbamazepine|卡马西平]]：含硝基中间体还原</li></ul>
+<h3>相关概念</h3>
+<ul><li>[[concept-heat-balance|热量平衡]]：加氢反应的热效应计算</li><li>[[concept-equipment-capacity-matching|设备选型]]：加氢反应器的设计与选型</li><li>[[concept-scale-up-methods|工艺放大]]：实验室到工业规模的技术转移</li></ul>
+<h3>相关单元操作</h3>
+<ul><li>[[entity-batch-stirred-tank-reactor|间歇搅拌釜反应器]]：实验室加氢常用设备</li><li>[[entity-continuous-stirred-tank-reactor|连续搅拌釜反应器]]：工业连续加氢</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>来源</h2>
+<p>本页面内容整理自《化学制药工艺学》第7章 硝化与混酸、无机试剂（2026年5月4日课堂笔记）。</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>催化加氢</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "name": "@polarisor/design",
+  "version": "0.1.0",
+  "description": "Polarisor 生态的视觉质量层 — 设计系统解析、Anti-AI-Slop 质检、工件生成",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./systems/*": "./systems/*/DESIGN.md",
+    "./craft/*": "./craft/*.md"
+  },
+  "files": [
+    "dist/",
+    "systems/",
+    "craft/",
+    "skills/"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.0",
+    "vitest": "^4.1.6"
+  },
+  "keywords": [
+    "design-system",
+    "anti-ai-slop",
+    "polarisor",
+    "design-as-a-service"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "katex": "^0.16.45"
+  }
+}

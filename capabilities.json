@@ -1,0 +1,56 @@
+{
+  "project": "PolarDesign",
+  "version": "0.1.0",
+  "capabilities": [
+    {
+      "id": "polardesign.design.resolve",
+      "service_name": "polardesign-agent",
+      "description": "设计系统风格解析 — 根据自然语言风格关键词匹配候选设计系统，返回系统名、描述、Demo URL、匹配度和配色预览",
+      "transport": "skill",
+      "tool_name": "design_resolve",
+      "idempotent": true,
+      "side_effects": false,
+      "timeout_ms": 10000
+    },
+    {
+      "id": "polardesign.design.generate",
+      "service_name": "polardesign-agent",
+      "description": "设计工件生成 — 按 Skill + 设计系统 + 需求简报生成 HTML 工件，自动注入 DESIGN.md token 为 CSS 变量，生成后执行 critique lint。支持 doc/report 的 deterministic 模板渲染（Pandoc 范式）",
+      "transport": "skill",
+      "tool_name": "design_generate",
+      "idempotent": false,
+      "side_effects": true,
+      "timeout_ms": 60000
+    },
+    {
+      "id": "polardesign.design.critique",
+      "service_name": "polardesign-agent",
+      "description": "Anti-AI-Slop 质量检查 — 对 HTML 工件执行 P0/P1/P2 规则 lint（默认 indigo 色、信任渐变、emoji 图标、圆角卡片左边框、虚构指标、填充文案等），P0 违规阻断输出",
+      "transport": "skill",
+      "tool_name": "design_critique",
+      "idempotent": true,
+      "side_effects": false,
+      "timeout_ms": 10000
+    },
+    {
+      "id": "polardesign.design.preview",
+      "service_name": "polardesign-preview",
+      "description": "实时预览服务 — 将 HTML 工件托管在本地 HTTP 服务（默认 7700 端口），支持热更新和 Gallery 索引页",
+      "transport": "skill",
+      "tool_name": "design_preview",
+      "idempotent": false,
+      "side_effects": true,
+      "timeout_ms": 5000
+    },
+    {
+      "id": "polardesign.design.doc_report",
+      "service_name": "polardesign-agent",
+      "description": "文档报告渲染 — 将结构化 brief（title + sections + meta）+ 设计系统 token 渲染为 print-ready HTML，支持封面、目录、章节、数学公式（KaTeX）、callout 标注和黑白打印兼容",
+      "transport": "skill",
+      "tool_name": "design_generate",
+      "idempotent": false,
+      "side_effects": true,
+      "timeout_ms": 60000
+    }
+  ]
+}

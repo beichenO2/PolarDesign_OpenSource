@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D.V.S.公式</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>D.V.S.公式</h1><p class="cover-subtitle">entity / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.8</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">详细属性</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">工作原理</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">使用场景</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">原文证据</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">记忆技巧</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">08</span>
+          <span class="toc-title">来源</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>定义</h2>
+<p><strong>D.V.S.公式</strong>（Dehydration Value of Sulfuric Acid Formula）是化学制药工艺学中用于计算硫酸脱水值的核心公式，其数学表达式为：</p>
+<p>$$\text{D.V.S.} = \frac{\text{废酸中硫酸含量}(\%)}{\text{废酸中水含量}(\%)}$$</p>
+<p>D.V.S.是<strong>Dehydration Value of Sulfuric Acid</strong>的缩写，中文译为<strong>硫酸脱水值</strong>。该公式属于混酸硝化工艺参数体系，是评价废酸脱水能力和硝化反应活性的关键指标。</p>
+<p>从知识体系角度看，D.V.S.公式是[[concept-dvs]]的核心组成部分，用于定量描述硫酸在混酸硝化体系中的脱水效能。公式中的两个变量——废酸中硫酸含量和水含量——共同决定了硝化反应的进行程度和选择性。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>详细属性</h2>
+<h3>参数规格</h3>
+<div class="comparison"><table><thead><tr><th>参数名称</th><th>符号</th><th>单位</th><th>说明</th></tr></thead><tbody><tr><td>硫酸含量</td><td>S</td><td>%（质量分数）</td><td>废酸中硫酸的质量百分比</td></tr><tr><td>水含量</td><td>W</td><td>%（质量分数）</td><td>废酸中水的质量百分比</td></tr><tr><td>硫酸脱水值</td><td>D.V.S.</td><td>无量纲</td><td>硫酸含量与水含量的比值</td></tr></tbody></table></div>
+<h3>技术规格</h3>
+<div class="comparison"><table><thead><tr><th>属性</th><th>说明</th></tr></thead><tbody><tr><td>公式类型</td><td>比值型无量纲公式</td></tr><tr><td>变量数量</td><td>双变量（硫酸%、水%）</td></tr><tr><td>取值范围</td><td>D.V.S. &gt; 1（正常工况下）</td></tr><tr><td>典型范围</td><td>根据底物不同，通常在2-10之间</td></tr><tr><td>测量方法</td><td>化学分析（滴定法或仪器分析）</td></tr></tbody></table></div>
+<h3>工作条件</h3>
+<ul><li><strong>适用阶段</strong>：硝化反应终了时的废酸分析</li><li><strong>测量时机</strong>：反应结束后取样分析</li><li><strong>样品要求</strong>：具有代表性的废酸样品</li><li><strong>环境条件</strong>：标准实验室条件</li></ul>
+<h3>适用范围</h3>
+<p>D.V.S.公式适用于以下场景：</p>
+<ol class="numbered"><li><strong>混酸硝化工艺</strong>：所有使用浓硝酸-浓硫酸混合酸体系的硝化反应</li><li><strong>废酸质量评估</strong>：判断废酸是否可循环利用</li><li><strong>工艺优化</strong>：确定特定底物的最佳D.V.S.范围</li><li><strong>生产监控</strong>：监控硝化反应的进行程度</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>工作原理</h2>
+<h3>公式的物理意义</h3>
+<p>D.V.S.公式的本质是表征废酸中硫酸的&quot;有效浓度&quot;相对于水的比例。在混酸硝化体系中，硫酸的作用是吸收反应生成的水，维持反应体系中的低水含量。当废酸中硫酸含量相对较高、水含量相对较低时，D.V.S.值较高，说明硫酸的脱水能力强，能够有效促进NO₂⁺的生成，维持硝化反应的活性。</p>
+<h3>公式与反应活性的关系</h3>
+<p>D.V.S.值与硝化反应活性之间存在正相关关系：</p>
+<ul><li><strong>D.V.S.值升高</strong> → 硫酸脱水能力增强 → NO₂⁺浓度提高 → 硝化活性增强</li><li><strong>D.V.S.值降低</strong> → 硫酸脱水能力减弱 → NO₂⁺浓度降低 → 硝化活性减弱</li></ul>
+<p>这一关系源于[[entity-nitronium-ion]]的生成机理：在浓硫酸存在下，硝酸被质子化并脱水生成硝酰正离子。水的存在会抑制该反应平衡，因此较低的含水量（即较高的D.V.S.值）有利于NO₂⁺的生成。</p>
+<h3>公式的实践应用</h3>
+<p>在实际生产中，D.V.S.公式的应用流程如下：</p>
+<ol class="numbered"><li><strong>反应前</strong>：根据底物活性确定目标D.V.S.范围</li><li><strong>反应中</strong>：监控混酸组成，确保初始D.V.S.符合要求</li><li><strong>反应后</strong>：分析废酸D.V.S.，判断反应是否完全</li><li><strong>废酸处理</strong>：根据D.V.S.值决定废酸的处置方式</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>使用场景</h2>
+<h3>典型应用场景</h3>
+<div class="comparison"><table><thead><tr><th>场景</th><th>具体应用</th></tr></thead><tbody><tr><td>工艺设计阶段</td><td>确定混酸配比和反应条件</td></tr><tr><td>生产过程控制</td><td>实时监控反应进行程度</td></tr><tr><td>废酸回收处理</td><td>判断废酸是否可以循环使用</td></tr><tr><td>工艺优化研究</td><td>探索特定底物的最佳D.V.S.区间</td></tr><tr><td>质量标准制定</td><td>建立硝化反应的终点判断标准</td></tr></tbody></table></div>
+<h3>优点</h3>
+<ol class="numbered"><li><strong>简单直观</strong>：公式形式简单，易于理解和计算</li><li><strong>实用性强</strong>：直接反映工艺核心参数</li><li><strong>指导明确</strong>：D.V.S.值与反应活性关系明确，便于工艺控制</li><li><strong>适用范围广</strong>：可用于多种底物的硝化工艺</li></ol>
+<h3>缺点与局限</h3>
+<ol class="numbered"><li><strong>静态指标</strong>：只能反映废酸组成，无法体现反应动力学信息</li><li><strong>需要分析支持</strong>：需要准确测定硫酸和水含量</li><li><strong>最佳范围需经验</strong>：不同底物的最佳D.V.S.范围需要通过实验确定</li><li><strong>不考虑温度因素</strong>：未纳入温度对反应平衡的影响</li></ol>
+<h3>注意事项</h3>
+<ol class="numbered"><li><strong>测量准确性</strong>：硫酸和水的含量测定必须准确，误差会直接传导至D.V.S.值</li><li><strong>样品代表性</strong>：取样必须具有代表性，反映反应体系的真实组成</li><li><strong>单位一致性</strong>：确保硫酸和水含量使用相同的百分制基准</li><li><strong>安全分析</strong>：D.V.S.值低时可能表示反应不完全或存在安全隐患</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>原文证据</h2>
+<h3>公式定义（原文）</h3>
+<div class="quote"><p><strong>硫酸脱水值（D.V.S.）</strong> ★★名解高频： $$D.V.S. = \frac{\text{废酸中硫酸含量(\%)}}{\text{废酸中水含量(\%)}}$$</p></div>
+<h3>含义解读（原文）</h3>
+<div class="quote"><p><strong>含义</strong>：D.V.S.越高，硫酸的脱水能力越强，硝化反应的活性越高。不同底物硝化需要不同的D.V.S.值。</p></div>
+<h3>废酸处理应用（原文）</h3>
+<div class="quote"><p><strong>废酸处理</strong>： - 废酸可以通过浓缩脱水后重新使用 - 硫酸含量高的废酸经浓缩后可循环利用 - 含有机物的废酸需特殊处理</p></div>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>关联知识</h2>
+<ul><li>[[concept-dvs]]：硫酸脱水值概念，公式所属的上级概念体系</li><li>[[concept-mixed-acid-nitrification]]：混酸硝化，公式应用的工艺背景</li><li>[[entity-nitronium-ion]]：硝酰正离子，混酸硝化的真正活性物种</li><li>[[concept-nitrification-safety]]：硝化安全，硝化反应的五大安全控制措施</li><li>[[src-20260504-ch07-第7章-硝化与混酸-无机试剂]]：原始知识来源页面</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>记忆技巧</h2>
+<h3>公式记忆</h3>
+<p><strong>口诀</strong>：&quot;硫酸除以水，等于D.V.S.&quot;</p>
+<p><strong>联想记忆</strong>：D.V.S.就像一个&quot;干燥指数&quot;，分子（硫酸）是吸水物质，分母（水）是待去除的物质，比值越大干燥能力越强。</p>
+<h3>重要程度标记</h3>
+<ul><li>★★★ 名解高频：考试必背公式</li><li>公式本身简洁优美，只有一个除法运算</li><li>记住&quot;D.V.S.越高活性越强&quot;即可推导其他结论</li></ul>
+<hr>
+      </section>
+
+      <section class="chapter" id="chapter-8">
+        <div class="chapter-number">08</div>
+        <h2>来源</h2>
+<p>《化学制药工艺学》第7章 硝化与混酸、无机试剂</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>D.V.S.公式</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

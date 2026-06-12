@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>非甾体抗炎药知识总览</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>非甾体抗炎药知识总览</h1><p class="cover-subtitle">synthesis / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.7</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">一、总览概述</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">二、知识体系结构</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">三、花生四烯酸途径与其他概念的关系</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">四、NSAIDs药物分类详解</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">五、痛风治疗药物（[[concept-gout-treatment]]）</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">六、手性药物知识（[[concept-chiral-drug-metabolism]]）</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">七、构效关系要点</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">08</span>
+          <span class="toc-title">八、临床应用场景</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">09</span>
+          <span class="toc-title">九、考试重点速记</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">10</span>
+          <span class="toc-title">十、交叉引用</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>一、总览概述</h2>
+<p>非甾体抗炎药（Nonsteroidal Anti-inflammatory Drugs，NSAIDs）是临床上最常用的抗炎镇痛药物之一。本总览整合花生四烯酸代谢途径、COX抑制机制、NSAIDs分类体系及痛风治疗药物等核心知识，形成NSAIDs领域的完整知识框架。</p>
+<p>NSAIDs的核心作用机制是通过抑制环氧化酶（COX）阻断花生四烯酸向前列腺素的转化。这一知识体系不仅涵盖药物化学内容，还涉及药理学、临床应用等多个维度，是药物化学课程的重要组成部分。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>二、知识体系结构</h2>
+<div class="code-block"><pre>NSAIDs知识总览
+│
+├── 基础理论
+│   ├── 花生四烯酸代谢途径
+│   │   ├── COX途径 → 前列腺素、血栓素
+│   │   └── LOX途径 → 白三烯
+│   └── 炎症介质与疼痛机制
+│
+├── 药物作用机制
+│   ├── COX抑制机制
+│   │   ├── 非选择性抑制
+│   │   └── 选择性COX-2抑制
+│   └── 构效关系
+│
+├── 药物分类体系
+│   ├── 解热镇痛药
+│   │   ├── 水杨酸类（阿司匹林）
+│   │   └── 苯胺类（对乙酰氨基酚）
+│   ├── 非选择性NSAIDs
+│   │   ├── 芳基乙酸类（双氯芬酸钠、吲哚美辛）
+│   │   ├── 芳基丙酸类（布洛芬、萘普生）
+│   │   └── 1,2-苯并噻嗪类（吡罗昔康）
+│   └── 选择性COX-2抑制剂
+│       └── 塞来昔布、艾瑞昔布
+│
+├── 痛风治疗药
+│   ├── 抑制尿酸生成（别嘌醇、非布司他）
+│   └── 促进尿酸排泄（苯溴马隆）
+│
+└── 专题知识
+    ├── 手性药物代谢
+    └── 药物命名词根</pre></div>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>三、花生四烯酸途径与其他概念的关系</h2>
+<h3>3.1 花生四烯酸途径（[[concept-arachidonic-acid-pathway]]）</h3>
+<p>花生四烯酸途径是NSAIDs作用的核心生化基础。当细胞膜受刺激时，磷脂酶A₂和磷脂酶C催化细胞膜磷脂水解释放花生四烯酸（AA）。</p>
+<p><strong>COX途径</strong>：</p>
+<ul><li>AA + O₂ → PGG₂ → PGH₂ → PGE₂、PGI₂、TXA₂</li><li>产物作用：发热、疼痛、血管扩张、炎症</li></ul>
+<p><strong>LOX途径</strong>：</p>
+<ul><li>AA → 5-HPETE → LTA₄ → LTB₄、LTC₄、LTD₄、LTE₄</li><li>产物作用：过敏反应、支气管收缩、血管通透性增加</li></ul>
+<h3>3.2 COX抑制机制（[[concept-cox-inhibition]]）</h3>
+<p>NSAIDs通过抑制COX酶活性发挥治疗作用。</p>
+<p><strong>非选择性抑制</strong></p>
+<ul><li>同时抑制COX-1和COX-2</li><li>抗炎效果强但胃肠道不良反应明显</li><li>代表药物：阿司匹林、布洛芬、双氯芬酸钠</li></ul>
+<p><strong>选择性COX-2抑制</strong></p>
+<ul><li>主要抑制诱导型COX-2</li><li>胃肠道耐受性好但可能增加心血管风险</li><li>代表药物：塞来昔布、艾瑞昔布</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>四、NSAIDs药物分类详解</h2>
+<h3>4.1 药物命名词根对照</h3>
+<div class="comparison"><table><thead><tr><th>词根</th><th>药物类别</th><th>代表药物</th></tr></thead><tbody><tr><td>-profen（洛芬）</td><td>芳基丙酸类</td><td>布洛芬、萘普生</td></tr><tr><td>-xicam（昔康）</td><td>1,2-苯并噻嗪类</td><td>吡罗昔康、美洛昔康</td></tr><tr><td>-coxib（昔布）</td><td>选择性COX-2抑制剂</td><td>塞来昔布、艾瑞昔布</td></tr></tbody></table></div>
+<h3>4.2 代表药物知识卡片</h3>
+<p><strong>[[entity-aspirin]]（阿司匹林）</strong></p>
+<ul><li>类别：水杨酸类</li><li>作用机制：不可逆乙酰化COX-1</li><li>特点：使血小板TXA₂合成减少，抑制血小板聚集</li><li>临床应用：解热镇痛抗风湿、预防血栓</li><li>不良反应：胃肠道刺激、过敏反应</li><li>记忆要点：易水解</li></ul>
+<p><strong>[[entity-ibuprofen]]（布洛芬）</strong></p>
+<ul><li>类别：芳基丙酸类</li><li>手性特点：S-(+)为活性体，R-(-)可体内转化为S-(+)</li><li>临床应用：以外消旋体给药</li><li>不良反应：胃肠道反应</li><li>记忆要点：R→S体内转化</li></ul>
+<p><strong>[[entity-diclofenac-sodium]]（双氯芬酸钠）</strong></p>
+<ul><li>类别：芳基乙酸类</li><li>地位：国际上使用最广泛的NSAIDs</li><li>特点：对光敏感</li></ul>
+<p><strong>[[entity-celecoxib]]（塞来昔布）</strong></p>
+<ul><li>类别：选择性COX-2抑制剂</li><li>词根：-coxib</li><li>适应症：风湿性关节炎、骨关节炎</li><li>设计理念：适度抑制</li></ul>
+<h3>4.3 药物对比（详见[[comparison-nsaid-selectivity]]）</h3>
+<p>非选择性NSAIDs与选择性COX-2抑制剂的对比：</p>
+<div class="comparison"><table><thead><tr><th>维度</th><th>非选择性</th><th>选择性COX-2</th></tr></thead><tbody><tr><td>作用靶点</td><td>COX-1 + COX-2</td><td>主要COX-2</td></tr><tr><td>胃肠道耐受性</td><td>较差</td><td>较好</td></tr><tr><td>心血管风险</td><td>相对较低</td><td>可能增加</td></tr><tr><td>抗血小板</td><td>部分有</td><td>无</td></tr></tbody></table></div>
+<h3>4.4 COX与LOX途径对比（详见[[comparison-cox-vs-lox]]）</h3>
+<div class="comparison"><table><thead><tr><th>维度</th><th>COX途径</th><th>LOX途径</th></tr></thead><tbody><tr><td>催化酶</td><td>COX</td><td>LOX</td></tr><tr><td>产物</td><td>前列腺素、血栓素</td><td>白三烯</td></tr><tr><td>作用</td><td>发热、疼痛、炎症</td><td>过敏、支气管收缩</td></tr><tr><td>抑制剂</td><td>NSAIDs</td><td>LOX抑制剂</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>五、痛风治疗药物（[[concept-gout-treatment]]）</h2>
+<h3>5.1 痛风病因</h3>
+<p>尿酸具有弱酸性，水溶性小。在生理pH条件下以尿酸钠形式存在。当尿酸生成增加或排泄减少时，尿酸钠沉积在关节组织引起炎症反应。</p>
+<h3>5.2 治疗药物分类</h3>
+<p><strong>抑制尿酸生成</strong></p>
+<ul><li>[[entity-allopurinol]]（别嘌醇）：黄嘌呤氧化酶抑制剂</li><li>非布司他：黄嘌呤氧化酶抑制剂</li></ul>
+<p><strong>促进尿酸排泄</strong></p>
+<ul><li>苯溴马隆</li></ul>
+<p><strong>急性痛风治疗</strong></p>
+<ul><li>秋水仙碱</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>六、手性药物知识（[[concept-chiral-drug-metabolism]]）</h2>
+<h3>6.1 布洛芬的手性特点</h3>
+<p>布洛芬具有手性碳原子，存在一对对映异构体：</p>
+<ul><li><strong>S-(+)布洛芬</strong>：活性构型，抗炎作用强</li><li><strong>R-(-)布洛芬</strong>：无活性或弱活性</li></ul>
+<p><strong>体内构型转化</strong>：R-(-)布洛芬在体内酶催化下可转变为S-(+)布洛芬</p>
+<p><strong>临床意义</strong>：因此布洛芬可以外消旋体形式给药，R构型在体内转化为活性S构型</p>
+<h3>6.2 其他手性药物</h3>
+<div class="comparison"><table><thead><tr><th>药物</th><th>活性构型</th><th>备注</th></tr></thead><tbody><tr><td>沙利度胺</td><td>S-构型致畸，R-构型镇静</td><td>不同构型作用完全不同</td></tr><tr><td>左旋多巴</td><td>仅L-构型有效</td><td>D-构型无效</td></tr><tr><td>奎宁/奎尼丁</td><td>不同构型不同用途</td><td>完全不同的治疗应用</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>七、构效关系要点</h2>
+<h3>7.1 芳基丙酸类</h3>
+<p>布洛芬等芳基丙酸类药物的构效关系：</p>
+<ul><li>丙酸侧链是活性必需基团</li><li>芳环上的取代基影响药物活性</li><li>S-(+)构型活性远高于R-(-)构型</li></ul>
+<h3>7.2 1,2-苯并噻嗪类</h3>
+<p>吡罗昔康等1,2-苯并噻嗪类药物的构效关系：</p>
+<ul><li>苯并噻嗪母核是活性必需结构</li><li>取代基影响药代动力学特性</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-8">
+        <div class="chapter-number">08</div>
+        <h2>八、临床应用场景</h2>
+<h3>8.1 解热镇痛</h3>
+<ul><li>发热：作用于下丘脑体温调节中枢</li><li>头痛、牙痛、肌肉痛等慢性钝痛</li><li>对创伤性剧痛和绞痛无效</li></ul>
+<h3>8.2 抗炎抗风湿</h3>
+<ul><li>风湿性关节炎</li><li>类风湿性关节炎</li><li>骨关节炎</li><li>阿司匹林为风湿及活动型风湿性关节炎首选药</li></ul>
+<h3>8.3 心血管保护</h3>
+<ul><li>小剂量阿司匹林抑制血小板TXA₂合成</li><li>用于血栓预防</li></ul>
+<h3>8.4 痛风治疗</h3>
+<ul><li>别嘌醇、非布司他抑制尿酸生成</li><li>苯溴马隆促进尿酸排泄</li><li>秋水仙碱用于急性发作</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-9">
+        <div class="chapter-number">09</div>
+        <h2>九、考试重点速记</h2>
+<ol class="numbered"><li><strong>NSAIDs定义</strong>：不含甾体结构的抗炎药</li><li><strong>作用机制</strong>：抑制COX → 减少前列腺素</li><li><strong>布洛芬消旋体原因</strong>：R→S体内转化</li><li><strong>塞来昔布词根</strong>：-coxib → COX-2抑制剂</li><li><strong>双氯芬酸钠地位</strong>：国际上使用最广泛的NSAIDs</li><li><strong>别嘌醇机制</strong>：黄嘌呤氧化酶抑制剂</li><li><strong>阿司匹林特点</strong>：不可逆抑制COX-1，抗血小板</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-10">
+        <div class="chapter-number">10</div>
+        <h2>十、交叉引用</h2>
+<ul><li>COX抑制：[[concept-cox-inhibition]]</li><li>花生四烯酸途径：[[concept-arachidonic-acid-pathway]]</li><li>痛风治疗：[[concept-gout-treatment]]</li><li>手性药物：[[concept-chiral-drug-metabolism]]</li><li>药物对比：[[comparison-nsaid-selectivity]]、[[comparison-cox-vs-lox]]</li><li>代表药物：[[entity-aspirin]]、[[entity-ibuprofen]]、[[entity-diclofenac-sodium]]、[[entity-celecoxib]]、[[entity-allopurinol]]</li></ul>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>非甾体抗炎药知识总览</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

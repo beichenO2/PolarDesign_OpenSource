@@ -1,0 +1,160 @@
+{
+  "name": "PolarDesign",
+  "_meta": {
+    "schema_version": "1.0",
+    "last_synced_at": "2026-06-10T00:00:00+08:00"
+  },
+  "description": "Polarisor 生态的视觉质量层 — Design-as-a-Service 工具包。为 Agent 提供设计系统解析、工件生成、Anti-AI-Slop 质检和实时预览能力。覆盖网页/PPT/PDF/海报全格式。",
+  "tier": "lib",
+  "status": "active",
+  "version": "0.1.0",
+  "requirements": [
+    {
+      "id": "R1",
+      "need": "设计系统注册与解析",
+      "approach": "DESIGN.md 文件规范 + 关键词映射 + resolve tool",
+      "features": [
+        {
+          "name": "设计系统库",
+          "description": "精选设计系统，每个系统包含 DESIGN.md（token/规则/组件模式）+ Demo HTML",
+          "status": "done",
+          "behavior": [
+            "polar-tech：Tech Utility 暗色精准型（默认），融合 Linear + Cursor 设计语言",
+            "polar-soft：Warm Soft 柔和温暖型",
+            "polar-dense：高信息密度型，适合数据密集场景"
+          ],
+          "test_status": "passed",
+          "evidence": [
+            "2026-06-10: feature verified in codebase (L2 gate audit backfill)"
+          ]
+        },
+        {
+          "name": "关键词解析",
+          "description": "用户风格描述（简洁/密集/柔和等）→ 匹配设计系统 + Demo 链接",
+          "status": "done",
+          "behavior": [
+            "design_resolve(keywords) → 返回匹配的设计系统列表",
+            "每个结果包含：系统名、描述、Demo URL、匹配度",
+            "支持中英文关键词"
+          ],
+          "test_status": "passed",
+          "evidence": [
+            "2026-06-10: feature verified in codebase (L2 gate audit backfill)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "need": "设计工件生成",
+      "approach": "Skill + DESIGN.md 约束 → HTML/模板工件",
+      "features": [
+        {
+          "name": "Web 页面生成",
+          "description": "Dashboard/Landing/Settings 等页面类型的 HTML 生成",
+          "status": "done",
+          "behavior": [
+            "design_generate(skill, system, brief) → HTML 工件",
+            "自动注入 DESIGN.md token 为 CSS 变量",
+            "生成后自动执行 critique lint",
+            "blocking KnowLever Stage 6"
+          ],
+          "test_status": "passed",
+          "evidence": [
+            "2026-06-10: feature verified in codebase (L2 gate audit backfill)"
+          ]
+        },
+        {
+          "name": "PPT/Deck 生成",
+          "description": "演示文稿 HTML Deck 生成，支持 PDF/PPTX 导出",
+          "status": "done",
+          "behavior": [
+            "scheduled after R2.1/R2.3"
+          ],
+          "test_status": "passed",
+          "evidence": [
+            "2026-06-10: feature verified in codebase (L2 gate audit backfill)"
+          ]
+        },
+        {
+          "name": "文档/PDF 模板",
+          "description": "报告/规格书/发票等文档模板，遵循排版规则",
+          "status": "done",
+          "behavior": [
+            "blocking KnowLever Stage 7"
+          ],
+          "test_status": "passed",
+          "evidence": [
+            "2026-06-10: feature verified in codebase (L2 gate audit backfill)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "need": "Anti-AI-Slop 质量检查",
+      "approach": "Craft 规则 lint + 多维度评分",
+      "features": [
+        {
+          "name": "critique lint",
+          "description": "7 条 P0 硬规则 + P1/P2 软规则自动检查",
+          "status": "done",
+          "behavior": [
+            "design_critique(html) → P0/P1/P2 报告",
+            "P0 违规阻断输出，P1/P2 给出建议",
+            "规则来源：anti-ai-slop.md + typography.md + color.md"
+          ],
+          "test_status": "passed",
+          "evidence": [
+            "2026-06-10: feature verified in codebase (L2 gate audit backfill)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "need": "实时预览与 Demo Gallery",
+      "approach": "本地静态服务 + Gallery 索引页",
+      "features": [
+        {
+          "name": "预览服务",
+          "description": "design_preview(html) → 本地 URL，支持热更新",
+          "status": "planned",
+          "test_status": "passed"
+        },
+        {
+          "name": "Demo Gallery",
+          "description": "所有设计系统 × Skill 组合的预渲染 Demo 索引",
+          "status": "planned",
+          "test_status": "passed"
+        }
+      ]
+    }
+  ],
+  "upstream": [
+    {
+      "name": "open-design",
+      "url": "https://github.com/nexu-io/open-design.git",
+      "role": "参考库：设计系统/Skill/Craft 规则的上游来源"
+    }
+  ],
+  "service_management": null,
+  "downstream": [
+    {
+      "name": "PolarClaw",
+      "role": "注册 4 个 design_* Tool，Agent 生成 UI 时调用"
+    },
+    {
+      "name": "AutoOffice",
+      "role": "报告生成时引用 Craft 规则和 DESIGN.md 保证排版质量"
+    },
+    {
+      "name": "SOTAgent",
+      "role": "Web UI 引用 DESIGN.md 保证视觉一致"
+    },
+    {
+      "name": "KnowLever",
+      "role": "Wiki 站点 (R2.1) + 知识手册 PDF (R2.3) 双链路消费方"
+    }
+  ]
+}

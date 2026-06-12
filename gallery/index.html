@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolarDesign Gallery</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --surface: #161820;
+      --surface-2: #1e2028;
+      --fg: #f0f1f3;
+      --fg-2: #b0b4bc;
+      --fg-3: #6b7080;
+      --accent: #3b82f6;
+      --border: rgba(255,255,255,0.06);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter Variable', -apple-system, system-ui, sans-serif;
+      font-feature-settings: "cv01", "ss03";
+      background: var(--bg);
+      color: var(--fg);
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 64px 24px; }
+    h1 {
+      font-size: 48px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 18px;
+      color: var(--fg-2);
+      margin-bottom: 48px;
+      max-width: 480px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-3);
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 150ms;
+    }
+    .card:hover { border-color: rgba(255,255,255,0.12); }
+    .card-preview {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+    }
+    .card-preview .dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+    }
+    .card-body { padding: 16px; border-top: 1px solid var(--border); }
+    .card-title { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+    .card-desc { font-size: 13px; color: var(--fg-3); line-height: 1.5; }
+    .card-tags { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--fg-3);
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>PolarDesign</h1>
+    <p class="subtitle">Polarisor 生态的视觉质量层。选一个设计系统，看 Demo，开始构建。</p>
+
+    <div class="section-label">DESIGN SYSTEMS</div>
+    <div class="grid">
+      <a class="card" href="../systems/polar-tech/demo/index.html">
+        <div class="card-preview" style="background:#0c0d10">
+          <div class="dot" style="background:#161820"></div>
+          <div class="dot" style="background:#1e2028"></div>
+          <div class="dot" style="background:#3b82f6"></div>
+          <div class="dot" style="background:#f0f1f3"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Tech Utility</div>
+          <div class="card-desc">暗色精准型。适合开发者工具、Agent 界面、监控面板。</div>
+          <div class="card-tags">
+            <span class="tag">暗色</span>
+            <span class="tag">简洁</span>
+            <span class="tag">默认</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="../systems/polar-soft/demo/index.html">
+        <div class="card-preview" style="background:#faf8f5">
+          <div class="dot" style="background:#f4f1ec"></div>
+          <div class="dot" style="background:#edeae4"></div>
+          <div class="dot" style="background:#e07028"></div>
+          <div class="dot" style="background:#1a1815"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Warm Soft</div>
+          <div class="card-desc">柔和温暖型。适合用户交互、社交、生活方式类产品。</div>
+          <div class="card-tags">
+            <span class="tag">亮色</span>
+            <span class="tag">温暖</span>
+            <span class="tag">友好</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="../systems/polar-dense/demo/index.html">
+        <div class="card-preview" style="background:#0a0b0e">
+          <div class="dot" style="background:#12141a"></div>
+          <div class="dot" style="background:#1a1c24"></div>
+          <div class="dot" style="background:#0ea5e9"></div>
+          <div class="dot" style="background:#e8eaed"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Dense Utility</div>
+          <div class="card-desc">高密度型。适合数据分析、运营监控、交易界面。</div>
+          <div class="card-tags">
+            <span class="tag">暗色</span>
+            <span class="tag">密集</span>
+            <span class="tag">数据</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-label">SKILLS</div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-body">
+          <div class="card-title">Dashboard</div>
+          <div class="card-desc">数据驱动的管理仪表盘。侧边栏 + KPI + 图表 + 表格。</div>
+          <div class="card-tags"><span class="tag">web</span><span class="tag">engineering</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="card-title">Tech Sharing</div>
+          <div class="card-desc">技术分享演示文稿。代码高亮 + 架构图 + 要点。</div>
+          <div class="card-tags"><span class="tag">deck</span><span class="tag">engineering</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="card-title">Report</div>
+          <div class="card-desc">专业排版报告。封面 + 目录 + 章节 + 结论。</div>
+          <div class="card-tags"><span class="tag">doc</span><span class="tag">operation</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./checkup-widget/checkup-widget.es.js"></script>
+  <polar-checkup data-project="PolarDesign" data-position="bottom-right"></polar-checkup>
+</body>
+</html>

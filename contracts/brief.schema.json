@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DesignGenerateBrief",
+  "description": "design_generate 的 brief 入参契约。下游消费方（KnowLever/AutoOffice/SOTAgent）统一调用格式。",
+  "type": "object",
+  "required": ["skill", "system", "title", "sections"],
+  "properties": {
+    "skill": {
+      "type": "string",
+      "description": "技能路径，如 doc/report / web/dashboard / web/page / deck/tech-sharing"
+    },
+    "system": {
+      "type": "string",
+      "description": "设计系统名，如 polar-tech / polar-soft / polar-dense"
+    },
+    "title": {
+      "type": "string",
+      "description": "产物标题"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["heading", "content_md"],
+        "properties": {
+          "heading": { "type": "string" },
+          "content_md": { "type": "string" },
+          "render_hint": {
+            "type": "string",
+            "description": "渲染提示，如 mermaid / code-block / table / image"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "tokens_override": {
+      "type": "object",
+      "description": "可选：临时覆盖 DESIGN.md token（如自定义 primary-color）",
+      "additionalProperties": { "type": "string" }
+    },
+    "lang": {
+      "type": "string",
+      "enum": ["zh", "en"],
+      "default": "zh"
+    }
+  },
+  "additionalProperties": false
+}

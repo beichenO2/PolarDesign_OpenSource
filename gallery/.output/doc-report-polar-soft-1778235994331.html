@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>非苯二氮䓬类药物</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>非苯二氮䓬类药物</h1><p class="cover-subtitle">concept / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.8</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">解决什么问题</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">工作原理</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">关键公式与方法</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">典型应用</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">与其他概念的对比</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">常见误区</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">08</span>
+          <span class="toc-title">关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">09</span>
+          <span class="toc-title">待探讨</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">10</span>
+          <span class="toc-title">图示</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>定义</h2>
+<p>非苯二氮䓬类药物（Non-Benzodiazepines，简称NBZs）是一类化学结构与苯二氮䓬类不同，但同样具有镇静催眠作用的药物。它们通过选择性作用于GABA_A受体的BZ1（ω1）亚型受体发挥作用，也被称为&quot;Z-drugs&quot;或&quot;Z类药物&quot;。</p>
+<p>这类药物的药理作用机制与苯二氮䓬类相似，但由于对受体亚型的选择性不同，其药效学和不良反应特征有所差异。非苯二氮䓬类药物主要包括以下几类：</p>
+<ol class="numbered"><li><strong>咪唑并吡啶类</strong>：如酒石酸唑吡坦</li><li><strong>吡咯烷酮类</strong>：如佐匹克隆</li><li><strong>吡唑嘧啶类</strong>：如扎来普隆</li><li><strong>褪黑素受体激动剂类</strong>：如雷美替胺</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>解决什么问题</h2>
+<p>传统苯二氮䓬类药物虽然镇静催眠效果好，但存在以下临床问题：</p>
+<h3>1. 宿醉效应</h3>
+<p>苯二氮䓬类非选择性激动BZ1和BZ2受体。其中：</p>
+<ul><li><strong>BZ1受体</strong>主要分布于大脑皮层和海马区，与镇静、催眠作用相关</li><li><strong>BZ2受体</strong>主要分布于额叶皮层和杏仁核，与认知、记忆、精神运动功能相关</li></ul>
+<p>由于对BZ2受体的作用，导致患者出现白天嗜睡、注意力不集中、记忆障碍等&quot;宿醉&quot;样症状。</p>
+<h3>2. 反跳性失眠</h3>
+<p>突然停用苯二氮䓬类药物后，由于受体代偿性上调，可出现比用药前更严重的失眠症状。</p>
+<h3>3. 成瘾性和依赖性</h3>
+<p>长期使用苯二氮䓬类药物易产生身体依赖和心理依赖，突然停药可出现戒断症状。</p>
+<h3>4. 认知功能损害</h3>
+<p>由于BZ2受体被激活，可导致注意力、记忆力、执行功能等认知功能的损害。</p>
+<p>非苯二氮䓬类药物通过选择性激动BZ1受体，避开或减少对BZ2受体的影响，从而在保持镇静催眠疗效的同时，减少上述不良反应。</p>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>工作原理</h2>
+<h3>GABA_A受体作用机制</h3>
+<p>GABA（γ-氨基丁酸）是中枢神经系统最重要的抑制性神经递质。GABA_A受体是一种配体门控性氯离子通道，由α、β、γ等亚基组成五聚体结构。</p>
+<p><strong>正常生理过程</strong>：</p>
+<ol class="numbered"><li>GABA与GABA_A受体结合</li><li>引起受体构象变化</li><li>Cl-通道开放</li><li>Cl-内流增加</li><li>神经元超极化</li><li>产生抑制性突触后电位</li><li>神经元兴奋性降低</li></ol>
+<p><strong>苯二氮䓬类药物作用</strong>：</p>
+<ol class="numbered"><li>苯二氮䓬类与GABA_A受体上的苯二氮䓬结合位点（位于α和γ亚基界面）结合</li><li>增加GABA与受体的亲和力</li><li>增强GABA诱导的Cl-通道开放效应</li><li>使更多Cl-内流</li><li>加强神经抑制效应</li><li>产生镇静、催眠、抗焦虑、抗惊厥作用</li></ol>
+<h3>非苯二氮䓬类的选择性机制</h3>
+<p>非苯二氮䓬类药物同样作用于GABA_A受体的苯二氮䓬结合位点，但对不同亚型组合的受体具有选择性：</p>
+<div class="comparison"><table><thead><tr><th>药物类型</th><th>受体选择性</th><th>药效特点</th></tr></thead><tbody><tr><td>苯二氮䓬类</td><td>BZ1 + BZ2 非选择性</td><td>强镇静，但宿醉明显</td></tr><tr><td>非苯二氮䓬类</td><td>BZ1 选择性</td><td>催眠效果良好，不良反应少</td></tr></tbody></table></div>
+<p><strong>选择性优势</strong>：</p>
+<ul><li>主要发挥催眠镇静作用（BZ1效应）</li><li>减少对认知、记忆的干扰（BZ2效应减弱）</li><li>降低成瘾风险</li></ul>
+<h3>褪黑素受体激动剂的特殊机制</h3>
+<p>雷美替胺等褪黑素受体激动剂不直接作用于GABA受体，而是通过激动褪黑素MT1和MT2受体发挥催眠作用：</p>
+<ol class="numbered"><li>正常生理：褪黑素由松果体分泌，调控昼夜节律和睡眠-觉醒周期</li><li>药物作用：激动下丘脑视交叉上核的褪黑素受体</li><li>效应：模拟内源性褪黑素的促睡眠作用，调节睡眠时相</li></ol>
+<p>这种机制使其具有独特的优势：不产生依赖性，停药后无戒断症状。</p>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>关键公式与方法</h2>
+<h3>药物-受体亲和力参数</h3>
+<p><strong>解离常数（Kd）</strong>： $$K_d = \frac{[D][R]}{[DR]}$$</p>
+<p>其中：</p>
+<ul><li>[D]：游离药物浓度</li><li>[R]：游离受体浓度</li><li>[DR]：药物-受体复合物浓度</li></ul>
+<p><strong>IC₅₀（半数抑制浓度）</strong>： 在竞争性结合实验中，使标记配体结合降低50%所需的药物浓度。</p>
+<h3>构效关系要点</h3>
+<p>非苯二氮䓬类药物的化学结构特征决定其受体选择性：</p>
+<div class="comparison"><table><thead><tr><th>结构特征</th><th>药效影响</th></tr></thead><tbody><tr><td>咪唑环/吡啶环</td><td>与受体结合的关键基团</td></tr><tr><td>酰胺键</td><td>维持活性构象</td></tr><tr><td>疏水性基团</td><td>影响药物透过血脑屏障</td></tr><tr><td>手性中心</td><td>影响立体选择性（如佐匹克隆的右旋体有活性）</td></tr></tbody></table></div>
+<h3>手性药物活性</h3>
+<div class="comparison"><table><thead><tr><th>药物</th><th>活性异构体</th><th>无活性/有毒异构体</th></tr></thead><tbody><tr><td>佐匹克隆</td><td>右旋体（+）-佐匹克隆</td><td>左旋体（-）-佐匹克隆有毒副作用</td></tr><tr><td>雷美替胺</td><td>S-异构体</td><td>R-异构体活性低</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>典型应用</h2>
+<h3>一、酒石酸唑吡坦（Zolpidem Tartrate）</h3>
+<p><strong>化学分类</strong>：咪唑并吡啶类</p>
+<p><strong>临床特点</strong>：</p>
+<ul><li>起效快，适用于入睡困难的失眠</li><li>不产生成瘾性和戒断症状</li><li>对睡眠结构影响较小</li></ul>
+<p><strong>结构特点</strong>：含有咪唑并吡啶环母核</p>
+<p><strong>用法用量</strong>：</p>
+<ul><li>成人常用剂量：10 mg/次，睡前服</li><li>老年人：5 mg/次</li><li>肝功能不全者需减量</li></ul>
+<h3>二、佐匹克隆（Zopiclone）</h3>
+<p><strong>化学分类</strong>：吡咯烷酮类</p>
+<p><strong>临床特点</strong>：</p>
+<ul><li>作用时间中等，维持睡眠效果较好</li><li>有停药戒断症状风险</li><li>右旋体有药理活性，左旋体有毒副作用</li></ul>
+<p><strong>结构要点</strong>：含吡咯烷酮环，侧链有甲氧基</p>
+<p><strong>注意事项</strong>：</p>
+<ul><li>老年人慎用</li><li>驾驶员及机械操作者禁用</li><li>长期使用后停药需逐渐减量</li></ul>
+<h3>三、雷美替胺（Ramelteon）</h3>
+<p><strong>化学分类</strong>：褪黑素受体激动剂</p>
+<p><strong>临床特点</strong>：</p>
+<ul><li>无成瘾性和依赖性</li><li>主要用于入睡困难</li><li>对昼夜节律失调性失眠效果好</li></ul>
+<p><strong>结构要点</strong>：药用为S-异构体</p>
+<p><strong>作用优势</strong>：</p>
+<ul><li>不影响认知功能</li><li>无宿醉效应</li><li>可用于苯二氮䓬类禁用患者</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>与其他概念的对比</h2>
+<h3>非苯二氮䓬类 vs 苯二氮䓬类</h3>
+<div class="comparison"><table><thead><tr><th>对比项目</th><th>非苯二氮䓬类</th><th>苯二氮䓬类</th></tr></thead><tbody><tr><td><strong>受体选择性</strong></td><td>BZ1选择性</td><td>BZ1 + BZ2非选择性</td></tr><tr><td><strong>镇静强度</strong></td><td>中等</td><td>强</td></tr><tr><td><strong>宿醉效应</strong></td><td>轻微</td><td>明显</td></tr><tr><td><strong>成瘾性</strong></td><td>较低</td><td>较高</td></tr><tr><td><strong>戒断症状</strong></td><td>轻微或无</td><td>明显</td></tr><tr><td><strong>认知影响</strong></td><td>较小</td><td>较大</td></tr><tr><td><strong>记忆损害</strong></td><td>轻微</td><td>明显</td></tr><tr><td><strong>常见药物</strong></td><td>唑吡坦、佐匹克隆</td><td>地西泮、艾司唑仑</td></tr></tbody></table></div>
+<h3>非苯二氮䓬类 vs 褪黑素受体激动剂</h3>
+<div class="comparison"><table><thead><tr><th>对比项目</th><th>非苯二氮䓬类（Z-drugs）</th><th>褪黑素受体激动剂</th></tr></thead><tbody><tr><td><strong>作用靶点</strong></td><td>GABA_A受体</td><td>MT1/MT2受体</td></tr><tr><td><strong>作用机制</strong></td><td>增强GABA抑制</td><td>调节昼夜节律</td></tr><tr><td><strong>成瘾性</strong></td><td>理论上有（较低）</td><td>无</td></tr><tr><td><strong>停药反应</strong></td><td>轻微</td><td>无</td></tr><tr><td><strong>对认知影响</strong></td><td>轻微</td><td>无</td></tr><tr><td><strong>适用人群</strong></td><td>一般失眠患者</td><td>需避免镇静药者</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>常见误区</h2>
+<h3>误区一：非苯二氮䓬类完全安全无副作用</h3>
+<p>虽然非苯二氮䓬类比传统苯二氮䓬类安全性更好，但仍有以下风险：</p>
+<ul><li>佐匹克隆停药时可出现戒断症状</li><li>长期使用仍可能产生依赖</li><li>与酒精或其他中枢抑制剂联用可致严重呼吸抑制</li><li>老年人使用增加跌倒和骨折风险</li></ul>
+<h3>误区二：只要是非苯二氮䓬类就可以长期使用</h3>
+<p>所有镇静催眠药均建议短期使用（一般不超过4周），长期使用可能导致：</p>
+<ul><li>药物耐受</li><li>依赖形成</li><li>停药困难</li></ul>
+<h3>误区三：褪黑素受体激动剂是保健品不是药</h3>
+<p>雷美替胺是处方药，需在医生指导下使用。虽然其作用机制相对&quot;温和&quot;，但仍有：</p>
+<ul><li>禁用人群（哺乳期、重度肝功能不全）</li><li>药物相互作用（与CYP1A2抑制剂合用需调整剂量）</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-8">
+        <div class="chapter-number">08</div>
+        <h2>关联知识</h2>
+<ul><li>[[concept-benzodiazepines]] — 苯二氮䓬类药物的母核结构和作用机制</li><li>[[concept-sedative-hypnotics]] — 镇静催眠药的总体分类框架</li><li>[[concept-gaba-receptor]] — GABA_A受体结构和功能</li><li>[[entity-zolpidem]] — 咪唑并吡啶类代表药物</li><li>[[entity-zopiclone]] — 吡咯烷酮类代表药物</li><li>[[entity-ramelteon]] — 褪黑素受体激动剂代表药物</li><li>[[concept-prodrug-design]] — 药物结构修饰优化策略</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-9">
+        <div class="chapter-number">09</div>
+        <h2>待探讨</h2>
+<ol class="numbered"><li>新型选择性BZ1受体配体的研发方向</li><li>非苯二氮䓬类药物在特殊人群（老年人、孕妇、肝肾功能不全患者）中的安全使用</li><li>褪黑素受体激动剂与其他镇静催眠药联合用药的合理性和安全性</li></ol>
+<hr>
+<p><strong>来源</strong>：2025版药物化学（合集），药化掌握结构汇总-打印版</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+
+      <section class="chapter" id="chapter-10">
+        <div class="chapter-number">10</div>
+        <h2>图示</h2>
+<div class="code-block"><span class="code-label">MERMAID</span><pre>graph LR
+    subgraph 苯二氮䓬类&lt;br/&gt;BZs
+        B1[地西泮&lt;br/&gt;-zepam] --&gt; B2[非选择性激动&lt;br/&gt;BZ1+BZ2受体]
+        B2 --&gt; B3[宿醉效应]
+        B2 --&gt; B4[反跳性失眠]
+        B2 --&gt; B5[成瘾性]
+    end
+    
+    subgraph 非苯二氮䓬类&lt;br/&gt;NBZs
+        N1[佐匹克隆&lt;br/&gt;吡咯烷酮类] --&gt; N2[选择性激动&lt;br/&gt;BZ1受体]
+        N3[唑吡坦&lt;br/&gt;咪唑并吡啶类] --&gt; N2
+        N4[雷美替胺&lt;br/&gt;褪黑素受体激动剂] --&gt; N5[褪黑素受体]
+        N2 --&gt; N6[宿醉效应轻]
+        N2 --&gt; N7[无反跳性失眠]
+        N2 --&gt; N8[无成瘾性&lt;br/&gt;部分有戒断]
+    end</pre></div>
+<div class="quote"><p>苯二氮䓬类与非苯二氮䓬类药物的对比</p></div>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>非苯二氮䓬类药物</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

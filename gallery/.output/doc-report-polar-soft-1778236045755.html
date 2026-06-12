@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化学制药工艺学——硝化反应与无机试剂</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>化学制药工艺学——硝化反应与无机试剂</h1><p class="cover-subtitle">source / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.7</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">概述</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">核心要点</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">知识结构</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">记忆要点</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">待探讨</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">来源</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>概述</h2>
+<p>硝化反应是药物合成中最重要的亲电取代反应之一，广泛用于向芳环引入硝基（-NO₂），为后续的还原、置换等反应提供关键中间体。本章节系统介绍了[[concept-mixed-acid-nitrification|混酸硝化]]的基本原理、工艺参数控制、安全措施以及常用无机试剂的应用。[[entity-mixed-acid|混酸]]体系（浓硝酸与浓硫酸的混合物）是工业硝化的主要方法，其核心机制是通过硫酸的强质子化作用和脱水作用，将硝酸转化为高活性的[[entity-nitronium-ion|硝酰正离子（NO₂⁺）]]，进而攻击芳环完成硝化。[[concept-dvs|硫酸脱水值]]（D.V.S.）是表征[[concept-mixed-acid-nitrification|混酸硝化]]能力的关键工艺参数，准确理解和控制D.V.S.对于工艺优化至关重要。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>核心要点</h2>
+<h3>一、[[concept-mixed-acid-nitrification|混酸硝化]]</h3>
+<h4>1. [[entity-mixed-acid|混酸]]的组成与作用</h4>
+<p>[[entity-mixed-acid|混酸]]是由<strong>浓硝酸</strong>和<strong>浓硫酸</strong>按一定比例组成的混合物。这两种酸的协同作用是实现高效硝化的关键：</p>
+<ul><li><strong>浓硝酸</strong>：提供硝基来源（-NO₂）</li><li><strong>浓硫酸</strong>：起脱水剂和质子化作用</li></ul>
+<h4>2. 硝化反应机理</h4>
+<p>在[[entity-mixed-acid|混酸]]体系中，硝酸与硫酸发生以下反应：</p>
+<ol class="numbered"><li>硝酸被质子化</li><li>失水生成<strong>[[entity-nitronium-ion|硝酰正离子（NO₂⁺）]]</strong></li><li>NO₂⁺作为真正的<strong>活性物种</strong>攻击芳环</li><li>形成σ-复合物，中间体失去质子恢复芳香性</li></ol>
+<p><strong>[[entity-nitronium-ion|硝酰正离子（NO₂⁺）]]</strong> 是硝化反应的真正活性物种，这一概念在理解硝化机理时至关重要。</p>
+<h4>3. [[concept-dvs|硫酸脱水值]]（D.V.S.）</h4>
+<p><strong>定义公式：</strong></p>
+<p>$$\text{D.V.S.} = \frac{\text{废酸中硫酸含量（%）}}{\text{废酸中水量（%）}}$$</p>
+<p><strong>含义解读：</strong></p>
+<div class="comparison"><table><thead><tr><th>D.V.S.值</th><th>含义</th></tr></thead><tbody><tr><td>较高</td><td>硫酸脱水能力强，硝化反应活性高</td></tr><tr><td>较低</td><td>脱水能力弱，反应活性低</td></tr></tbody></table></div>
+<p><strong>重要结论：</strong></p>
+<ul><li>D.V.S.越高，硫酸的脱水能力越强</li><li>D.V.S.越高，硝化反应的活性越高</li><li>不同底物硝化需要不同的D.V.S.值</li></ul>
+<p><strong>考试要点：</strong> D.V.S.是名词解释高频考点，必须牢记公式及物理意义。</p>
+<h4>4. 废酸处理</h4>
+<p>硝化反应结束后产生的废酸需要妥善处理：</p>
+<ol class="numbered"><li><strong>浓缩脱水回用</strong>：废酸通过浓缩脱水后可以重新使用</li><li><strong>高硫酸含量废酸</strong>：经浓缩后可循环利用，节约成本</li><li><strong>含机物废酸</strong>：需要进行特殊处理，不可直接排放</li></ol>
+<h3>二、[[concept-nitrification-safety|硝化安全]]</h3>
+<p>硝化反应是<strong>强放热反应</strong>，存在严重的爆炸风险，是化学制药中最危险的单元操作之一。必须采取以下安全措施：</p>
+<h4>安全控制要点</h4>
+<div class="comparison"><table><thead><tr><th>序号</th><th>安全措施</th><th>具体要求</th></tr></thead><tbody><tr><td>1</td><td>严格控制加料速度</td><td>采用滴加方式，避免局部过热</td></tr><tr><td>2</td><td>精确控制反应温度</td><td>温度计实时监控，设置报警值</td></tr><tr><td>3</td><td>充分搅拌确保散热</td><td>搅拌器功率需满足传热要求</td></tr><tr><td>4</td><td>设置安全联锁</td><td>自动紧急停车系统</td></tr><tr><td>5</td><td>紧急排放装置</td><td>事故放料口和安全泄压设施</td></tr><tr><td>6</td><td>硝化产物稳定性评估</td><td>评估产物热稳定性，防止分解爆炸</td></tr></tbody></table></div>
+<p><strong>安全意识要点：</strong></p>
+<ul><li>硝化反应的温度控制是安全关键</li><li>绝对禁止一次性加入大量原料</li><li>搅拌必须贯穿整个反应过程</li><li>反应结束后仍需注意产物处理</li></ul>
+<h3>三、常用无机试剂</h3>
+<h4>1. 氯磺酸（ClSO₃H）</h4>
+<ul><li><strong>主要用途</strong>：磺化试剂</li><li><strong>使用要点</strong>：过量使用以保证氯磺化完全</li><li><strong>应用场景</strong>：药物分子中引入磺酰氯基团</li></ul>
+<h4>2. [[entity-potassium-permanganate|高锰酸钾]]（KMnO₄）</h4>
+<ul><li><strong>主要用途</strong>：强氧化剂</li><li><strong>典型应用</strong>：4-甲基吡啶氧化制<strong>异烟酸</strong></li><li><strong>反应类型</strong>：氧化反应</li><li><strong>注意事项</strong>：反应剧烈，需要控制条件</li></ul>
+<h4>3. 过氧化氢（H₂O₂）</h4>
+<ul><li><strong>主要用途</strong>：氧化剂</li><li><strong>突出优点</strong>：绿色氧化剂，副产物为水，环境友好</li><li><strong>发展趋势</strong>：符合绿色化学理念的新型氧化体系</li></ul>
+<h4>4. [[entity-catalytic-hydrogenation|催化加氢]]</h4>
+<ul><li><strong>常用催化剂</strong>：</li><li><strong>Pd/C</strong>（钯碳）</li><li><strong>PtO₂</strong>（氧化铂）</li><li><strong>主要应用</strong>：</li><li>硝基还原（-NO₂ → -NH₂）</li><li>双键加氢</li><li><strong>反应特点</strong>：选择性高，条件温和</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>知识结构</h2>
+<h3>目的→方法→原理的知识链条</h3>
+<div class="code-block"><pre>目的：在芳环上引入硝基（-NO₂）
+    ↓
+方法：使用[[entity-mixed-acid|混酸]]（浓硝酸 + 浓硫酸）进行硝化
+    ↓
+原理1：硫酸作为脱水剂和质子化试剂
+    ↓
+原理2：促进[[entity-nitronium-ion|硝酰正离子（NO₂⁺）]]的生成
+    ↓
+原理3：NO₂⁺作为活性物种攻击芳环
+    ↓
+控制参数：D.V.S.值调节反应活性</pre></div>
+<h3>知识层次图</h3>
+<div class="code-block"><pre>┌─────────────────────────────────────────────┐
+│           硝化反应与无机试剂                   │
+├─────────────────────────────────────────────┤
+│  ┌─────────────────┐  ┌────────────────────┐  │
+│  │   [[concept-mixed-acid-nitrification|混酸硝化]]体系   │  │   常用无机试剂     │  │
+│  ├─────────────────┤  ├────────────────────┤  │
+│  │ · [[entity-mixed-acid|混酸]]组成       │  │ · 氯磺酸（磺化）   │  │
+│  │ · 硝酰正离子机理 │  │ · [[entity-potassium-permanganate|高锰酸钾]]（氧化） │  │
+│  │ · D.V.S.参数控制 │  │ · 过氧化氢（氧化） │  │
+│  │ · 废酸处理       │  │ · [[entity-catalytic-hydrogenation|催化加氢]]（还原） │  │
+│  └─────────────────┘  └────────────────────┘  │
+├─────────────────────────────────────────────┤
+│              [[concept-nitrification-safety|硝化安全]]管理                     │
+│  · 强放热反应控制 · 爆炸风险防范               │
+│  · 加料/温度/搅拌控制 · 安全联锁设计           │
+└─────────────────────────────────────────────┘</pre></div>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>关联知识</h2>
+<p>与本章节相关的其他知识领域：</p>
+<h3>单元反应类型</h3>
+<ul><li>[[concept-swing-trading|亲电取代反应]]：硝化反应本质上是一种亲电取代</li><li>[[concept-arbitrage-methods|氧化反应]]：[[entity-potassium-permanganate|高锰酸钾]]、过氧化氢氧化</li><li>[[concept-reactor-operation-modes|还原反应]]：[[entity-catalytic-hydrogenation|催化加氢]]还原</li></ul>
+<h3>工艺工程基础</h3>
+<ul><li>[[concept-heat-balance|热量平衡]]：硝化反应的热安全管理基础</li><li>[[concept-equipment-capacity-matching|设备选型]]：反应器传热能力与安全</li><li>[[concept-scale-up-methods|工艺放大]]：从实验室到工业规模的技术挑战</li></ul>
+<h3>制药工艺流程</h3>
+<ul><li>[[ch03-第3章-工艺流程设计|工艺流程设计]]：硝化反应在整体工艺中的定位</li><li>[[concept-process-flow-block-diagram|工艺流程图]]：硝化工段的流程表示</li></ul>
+<h3>反应器类型</h3>
+<ul><li>[[entity-batch-stirred-tank-reactor|间歇搅拌釜反应器]]：实验室硝化常用</li><li>[[entity-continuous-stirred-tank-reactor|连续搅拌釜反应器]]：工业硝化可能采用</li><li>[[entity-plug-flow-reactor|管式反应器]]：连续硝化工艺选项</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>记忆要点</h2>
+<h3>名词解释高频考点</h3>
+<ol class="numbered"><li><strong>[[entity-dvs|D.V.S.（硫酸脱水值）]]</strong>：必考名词解释<br>- 公式：D.V.S. = 废酸中硫酸(%) / 废酸中水量(%)<br>- 含义：表征硫酸脱水能力和硝化反应活性</li></ol>
+<ol class="numbered"><li><strong>[[entity-nitronium-ion|硝酰正离子（NO₂⁺）]]</strong>：硝化反应的真正活性物种</li></ol>
+<ol class="numbered"><li><strong>[[entity-mixed-acid|混酸]]</strong>：浓硝酸 + 浓硫酸的混合物</li></ol>
+<h3>反应机理记忆</h3>
+<p><strong>口诀：</strong> 硝酸硫酸混，质子化脱水；NO₂⁺生成后，芳环被攻击</p>
+<h3>安全要点记忆</h3>
+<p><strong>口诀：</strong> 硝化反应危险多，控温控速防热过；搅拌散热要充分，安全联锁保操作</p>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>待探讨</h2>
+<p>以下问题在资料中未详细解答，有待进一步学习或交叉验证：</p>
+<ol class="numbered"><li><strong>D.V.S.值具体范围</strong>：不同底物（如苯、甲苯、氯苯等）硝化所需的具体D.V.S.值范围是多少？</li><li><strong>废酸浓缩工艺</strong>：废酸浓缩的具体工艺条件、设备要求和能耗分析</li><li><strong>产物稳定性评估</strong>：硝化产物稳定性评估的具体方法和判断标准</li><li><strong>[[entity-mixed-acid|混酸]]配比优化</strong>：不同底物的最佳[[entity-mixed-acid|混酸]]配比确定方法</li><li><strong>连续化工艺</strong>：连续流反应器在硝化中的应用优势和设计要点</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>来源</h2>
+<p>本页面内容整理自《化学制药工艺学》第7章 硝化与[[entity-mixed-acid|混酸]]、无机试剂（课堂笔记，2026年5月4日）</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>化学制药工艺学——硝化反应与无机试剂</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>理想混合流型</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>理想混合流型</h1><p class="cover-subtitle">concept / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.85</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">解决什么问题</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">工作原理</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">关键公式/方法</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">典型应用</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">与其他概念的对比</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">常见误区</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">08</span>
+          <span class="toc-title">关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">09</span>
+          <span class="toc-title">待探讨</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">10</span>
+          <span class="toc-title">来源</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">11</span>
+          <span class="toc-title">图示</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>定义</h2>
+<p>理想混合流型（Ideal Mixing Flow Pattern），又称理想混合模型、全混流模型，是化学工程和制药工程中描述反应器内物料流动状况的两种理想极限之一。在理想混合流型下，任何时刻进入反应器的新鲜物料都能在瞬间与反应器内全部存量物料完全混合，达到浓度和温度的均匀一致。这种流动模型完美地描述了连续操作搅拌釜（Continuous Stirred Tank Reactor, CSTR）的流动特征。</p>
+<p>理想混合流型的核心假设包括：物料进入反应器后瞬间均匀分散到整个反应体积；反应器内各空间位置上的浓度、温度、压力等物理参数完全相同；物料在反应器内的停留时间遵循指数分布规律。这些假设虽然在实际反应器中难以完全实现，但为工程计算和反应器设计提供了重要的理论基准。</p>
+<p>在制药工程实践中，搅拌充分的单台连续釜式反应器可视为理想混合反应器。理想混合流型是理解和比较其他非理想流动模式的重要参照系，也是反应器放大设计和过程优化的理论基础。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>解决什么问题</h2>
+<p>理想混合流型概念的建立是为了解决以下工程问题：</p>
+<h3>1. 反应器内流动状况的定量描述问题</h3>
+<p>在实际反应器中，物料的流动状况往往介于理想混合和理想置换之间，难以直接定量描述。理想混合流型提供了一个明确的数学模型，使得反应器内浓度分布、温度分布和停留时间分布可以用解析公式精确计算，从而为反应器设计和操作优化提供了数学基础。</p>
+<h3>2. 不同类型反应器的性能比较问题</h3>
+<p>在选择反应器类型时，工程师需要比较间歇釜、连续釜和管式反应器的效率差异。理想混合流型与[[concept-plug-flow 理想置换流型]]一起，构成了比较各类反应器性能的理论框架。通过比较两种理想流型下的转化率、反应时间、容积效率等指标，可以快速判断最优反应器类型。</p>
+<h3>3. 反应器放大设计问题</h3>
+<p>从实验室规模放大到工业化生产时，需要保证反应器性能的可预测性。理想混合流型为建立几何相似、流体力学相似的放大准则提供了理论基础，使得工程师能够在放大过程中保持关键性能指标的一致性。</p>
+<h3>4. 自催化反应和复杂反应系统的设计问题</h3>
+<p>某些特殊反应类型（如自催化反应）对反应器内浓度分布有特定要求。理想混合流型的均匀浓度特征使其成为设计此类反应器的首选模型，为确定反应器尺寸和操作条件提供了计算依据。</p>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>工作原理</h2>
+<h3>1. 流动特征描述</h3>
+<p>在理想混合反应器中，物料的流动具有以下显著特征：</p>
+<h4>1.1 瞬间混合假设</h4>
+<p>新鲜物料进入反应器的瞬间，立即与反应器内全部存量物料达到完全混合。这一过程发生的时间远小于化学反应特征时间，因此在数学模型中可以视为瞬时完成。这种假设导致反应器内各点的浓度完全相同，与物料进入的位置无关。</p>
+<h4>1.2 均匀浓度场</h4>
+<p>由于瞬时混合，反应器内任意位置的浓度都等于出口浓度。反应器内的浓度分布不随空间位置变化，只随时间变化（对于稳态操作则不随时间变化）。这一特征可用数学语言表述为：</p>
+<p>$$C_A(\vec{r}, t) = C_{A,out}(t) = C_{A,in}(t) \cdot (1 - X_A)$$</p>
+<p>其中 $C_A(\vec{r}, t)$ 是位置 $\vec{r}$ 处、时间 $t$ 时的反应物浓度，$C_{A,out}$ 是出口浓度，$C_{A,in}$ 是进口浓度，$X_A$ 是转化率。</p>
+<h4>1.3 停留时间分布</h4>
+<p>在理想混合反应器中，物料的停留时间服从指数分布。这一分布规律是理想混合流型最重要的统计特征，其概率密度函数为：</p>
+<p>$$E(t) = \frac{1}{\tau} e^{-t/\tau}$$</p>
+<p>其中 $\tau$ 是[[concept-space-time 空间时间]]，$E(t)$ 是停留时间概率密度函数。</p>
+<h3>2. 数学模型建立</h3>
+<h4>2.1 物料衡算方程</h4>
+<p>对于连续操作的理想混合反应器，以反应物A为例进行物料衡算。在稳态条件下：</p>
+<p><strong>输入速率 - 输出速率 - 反应消耗速率 = 0</strong></p>
+<p>$$F_{A0} - F_A - r_A V = 0$$</p>
+<p>其中 $F_{A0}$ 是反应物A的进料摩尔流量，$F_A$ 是反应物A的出料摩尔流量，$r_A$ 是反应速率，$V$ 是反应器有效容积。</p>
+<p>代入转化率定义 $X_A = (F_{A0} - F_A)/F_{A0}$ 和空间时间定义 $\tau = V/v_0$（$v_0$ 为体积流量），可得：</p>
+<p>$$\tau = \frac{V}{v_0} = \frac{X_A}{(-r_A/C_{A0})}$$</p>
+<h4>2.2 浓度分布</h4>
+<p>对于任意反应级数，理想混合反应器出口浓度可表示为：</p>
+<p>$$C_A = C_{A0}(1 - X_A)$$</p>
+<p>对于一级反应：</p>
+<p>$$X_A = \frac{k\tau}{1 + k\tau}$$</p>
+<p>$$C_A = \frac{C_{A0}}{1 + k\tau}$$</p>
+<p>对于二级反应（A + B → 产物，等初始浓度）：</p>
+<p>$$X_A = \frac{\sqrt{1 + 8kC_{A0}\tau} - 1}{4kC_{A0}}$$</p>
+<h3>3. 停留时间分布分析</h3>
+<h4>3.1 停留时间分布函数</h4>
+<p>理想混合反应器的停留时间分布可通过脉冲示踪实验获得。设某时刻向进料注入示踪剂，则出口处示踪剂浓度随时间的变化关系为：</p>
+<p>$$C(t) = \frac{m}{\bar{V}} \cdot \frac{1}{\tau} e^{-t/\tau}$$</p>
+<p>其中 $m$ 是示踪剂注入量，$\bar{V}$ 是反应器内物料体积，$\tau$ 是平均停留时间。</p>
+<h4>3.2 分布特征参数</h4>
+<ul><li><strong>平均停留时间</strong>：$\bar{t} = \tau = V/v_0$</li><li><strong>方差</strong>：$\sigma_t^2 = \tau^2$</li><li><strong>无因次方差</strong>：$\sigma_\theta^2 = \sigma_t^2 / \bar{t}^2 = 1$</li></ul>
+<p>无因次方差等于1是理想混合流型的显著特征，可用于判断实际反应器偏离理想混合的程度。</p>
+<h3>4. 流动特征示意图</h3>
+<div class="code-block"><pre>理想混合反应器(CSTR)流动示意
+
+         进料
+          ↓
+    ┌─────────────┐
+    │             │
+    │  ●  ●  ●    │  ● = 已反应物料
+ ←──│  ● CSTR ●   │  新鲜物料瞬间混合
+    │  ●  ●  ●    │
+    │             │
+    └─────────────┘
+          ↓
+         出料
+          (浓度与釜内完全相同)
+
+停留时间分布曲线：
+
+E(t) │
+     │        ╭──╮
+     │       ╱    ╲
+     │      ╱      ╲
+     │     ╱        ╲
+     │    ╱          ╲
+     │──╱─────────────╲──→ t/τ
+     0   1     2     3
+     指数衰减曲线</pre></div>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>关键公式/方法</h2>
+<h3>1. 物料衡算基本方程</h3>
+<p>$$F_{A0} - F_A = r_A V$$</p>
+<p><strong>变量含义</strong>：</p>
+<ul><li>$F_{A0}$：反应物A的进料摩尔流量，kmol/h</li><li>$F_A$：反应物A的出料摩尔流量，kmol/h</li><li>$r_A$：反应速率，kmol/(m³·h)</li><li>$V$：反应器有效容积，m³</li></ul>
+<h3>2. 空间时间与转化率关系</h3>
+<p>$$\tau = \frac{V}{v_0} = \frac{X_A}{(-r_A/C_{A0})}$$</p>
+<p><strong>变量含义</strong>：</p>
+<ul><li>$\tau$：空间时间，h</li><li>$v_0$：进料体积流量，m³/h</li><li>$X_A$：转化率，无量纲</li><li>$C_{A0}$：反应物A的初始浓度，kmol/m³</li></ul>
+<h3>3. 一级反应转化率</h3>
+<p>$$X_A = \frac{k\tau}{1 + k\tau}$$</p>
+<p>$$C_A = \frac{C_{A0}}{1 + k\tau}$$</p>
+<p><strong>变量含义</strong>：</p>
+<ul><li>$k$：反应速率常数，单位取决于反应级数</li><li>$C_A$：出口浓度，kmol/m³</li></ul>
+<h3>4. n级反应（通用形式）</h3>
+<p>$$\tau = \frac{C_{A0}^{n-1}}{k(n-1)} \left[ \left(\frac{1}{1-X_A}\right)^{n-1} - 1 \right] \quad (n \neq 1)$$</p>
+<h3>5. 停留时间分布函数</h3>
+<p>$$E(t) = \frac{1}{\tau} e^{-t/\tau}$$</p>
+<p>$$F(t) = 1 - e^{-t/\tau}$$</p>
+<p><strong>变量含义</strong>：</p>
+<ul><li>$E(t)$：停留时间概率密度函数，1/h</li><li>$F(t)$：累计停留时间分布函数，无量纲</li><li>$t$：停留时间，h</li></ul>
+<h3>6. 停留时间分布矩</h3>
+<ul><li><strong>平均停留时间</strong>：$\bar{t} = \int_0^\infty t \cdot E(t) dt = \tau$</li><li><strong>方差</strong>：$\sigma_t^2 = \int_0^\infty (t - \bar{t})^2 \cdot E(t) dt = \tau^2$</li><li><strong>无因次方差</strong>：$\sigma_\theta^2 = 1$</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>典型应用</h2>
+<h3>应用一：一级分解反应的连续反应器设计</h3>
+<p><strong>问题描述</strong>：用硫酸为催化剂把CHP分解成苯酚和丙酮的反应是一级反应，反应速率常数 k = 0.0768 s⁻¹。要求转化率达到99%，设计所需的连续搅拌釜反应器。</p>
+<p><strong>解题思路</strong>：</p>
+<p>对于连续操作的理想混合反应器中的一级反应：</p>
+<p>$$X_A = \frac{k\tau}{1 + k\tau}$$</p>
+<p>求解空间时间：</p>
+<p>$$\tau = \frac{X_A}{k(1-X_A)} = \frac{0.99}{0.0768 \times (1-0.99)} = 1289 \text{ s}$$</p>
+<p>若进料体积流量为1 m³/h，则所需有效容积：</p>
+<p>$$V = \tau \times v_0 = 1289 \times \frac{1}{3600} = 0.358 \text{ m}^3$$</p>
+<p><strong>结论</strong>：需要有效容积为0.358 m³的连续搅拌釜反应器。</p>
+<h3>应用二：CSTR与PFR性能比较</h3>
+<p><strong>问题描述</strong>：某一级不可逆反应，k = 0.1 min⁻¹，要求转化率80%，比较CSTR和PFR所需的反应器容积。</p>
+<p><strong>解题思路</strong>：</p>
+<p>（1）对于PFR（[[concept-plug-flow 理想置换]]）：</p>
+<p>$$\tau_{PFR} = \frac{1}{k} \ln\frac{1}{1-X_A} = \frac{1}{0.1} \ln\frac{1}{0.2} = 16.12 \text{ min}$$</p>
+<p>（2）对于CSTR：</p>
+<p>$$\tau_{CSTR} = \frac{X_A}{k(1-X_A)} = \frac{0.8}{0.1 \times 0.2} = 40 \text{ min}$$</p>
+<p>（3）容积效率：</p>
+<p>$$\eta = \frac{\tau_{PFR}}{\tau_{CSTR}} = \frac{16.12}{40} = 0.403$$</p>
+<p><strong>结论</strong>：CSTR所需容积是PFR的2.48倍，容积效率为0.403。这一结果体现了返混对反应器效率的负面影响。</p>
+<h3>应用三：多釜串联系统设计</h3>
+<p><strong>问题描述</strong>：将上述反应改为两釜串联，每釜等温等容，求达到80%转化率所需的总空间时间。</p>
+<p><strong>解题思路</strong>：</p>
+<p>对于两釜串联（N=2）：</p>
+<p>$$X_{A2} = 1 - \frac{1}{(1+k\tau)^2}$$</p>
+<p>代入 $X_{A2} = 0.8$，$k = 0.1 \text{ min}^{-1}$：</p>
+<p>$$0.8 = 1 - \frac{1}{(1+0.1\tau)^2}$$</p>
+<p>$$(1+0.1\tau)^2 = 5$$</p>
+<p>$$1+0.1\tau = \sqrt{5} = 2.236$$</p>
+<p>$$\tau = 12.36 \text{ min}$$</p>
+<p>每釜空间时间：12.36 min</p>
+<p>总空间时间：2 × 12.36 = 24.72 min</p>
+<p><strong>结论</strong>：两釜串联所需总空间时间（24.72 min）介于单釜CSTR（40 min）和PFR（16.12 min）之间，体现了多釜串联逐步改善转化率的效果。</p>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>与其他概念的对比</h2>
+<h3>理想混合 vs 理想置换</h3>
+<div class="comparison"><table><thead><tr><th>比较维度</th><th>理想混合（CSTR）</th><th>理想置换（PFR）</th></tr></thead><tbody><tr><td><strong>混合特征</strong></td><td>瞬间完全混合，各点均匀</td><td>无轴向混合，径向均匀</td></tr><tr><td><strong>浓度分布</strong></td><td>均匀，与出口相同</td><td>沿流动方向变化</td></tr><tr><td><strong>温度分布</strong></td><td>均匀</td><td>可有轴向温度梯度</td></tr><tr><td><strong>停留时间</strong></td><td>指数分布</td><td>确定值（等于平均停留时间）</td></tr><tr><td><strong>返混程度</strong></td><td>最大返混</td><td>无返混</td></tr><tr><td><strong>容积效率</strong></td><td>较低（η &lt; 1，n &gt; 0）</td><td>最高（η = 1）</td></tr><tr><td><strong>适用反应</strong></td><td>慢反应、自催化反应</td><td>快反应、热效应大反应</td></tr><tr><td><strong>放大难度</strong></td><td>相对容易</td><td>相对困难</td></tr><tr><td><strong>无因次方差</strong></td><td>σ²θ = 1</td><td>σ²θ = 0</td></tr></tbody></table></div>
+<h3>实际反应器的偏离</h3>
+<p>实际反应器中，物料的流动状况介于理想混合和理想置换之间。偏离程度可用停留时间分布的无因次方差来表征：</p>
+<ul><li><strong>σ²θ = 1</strong>：完全理想混合</li><li><strong>σ²θ = 0</strong>：完全理想置换</li><li><strong>0 &lt; σ²θ &lt; 1</strong>：实际反应器，存在不同程度返混</li></ul>
+<h3>记忆口诀</h3>
+<div class="quote"><p><strong>返混程度比一比，理想混合排第一。</strong> <strong>浓度均匀温度同，指数分布停留时。</strong> <strong>容积效率比较低，快慢反应各相宜。</strong></p></div>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>常见误区</h2>
+<h3>误区一：混淆空间时间和停留时间</h3>
+<p><strong>错误理解</strong>：认为理想混合反应器的空间时间等于物料的实际停留时间。</p>
+<p><strong>正确理解</strong>：在理想混合反应器中，物料的平均停留时间确实等于空间时间（$\bar{t} = \tau$），但这并不意味着每个物料分子的停留时间都等于空间时间。物料的停留时间是一个随机变量，服从指数分布，只有平均值等于空间时间。</p>
+<h3>误区二：认为CSTR转化率总是不如PFR</h3>
+<p><strong>错误理解</strong>：由于返混影响，CSTR的转化率总是低于PFR。</p>
+<p><strong>正确理解</strong>：对于零级反应，CSTR和PFR所需容积相同，转化率相同。这是因为零级反应的反应速率与反应物浓度无关。对于其他级数的反应（n &gt; 0），CSTR确实需要更大容积。</p>
+<h3>误区三：忽视操作方式的区别</h3>
+<p><strong>错误理解</strong>：间歇反应器和连续反应器可以用相同的模型描述。</p>
+<p><strong>正确理解</strong>：间歇反应器是非稳态操作，反应器内浓度随时间变化；连续反应器在稳态下操作，各参数不随时间变化。两者虽然可能具有相同的反应动力学方程，但物料衡算方程的形式不同。</p>
+<h3>误区四：多釜串联等于增加反应器数量</h3>
+<p><strong>错误理解</strong>：认为多釜串联只是简单地增加了反应器数量。</p>
+<p><strong>正确理解</strong>：多釜串联改变了系统内物料的浓度分布。第一釜出口浓度作为第二釜进口浓度，第二釜在较低进口浓度下反应，总转化率得以提高。但串联釜数不宜过多，通常不超过4个。</p>
+      </section>
+
+      <section class="chapter" id="chapter-8">
+        <div class="chapter-number">08</div>
+        <h2>关联知识</h2>
+<h3>相关概念</h3>
+<ul><li>[[concept-plug-flow 理想置换流型]]：理想混合的对立面，两种理想流动模型共同构成反应器设计的基础</li><li>[[concept-volume-efficiency 容积效率]]：衡量CSTR与PFR效率差异的关键指标</li><li>[[concept-space-time 空间时间]]：反应器设计的基本参数之一</li><li>[[concept-reactor-operation-modes 反应器操作方式]]：间歇操作、连续操作和半连续操作的特点</li></ul>
+<h3>相关实体</h3>
+<ul><li>[[entity-continuous-stirred-tank-reactor 连续釜式反应器]]：理想混合流型的典型应用实例</li><li>[[entity-cstr-series-system 多釜串联系统]]：多个CSTR组合使用，可逐步逼近理想置换流型的效果</li><li>[[entity-batch-stirred-tank-reactor 间歇釜式反应器]]：与CSTR对比，理解非稳态与稳态操作的差异</li><li>[[entity-plug-flow-reactor 管式反应器]]：理想置换流型的典型应用实例</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-9">
+        <div class="chapter-number">09</div>
+        <h2>待探讨</h2>
+<ol class="numbered"><li><strong>非理想混合的定量描述</strong>：如何用多釜串联、停留时间分布模型等方法精确描述实际反应器与理想混合的偏差？</li></ol>
+<ol class="numbered"><li><strong>混合时间与反应时间的匹配</strong>：在实际操作中，混合时间与反应时间的关系如何影响反应选择性和收率？</li></ol>
+<ol class="numbered"><li><strong>放大效应</strong>：随着反应器尺寸增大，保持理想混合特征的关键控制因素有哪些？</li></ol>
+<ol class="numbered"><li><strong>非牛顿流体</strong>：对于高粘度流体，理想混合假设是否仍然适用？如何修正？</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-10">
+        <div class="chapter-number">10</div>
+        <h2>来源</h2>
+<p>本词条内容整理自《制药工程学》第1章「反应器与反应工程基础」教材及配套试卷（src-ch01-reactor-fundamentals）。</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+
+      <section class="chapter" id="chapter-11">
+        <div class="chapter-number">11</div>
+        <h2>图示</h2>
+<div class="code-block"><span class="code-label">MERMAID</span><pre>flowchart LR
+    subgraph 理想混合流型 CSTR
+        A[物料进入] --&gt; B[瞬间与釜内&lt;br/&gt;物料完全混合]
+        B --&gt; C[各点浓度&lt;br/&gt;温度均匀]
+        C --&gt; D[物料停留时间&lt;br/&gt;呈指数分布]
+        D --&gt; E[返混程度最大]
+    end
+    
+    subgraph 典型应用
+        F[自催化反应] --&gt; A
+        G[低转化率需求] --&gt; A
+        H[需精确控温] --&gt; A
+    end
+    
+    subgraph 关键参数
+        I[空间时间&lt;br/&gt;τC] --&gt; J[与反应时间&lt;br/&gt;τ的关系]
+        J --&gt; K[τ &gt; τC]
+    end
+    
+    style A fill:#e3f2fd,stroke:#1565c0
+    style E fill:#ffcdd2,stroke:#c62828
+    style F fill:#c8e6c9,stroke:#2e7d32
+    style G fill:#fff3e0,stroke:#ef6c00
+    style H fill:#f3e5f5,stroke:#7b1fa2</pre></div>
+<div class="quote"><p>理想混合流型特征与应用图，展示CSTR的核心特点：完全混合、浓度均匀、返混最大、停留时间指数分布</p></div>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>理想混合流型</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

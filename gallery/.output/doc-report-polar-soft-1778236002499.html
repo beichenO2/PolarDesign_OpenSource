@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>选择性COX-2抑制剂</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>选择性COX-2抑制剂</h1><p class="cover-subtitle">concept / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.85</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">解决什么问题</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">工作原理</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">关键公式与方法</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">典型应用</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">与其他概念的对比</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">常见误区</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">08</span>
+          <span class="toc-title">关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">09</span>
+          <span class="toc-title">待探讨</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">10</span>
+          <span class="toc-title">来源</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>定义</h2>
+<p>选择性COX-2抑制剂（Selective Cyclooxygenase-2 Inhibitors）是一类对环氧化酶-2（COX-2）具有高度选择性亲和力的非甾体抗炎药（NSAIDs）。这类药物通过选择性抑制炎症诱导表达的COX-2，减少前列腺素（尤其是PGE₂）的合成，从而发挥解热、镇痛和抗炎作用，同时尽可能保留对胃肠道有保护作用的COX-1活性。</p>
+<p>根据药物命名规则，这类药物的通用词尾为&quot;-coxib&quot;（昔布类）。代表药物包括塞来昔布（Celecoxib）、罗非昔布（Rofecoxib，已撤市）、伐地昔布（Valdecoxib）、帕瑞昔布（Parecoxib）、依托昔布（Etoricoxib）以及我国科学家研发的艾瑞昔布（Imrecoxib）。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>解决什么问题</h2>
+<h3>非选择性NSAIDs的临床困境</h3>
+<p>传统的非选择性NSAIDs（如阿司匹林、布洛芬、双氯芬酸钠等）在抑制炎症部位COX-2的同时，也会抑制维持正常生理功能的COX-1。COX-1负责合成保护胃粘膜的前列腺素、调节肾血流的前列腺素以及参与血小板聚集的血栓素。因此，非选择性NSAIDs在临床应用中面临以下问题：</p>
+<ol class="numbered"><li><strong>胃肠道毒性</strong>：长期或大剂量使用可导致胃溃疡、胃出血甚至胃穿孔</li><li><strong>肾脏毒性</strong>：影响肾前列腺素的合成，导致水钠潴留、高血压和肾功能损害</li><li><strong>血小板抑制</strong>：阿司匹林除外，其他NSAIDs抑制血小板聚集可能增加出血风险</li></ol>
+<h3>选择性COX-2抑制剂的设计理念</h3>
+<p>基于上述问题，药物化学家提出了&quot;适度抑制&quot;的设计理念：通过合成对COX-2具有高选择性的化合物，在保留抗炎疗效的同时减少对COX-1的抑制，从而降低胃肠道不良反应。这一理念由我国科学家郭宗儒在研发艾瑞昔布时明确提出。</p>
+<p>然而，随着选择性COX-2抑制剂的广泛使用，临床发现这类药物可能增加心血管事件（心肌梗死、脑卒中、血栓形成）的风险，引发了著名的&quot;万络事件&quot;（Rofecoxib撤市），成为药物警戒史上的重要案例。</p>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>工作原理</h2>
+<h3>COX-1与COX-2的生理差异</h3>
+<div class="comparison"><table><thead><tr><th>特征</th><th>COX-1（环氧化酶-1）</th><th>COX-2（环氧化酶-2）</th></tr></thead><tbody><tr><td>表达方式</td><td>结构性表达（Constitutive）</td><td>诱导性表达（Inducible）</td></tr><tr><td>主要分布</td><td>胃、肾、血小板、内皮细胞</td><td>炎症部位、脑、肾脏、血管内皮</td></tr><tr><td>主要功能</td><td>维持生理功能（胃保护、血小板聚集）</td><td>介导炎症反应（疼痛、发热、肿胀）</td></tr><tr><td>基因定位</td><td>染色体9</td><td>染色体1</td></tr><tr><td>蛋白结构</td><td>约600个氨基酸</td><td>约600个氨基酸，活性位点更大</td></tr></tbody></table></div>
+<h3>选择性抑制的分子基础</h3>
+<p>COX-1和COX-2的活性位点存在结构差异：</p>
+<div class="code-block"><pre>┌─────────────────────────────────────────────────────────────┐
+│                     COX-1 vs COX-2 活性位点比较              │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  COX-1活性位点：                                             │
+│  ┌──────┐                                                   │
+│  │小体积│ → 狭窄通道，只能容纳小分子药物                     │
+│  └──────┘                                                   │
+│                                                             │
+│  COX-2活性位点：                                             │
+│  ┌──────────┐                                               │
+│  │大体积侧袋│ → 更宽敞，可容纳磺胺基团等大体积基团            │
+│  └──────────┘                                               │
+│                                                             │
+│  选择性COX-2抑制剂设计策略：                                │
+│  引入大体积基团（如磺酰胺基、甲基磺酰基）占据COX-2的侧袋     │
+│  这些基团无法进入COX-1的狭窄通道，实现选择性                │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘</pre></div>
+<h3>作用机制</h3>
+<ol class="numbered"><li><strong>花生四烯酸代谢途径</strong>：<br>- 细胞膜磷脂 → 磷脂酶A₂ → 花生四烯酸（AA）<br>- AA → COX-1/COX-2 → 前列腺素H₂（PGH₂）<br>- PGH₂ → PGE₂、PGD₂、PGF₂α、TXA₂、PGI₂</li></ol>
+<ol class="numbered"><li><strong>选择性COX-2抑制剂的作用</strong>：<br>- 选择性抑制炎症部位的COX-2<br>- 减少前列腺素（尤其是PGE₂）的合成<br>- 降低炎症部位的疼痛、发热和肿胀<br>- 同时保留COX-1活性，维持胃肠道保护功能</li></ol>
+<h3>构效关系</h3>
+<p>选择性COX-2抑制剂的共同结构特征：</p>
+<div class="code-block"><pre>通用结构框架：
+        ┌─────────┐
+        │ 苯环A   │ (芳环部分)
+        └────┬────┘
+             │
+        ┌────┴────┐
+        │ 连接基团│ (含磺酰胺或甲基磺酰基)
+        └────┬────┘
+             │
+        ┌────┴────┐
+        │ 苯环B   │ (取代苯环)
+        └─────────┘</pre></div>
+<p><strong>关键药效团要求</strong>：</p>
+<ol class="numbered"><li><strong>三环或双芳环结构</strong>：提供足够的疏水性和分子刚性</li><li><strong>磺酰胺基（-SO₂NH₂）或甲基磺酰基（-SO₂CH₃）</strong>：占据COX-2的侧袋，是COX-2选择性的关键基团</li><li><strong>末端疏水基团</strong>：增强与COX-2活性位点的疏水相互作用</li><li><strong>适当的亲脂性</strong>：保证药物透过细胞膜到达作用部位</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>关键公式与方法</h2>
+<h3>COX-2选择性评价指标</h3>
+<p><strong>IC₅₀比值法</strong>：</p>
+<p>$$\text{COX-2/COX-1 IC}_{50} \text{比值} = \frac{\text{药物对COX-2的IC}_{50}}{\text{药物对COX-1的IC}_{50}}$$</p>
+<ul><li>比值 &lt; 0.1：高度选择性COX-2抑制剂</li><li>比值 0.1-1.0：中度选择性</li><li>比值 &gt; 1.0：对COX-1的抑制更强</li></ul>
+<p><strong>血药浓度法</strong>：</p>
+<p>$$\text{COX-2/COX-1抑制率比值} = \frac{\text{[药物]对COX-2的抑制率}}{\text{[药物]对COX-1的抑制率}}$$</p>
+<p>在临床相关血药浓度下测定对两种亚型的抑制程度。</p>
+<h3>临床心血管风险评估</h3>
+<p>心血管风险增加的可能机制：</p>
+<p>$$\text{PGI}_2 / \text{TXA}_2 \text{失衡} \rightarrow \text{血栓倾向增加}$$</p>
+<ul><li>PGI₂（前列环素）：由血管内皮COX-2催化产生，具有抗血小板聚集和血管扩张作用</li><li>TXA₂（血栓素）：由血小板COX-1催化产生，促进血小板聚集</li><li>选择性COX-2抑制剂减少PGI₂合成，但不影响TXA₂，导致平衡打破</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>典型应用</h2>
+<h3>代表药物：塞来昔布</h3>
+<p><strong>化学结构</strong>：4-[5-(4-甲苯基)-3-(三氟甲基)-1H-吡唑-1-基]苯磺酰胺</p>
+<p><strong>临床适应证</strong>：</p>
+<ul><li>类风湿关节炎</li><li>骨关节炎</li><li>强直性脊柱炎</li><li>急性疼痛</li><li>家族性腺瘤性息肉病（作为辅助治疗）</li></ul>
+<p><strong>用法用量</strong>：</p>
+<ul><li>类风湿关节炎：200mg，每日2次</li><li>骨关节炎：100-200mg，每日2次</li><li>急性疼痛：首次400mg，之后200mg，每日2次</li></ul>
+<p><strong>特点</strong>：含有磺酰胺基团，对磺胺类药物过敏者禁用</p>
+<h3>代表药物：艾瑞昔布</h3>
+<p><strong>研发背景</strong>：由我国科学家郭宗儒研发，提出&quot;适度抑制&quot;理念</p>
+<p><strong>设计理念</strong>：不追求极致的COX-2选择性，而是达到适度的抑制水平，兼顾疗效和安全性</p>
+<p><strong>临床适应证</strong>：</p>
+<ul><li>骨关节炎</li><li>类风湿关节炎</li><li>缓解疼痛</li></ul>
+<h3>代表药物：帕瑞昔布</h3>
+<p><strong>特点</strong>：注射剂型，是唯一可静脉注射的选择性COX-2抑制剂</p>
+<p><strong>临床应用</strong>：</p>
+<ul><li>手术后疼痛的镇痛</li><li>作为多模式镇痛方案的组成部分</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>与其他概念的对比</h2>
+<h3>选择性COX-2抑制剂 vs 非选择性NSAIDs</h3>
+<div class="comparison"><table><thead><tr><th>比较项目</th><th>选择性COX-2抑制剂</th><th>非选择性NSAIDs</th></tr></thead><tbody><tr><td>COX选择性</td><td>高选择性抑制COX-2</td><td>同时抑制COX-1和COX-2</td></tr><tr><td>胃肠道安全性</td><td>较好（保留COX-1）</td><td>较差（抑制COX-1）</td></tr><tr><td>心血管风险</td><td>可能增加</td><td>相对较低（非萘普生外）</td></tr><tr><td>血小板功能</td><td>无明显影响</td><td>部分药物有影响</td></tr><tr><td>肾脏效应</td><td>轻度影响</td><td>中度影响</td></tr><tr><td>代表药物</td><td>塞来昔布、艾瑞昔布</td><td>阿司匹林、布洛芬、双氯芬酸钠</td></tr><tr><td>药物词尾</td><td>-coxib</td><td>-profen、-fen、-cam等</td></tr></tbody></table></div>
+<h3>选择性COX-2抑制剂 vs 传统NSAIDs的临床选择</h3>
+<div class="code-block"><pre>┌─────────────────────────────────────────────────────────────┐
+│              NSAIDs临床应用决策树                             │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  患者是否需要抗血小板治疗？                                  │
+│    ├── 是 → 选择小剂量阿司匹林（需保护胃粘膜时加用PPI）     │
+│    └── 否 ↓                                                 │
+│                                                             │
+│  患者是否有高胃肠道风险？                                    │
+│    ├── 是 → 选择选择性COX-2抑制剂 或 非选择性NSAID+PPI      │
+│    └── 否 ↓                                                 │
+│                                                             │
+│  患者是否有高心血管风险？                                    │
+│    ├── 是 → 慎用选择性COX-2抑制剂，考虑萘普生               │
+│    └── 否 → 根据疗效和耐受性选择                            │
+│                                                             │
+│  患者是否有肾功能不全？                                      │
+│    └── 是 → 避免使用NSAIDs，必要时在肾科指导下使用          │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘</pre></div>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>常见误区</h2>
+<h3>误区一：选择性COX-2抑制剂没有胃肠道毒性</h3>
+<p><strong>澄清</strong>：虽然选择性COX-2抑制剂的胃肠道安全性优于非选择性NSAIDs，但并非完全无风险。部分患者仍可能发生消化不良、消化性溃疡甚至消化道出血。此外，长期大剂量使用时，风险会增加。</p>
+<h3>误区二：选择性COX-2抑制剂比所有非选择性NSAIDs都安全</h3>
+<p><strong>澄清</strong>：安全性评价需要综合考虑胃肠道、心血管、肾脏等多个系统风险。心血管高危患者使用某些选择性COX-2抑制剂可能比使用非选择性NSAIDs面临更高风险。</p>
+<h3>误区三：选择性COX-2抑制剂不影响血小板功能</h3>
+<p><strong>澄清</strong>：由于选择性COX-2抑制剂不影响血小板COX-1，确实不会直接抑制血小板聚集。但这意味着不能期望这类药物具有阿司匹林样的心血管保护作用。</p>
+<h3>误区四：所有&quot;-coxib&quot;药物都是选择性COX-2抑制剂</h3>
+<p><strong>澄清</strong>：&quot;-coxib&quot;词尾是识别选择性COX-2抑制剂的重要线索，但具体的选择性程度因药物而异。临床应用时需参考具体药物的药理学数据。</p>
+      </section>
+
+      <section class="chapter" id="chapter-8">
+        <div class="chapter-number">08</div>
+        <h2>关联知识</h2>
+<h3>核心关联</h3>
+<ul><li>[[concept-nsaids|非甾体抗炎药]]：选择性COX-2抑制剂的上级分类概念</li><li>[[concept-cox-inhibition|COX抑制机制]]：两类药物共同的作用机制</li><li>[[entity-cyclooxygenase|环氧化酶(COX)]]：COX-1和COX-2的蛋白实体</li><li>[[entity-celecoxib|塞来昔布]]：选择性COX-2抑制剂的代表药物</li><li>[[entity-ibuprofen|布洛芬]]：非选择性NSAIDs的代表药物</li></ul>
+<h3>药理学关联</h3>
+<ul><li>[[concept-nsaids-sar|NSAIDs构效关系]]：药物结构与COX选择性的关系</li><li>[[concept-prodrug-design|前药设计原理]]：某些选择性COX-2抑制剂（如帕瑞昔布）是前药</li><li>[[entity-aspirin|阿司匹林]]：非选择性但不可逆抑制COX的独特NSAIDs</li></ul>
+<h3>临床应用关联</h3>
+<ul><li>类风湿关节炎的治疗</li><li>骨关节炎的疼痛管理</li><li>术后镇痛方案</li><li>心血管风险评估</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-9">
+        <div class="chapter-number">09</div>
+        <h2>待探讨</h2>
+<ol class="numbered"><li><strong>精准用药策略</strong>：如何根据患者的基因多态性（CYP2C9等）选择最合适的COX-2抑制剂？</li></ol>
+<ol class="numbered"><li><strong>新型COX-2抑制剂研发方向</strong>：能否开发出兼具抗炎疗效和心血管安全性的新型化合物？</li></ol>
+<ol class="numbered"><li><strong>联合用药策略</strong>：选择性COX-2抑制剂与小剂量阿司匹林联合使用时，胃肠道保护与心血管获益如何平衡？</li></ol>
+<ol class="numbered"><li><strong>COX-2在肿瘤发生发展中的作用</strong>：长期使用选择性COX-2抑制剂对肿瘤风险的影响如何？</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-10">
+        <div class="chapter-number">10</div>
+        <h2>来源</h2>
+<p>[^1]: 2025版药物化学（合集）- 第九章 非甾体抗炎药 [^2]: 郭宗儒等. 艾瑞昔布的研发理念与实践 [^3]: FDA. COX-2 Selective and Non-Selective NSAIDs: A Review of the Cardiovascular Safety Data</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>选择性COX-2抑制剂</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

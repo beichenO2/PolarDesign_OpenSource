@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仪表位号规范</title>
+<style>
+@font-face{font-display:block;font-family:KaTeX_AMS;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_AMS-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_AMS-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_AMS-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Caligraphic;font-style:normal;font-weight:700;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Caligraphic-Bold.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Caligraphic-Bold.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Caligraphic-Bold.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Caligraphic;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Caligraphic-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Caligraphic-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Caligraphic-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Fraktur;font-style:normal;font-weight:700;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Fraktur-Bold.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Fraktur-Bold.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Fraktur-Bold.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Fraktur;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Fraktur-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Fraktur-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Fraktur-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:normal;font-weight:700;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Bold.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Bold.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Bold.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:italic;font-weight:700;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-BoldItalic.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-BoldItalic.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-BoldItalic.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:italic;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Italic.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Italic.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Italic.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Main-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Math;font-style:italic;font-weight:700;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Math-BoldItalic.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Math-BoldItalic.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Math-BoldItalic.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Math;font-style:italic;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Math-Italic.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Math-Italic.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Math-Italic.ttf) format("truetype")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:normal;font-weight:700;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Bold.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Bold.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Bold.ttf) format("truetype")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:italic;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Italic.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Italic.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Italic.ttf) format("truetype")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_SansSerif-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Script;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Script-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Script-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Script-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size1;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size1-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size1-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size1-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size2;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size2-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size2-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size2-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size3;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size3-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size3-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size3-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size4;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size4-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size4-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Size4-Regular.ttf) format("truetype")}@font-face{font-display:block;font-family:KaTeX_Typewriter;font-style:normal;font-weight:400;src:url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Typewriter-Regular.woff2) format("woff2"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Typewriter-Regular.woff) format("woff"),url(file://~/Polarisor/PolarDesign/node_modules/katex/dist/fonts/KaTeX_Typewriter-Regular.ttf) format("truetype")}.katex{font:normal 1.21em KaTeX_Main,Times New Roman,serif;line-height:1.2;position:relative;text-indent:0;text-rendering:auto}.katex *{-ms-high-contrast-adjust:none!important;border-color:currentColor}.katex .katex-version:after{content:"0.16.45"}.katex .katex-mathml{clip:rect(1px,1px,1px,1px);border:0;height:1px;overflow:hidden;padding:0;position:absolute;width:1px}.katex .katex-html>.newline{display:block}.katex .base{position:relative;white-space:nowrap;width:-webkit-min-content;width:-moz-min-content;width:min-content}.katex .base,.katex .strut{display:inline-block}.katex .textbf{font-weight:700}.katex .textit{font-style:italic}.katex .textrm{font-family:KaTeX_Main}.katex .textsf{font-family:KaTeX_SansSerif}.katex .texttt{font-family:KaTeX_Typewriter}.katex .mathnormal{font-family:KaTeX_Math;font-style:italic}.katex .mathit{font-family:KaTeX_Main;font-style:italic}.katex .mathrm{font-style:normal}.katex .mathbf{font-family:KaTeX_Main;font-weight:700}.katex .boldsymbol{font-family:KaTeX_Math;font-style:italic;font-weight:700}.katex .amsrm,.katex .mathbb,.katex .textbb{font-family:KaTeX_AMS}.katex .mathcal{font-family:KaTeX_Caligraphic}.katex .mathfrak,.katex .textfrak{font-family:KaTeX_Fraktur}.katex .mathboldfrak,.katex .textboldfrak{font-family:KaTeX_Fraktur;font-weight:700}.katex .mathtt{font-family:KaTeX_Typewriter}.katex .mathscr,.katex .textscr{font-family:KaTeX_Script}.katex .mathsf,.katex .textsf{font-family:KaTeX_SansSerif}.katex .mathboldsf,.katex .textboldsf{font-family:KaTeX_SansSerif;font-weight:700}.katex .mathitsf,.katex .mathsfit,.katex .textitsf{font-family:KaTeX_SansSerif;font-style:italic}.katex .mainrm{font-family:KaTeX_Main;font-style:normal}.katex .vlist-t{border-collapse:collapse;display:inline-table;table-layout:fixed}.katex .vlist-r{display:table-row}.katex .vlist{display:table-cell;position:relative;vertical-align:bottom}.katex .vlist>span{display:block;height:0;position:relative}.katex .vlist>span>span{display:inline-block}.katex .vlist>span>.pstrut{overflow:hidden;width:0}.katex .vlist-t2{margin-right:-2px}.katex .vlist-s{display:table-cell;font-size:1px;min-width:2px;vertical-align:bottom;width:2px}.katex .vbox{align-items:baseline;display:inline-flex;flex-direction:column}.katex .hbox{width:100%}.katex .hbox,.katex .thinbox{display:inline-flex;flex-direction:row}.katex .thinbox{max-width:0;width:0}.katex .msupsub{text-align:left}.katex .mfrac>span>span{text-align:center}.katex .mfrac .frac-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .hdashline,.katex .hline,.katex .mfrac .frac-line,.katex .overline .overline-line,.katex .rule,.katex .underline .underline-line{min-height:1px}.katex .mspace{display:inline-block}.katex .smash{display:inline;line-height:0}.katex .clap,.katex .llap,.katex .rlap{position:relative;width:0}.katex .clap>.inner,.katex .llap>.inner,.katex .rlap>.inner{position:absolute}.katex .clap>.fix,.katex .llap>.fix,.katex .rlap>.fix{display:inline-block}.katex .llap>.inner{right:0}.katex .clap>.inner,.katex .rlap>.inner{left:0}.katex .clap>.inner>span{margin-left:-50%;margin-right:50%}.katex .rule{border:0 solid;display:inline-block;position:relative}.katex .hline,.katex .overline .overline-line,.katex .underline .underline-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .hdashline{border-bottom-style:dashed;display:inline-block;width:100%}.katex .sqrt>.root{margin-left:.2777777778em;margin-right:-.5555555556em}.katex .fontsize-ensurer.reset-size1.size1,.katex .sizing.reset-size1.size1{font-size:1em}.katex .fontsize-ensurer.reset-size1.size2,.katex .sizing.reset-size1.size2{font-size:1.2em}.katex .fontsize-ensurer.reset-size1.size3,.katex .sizing.reset-size1.size3{font-size:1.4em}.katex .fontsize-ensurer.reset-size1.size4,.katex .sizing.reset-size1.size4{font-size:1.6em}.katex .fontsize-ensurer.reset-size1.size5,.katex .sizing.reset-size1.size5{font-size:1.8em}.katex .fontsize-ensurer.reset-size1.size6,.katex .sizing.reset-size1.size6{font-size:2em}.katex .fontsize-ensurer.reset-size1.size7,.katex .sizing.reset-size1.size7{font-size:2.4em}.katex .fontsize-ensurer.reset-size1.size8,.katex .sizing.reset-size1.size8{font-size:2.88em}.katex .fontsize-ensurer.reset-size1.size9,.katex .sizing.reset-size1.size9{font-size:3.456em}.katex .fontsize-ensurer.reset-size1.size10,.katex .sizing.reset-size1.size10{font-size:4.148em}.katex .fontsize-ensurer.reset-size1.size11,.katex .sizing.reset-size1.size11{font-size:4.976em}.katex .fontsize-ensurer.reset-size2.size1,.katex .sizing.reset-size2.size1{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size2.size2,.katex .sizing.reset-size2.size2{font-size:1em}.katex .fontsize-ensurer.reset-size2.size3,.katex .sizing.reset-size2.size3{font-size:1.1666666667em}.katex .fontsize-ensurer.reset-size2.size4,.katex .sizing.reset-size2.size4{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size2.size5,.katex .sizing.reset-size2.size5{font-size:1.5em}.katex .fontsize-ensurer.reset-size2.size6,.katex .sizing.reset-size2.size6{font-size:1.6666666667em}.katex .fontsize-ensurer.reset-size2.size7,.katex .sizing.reset-size2.size7{font-size:2em}.katex .fontsize-ensurer.reset-size2.size8,.katex .sizing.reset-size2.size8{font-size:2.4em}.katex .fontsize-ensurer.reset-size2.size9,.katex .sizing.reset-size2.size9{font-size:2.88em}.katex .fontsize-ensurer.reset-size2.size10,.katex .sizing.reset-size2.size10{font-size:3.4566666667em}.katex .fontsize-ensurer.reset-size2.size11,.katex .sizing.reset-size2.size11{font-size:4.1466666667em}.katex .fontsize-ensurer.reset-size3.size1,.katex .sizing.reset-size3.size1{font-size:.7142857143em}.katex .fontsize-ensurer.reset-size3.size2,.katex .sizing.reset-size3.size2{font-size:.8571428571em}.katex .fontsize-ensurer.reset-size3.size3,.katex .sizing.reset-size3.size3{font-size:1em}.katex .fontsize-ensurer.reset-size3.size4,.katex .sizing.reset-size3.size4{font-size:1.1428571429em}.katex .fontsize-ensurer.reset-size3.size5,.katex .sizing.reset-size3.size5{font-size:1.2857142857em}.katex .fontsize-ensurer.reset-size3.size6,.katex .sizing.reset-size3.size6{font-size:1.4285714286em}.katex .fontsize-ensurer.reset-size3.size7,.katex .sizing.reset-size3.size7{font-size:1.7142857143em}.katex .fontsize-ensurer.reset-size3.size8,.katex .sizing.reset-size3.size8{font-size:2.0571428571em}.katex .fontsize-ensurer.reset-size3.size9,.katex .sizing.reset-size3.size9{font-size:2.4685714286em}.katex .fontsize-ensurer.reset-size3.size10,.katex .sizing.reset-size3.size10{font-size:2.9628571429em}.katex .fontsize-ensurer.reset-size3.size11,.katex .sizing.reset-size3.size11{font-size:3.5542857143em}.katex .fontsize-ensurer.reset-size4.size1,.katex .sizing.reset-size4.size1{font-size:.625em}.katex .fontsize-ensurer.reset-size4.size2,.katex .sizing.reset-size4.size2{font-size:.75em}.katex .fontsize-ensurer.reset-size4.size3,.katex .sizing.reset-size4.size3{font-size:.875em}.katex .fontsize-ensurer.reset-size4.size4,.katex .sizing.reset-size4.size4{font-size:1em}.katex .fontsize-ensurer.reset-size4.size5,.katex .sizing.reset-size4.size5{font-size:1.125em}.katex .fontsize-ensurer.reset-size4.size6,.katex .sizing.reset-size4.size6{font-size:1.25em}.katex .fontsize-ensurer.reset-size4.size7,.katex .sizing.reset-size4.size7{font-size:1.5em}.katex .fontsize-ensurer.reset-size4.size8,.katex .sizing.reset-size4.size8{font-size:1.8em}.katex .fontsize-ensurer.reset-size4.size9,.katex .sizing.reset-size4.size9{font-size:2.16em}.katex .fontsize-ensurer.reset-size4.size10,.katex .sizing.reset-size4.size10{font-size:2.5925em}.katex .fontsize-ensurer.reset-size4.size11,.katex .sizing.reset-size4.size11{font-size:3.11em}.katex .fontsize-ensurer.reset-size5.size1,.katex .sizing.reset-size5.size1{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size5.size2,.katex .sizing.reset-size5.size2{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size5.size3,.katex .sizing.reset-size5.size3{font-size:.7777777778em}.katex .fontsize-ensurer.reset-size5.size4,.katex .sizing.reset-size5.size4{font-size:.8888888889em}.katex .fontsize-ensurer.reset-size5.size5,.katex .sizing.reset-size5.size5{font-size:1em}.katex .fontsize-ensurer.reset-size5.size6,.katex .sizing.reset-size5.size6{font-size:1.1111111111em}.katex .fontsize-ensurer.reset-size5.size7,.katex .sizing.reset-size5.size7{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size5.size8,.katex .sizing.reset-size5.size8{font-size:1.6em}.katex .fontsize-ensurer.reset-size5.size9,.katex .sizing.reset-size5.size9{font-size:1.92em}.katex .fontsize-ensurer.reset-size5.size10,.katex .sizing.reset-size5.size10{font-size:2.3044444444em}.katex .fontsize-ensurer.reset-size5.size11,.katex .sizing.reset-size5.size11{font-size:2.7644444444em}.katex .fontsize-ensurer.reset-size6.size1,.katex .sizing.reset-size6.size1{font-size:.5em}.katex .fontsize-ensurer.reset-size6.size2,.katex .sizing.reset-size6.size2{font-size:.6em}.katex .fontsize-ensurer.reset-size6.size3,.katex .sizing.reset-size6.size3{font-size:.7em}.katex .fontsize-ensurer.reset-size6.size4,.katex .sizing.reset-size6.size4{font-size:.8em}.katex .fontsize-ensurer.reset-size6.size5,.katex .sizing.reset-size6.size5{font-size:.9em}.katex .fontsize-ensurer.reset-size6.size6,.katex .sizing.reset-size6.size6{font-size:1em}.katex .fontsize-ensurer.reset-size6.size7,.katex .sizing.reset-size6.size7{font-size:1.2em}.katex .fontsize-ensurer.reset-size6.size8,.katex .sizing.reset-size6.size8{font-size:1.44em}.katex .fontsize-ensurer.reset-size6.size9,.katex .sizing.reset-size6.size9{font-size:1.728em}.katex .fontsize-ensurer.reset-size6.size10,.katex .sizing.reset-size6.size10{font-size:2.074em}.katex .fontsize-ensurer.reset-size6.size11,.katex .sizing.reset-size6.size11{font-size:2.488em}.katex .fontsize-ensurer.reset-size7.size1,.katex .sizing.reset-size7.size1{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size7.size2,.katex .sizing.reset-size7.size2{font-size:.5em}.katex .fontsize-ensurer.reset-size7.size3,.katex .sizing.reset-size7.size3{font-size:.5833333333em}.katex .fontsize-ensurer.reset-size7.size4,.katex .sizing.reset-size7.size4{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size7.size5,.katex .sizing.reset-size7.size5{font-size:.75em}.katex .fontsize-ensurer.reset-size7.size6,.katex .sizing.reset-size7.size6{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size7.size7,.katex .sizing.reset-size7.size7{font-size:1em}.katex .fontsize-ensurer.reset-size7.size8,.katex .sizing.reset-size7.size8{font-size:1.2em}.katex .fontsize-ensurer.reset-size7.size9,.katex .sizing.reset-size7.size9{font-size:1.44em}.katex .fontsize-ensurer.reset-size7.size10,.katex .sizing.reset-size7.size10{font-size:1.7283333333em}.katex .fontsize-ensurer.reset-size7.size11,.katex .sizing.reset-size7.size11{font-size:2.0733333333em}.katex .fontsize-ensurer.reset-size8.size1,.katex .sizing.reset-size8.size1{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size8.size2,.katex .sizing.reset-size8.size2{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size8.size3,.katex .sizing.reset-size8.size3{font-size:.4861111111em}.katex .fontsize-ensurer.reset-size8.size4,.katex .sizing.reset-size8.size4{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size8.size5,.katex .sizing.reset-size8.size5{font-size:.625em}.katex .fontsize-ensurer.reset-size8.size6,.katex .sizing.reset-size8.size6{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size8.size7,.katex .sizing.reset-size8.size7{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size8.size8,.katex .sizing.reset-size8.size8{font-size:1em}.katex .fontsize-ensurer.reset-size8.size9,.katex .sizing.reset-size8.size9{font-size:1.2em}.katex .fontsize-ensurer.reset-size8.size10,.katex .sizing.reset-size8.size10{font-size:1.4402777778em}.katex .fontsize-ensurer.reset-size8.size11,.katex .sizing.reset-size8.size11{font-size:1.7277777778em}.katex .fontsize-ensurer.reset-size9.size1,.katex .sizing.reset-size9.size1{font-size:.2893518519em}.katex .fontsize-ensurer.reset-size9.size2,.katex .sizing.reset-size9.size2{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size9.size3,.katex .sizing.reset-size9.size3{font-size:.4050925926em}.katex .fontsize-ensurer.reset-size9.size4,.katex .sizing.reset-size9.size4{font-size:.462962963em}.katex .fontsize-ensurer.reset-size9.size5,.katex .sizing.reset-size9.size5{font-size:.5208333333em}.katex .fontsize-ensurer.reset-size9.size6,.katex .sizing.reset-size9.size6{font-size:.5787037037em}.katex .fontsize-ensurer.reset-size9.size7,.katex .sizing.reset-size9.size7{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size9.size8,.katex .sizing.reset-size9.size8{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size9.size9,.katex .sizing.reset-size9.size9{font-size:1em}.katex .fontsize-ensurer.reset-size9.size10,.katex .sizing.reset-size9.size10{font-size:1.2002314815em}.katex .fontsize-ensurer.reset-size9.size11,.katex .sizing.reset-size9.size11{font-size:1.4398148148em}.katex .fontsize-ensurer.reset-size10.size1,.katex .sizing.reset-size10.size1{font-size:.2410800386em}.katex .fontsize-ensurer.reset-size10.size2,.katex .sizing.reset-size10.size2{font-size:.2892960463em}.katex .fontsize-ensurer.reset-size10.size3,.katex .sizing.reset-size10.size3{font-size:.337512054em}.katex .fontsize-ensurer.reset-size10.size4,.katex .sizing.reset-size10.size4{font-size:.3857280617em}.katex .fontsize-ensurer.reset-size10.size5,.katex .sizing.reset-size10.size5{font-size:.4339440694em}.katex .fontsize-ensurer.reset-size10.size6,.katex .sizing.reset-size10.size6{font-size:.4821600771em}.katex .fontsize-ensurer.reset-size10.size7,.katex .sizing.reset-size10.size7{font-size:.5785920926em}.katex .fontsize-ensurer.reset-size10.size8,.katex .sizing.reset-size10.size8{font-size:.6943105111em}.katex .fontsize-ensurer.reset-size10.size9,.katex .sizing.reset-size10.size9{font-size:.8331726133em}.katex .fontsize-ensurer.reset-size10.size10,.katex .sizing.reset-size10.size10{font-size:1em}.katex .fontsize-ensurer.reset-size10.size11,.katex .sizing.reset-size10.size11{font-size:1.1996142719em}.katex .fontsize-ensurer.reset-size11.size1,.katex .sizing.reset-size11.size1{font-size:.2009646302em}.katex .fontsize-ensurer.reset-size11.size2,.katex .sizing.reset-size11.size2{font-size:.2411575563em}.katex .fontsize-ensurer.reset-size11.size3,.katex .sizing.reset-size11.size3{font-size:.2813504823em}.katex .fontsize-ensurer.reset-size11.size4,.katex .sizing.reset-size11.size4{font-size:.3215434084em}.katex .fontsize-ensurer.reset-size11.size5,.katex .sizing.reset-size11.size5{font-size:.3617363344em}.katex .fontsize-ensurer.reset-size11.size6,.katex .sizing.reset-size11.size6{font-size:.4019292605em}.katex .fontsize-ensurer.reset-size11.size7,.katex .sizing.reset-size11.size7{font-size:.4823151125em}.katex .fontsize-ensurer.reset-size11.size8,.katex .sizing.reset-size11.size8{font-size:.578778135em}.katex .fontsize-ensurer.reset-size11.size9,.katex .sizing.reset-size11.size9{font-size:.6945337621em}.katex .fontsize-ensurer.reset-size11.size10,.katex .sizing.reset-size11.size10{font-size:.8336012862em}.katex .fontsize-ensurer.reset-size11.size11,.katex .sizing.reset-size11.size11{font-size:1em}.katex .delimsizing.size1{font-family:KaTeX_Size1}.katex .delimsizing.size2{font-family:KaTeX_Size2}.katex .delimsizing.size3{font-family:KaTeX_Size3}.katex .delimsizing.size4{font-family:KaTeX_Size4}.katex .delimsizing.mult .delim-size1>span{font-family:KaTeX_Size1}.katex .delimsizing.mult .delim-size4>span{font-family:KaTeX_Size4}.katex .nulldelimiter{display:inline-block;width:.12em}.katex .delimcenter,.katex .op-symbol{position:relative}.katex .op-symbol.small-op{font-family:KaTeX_Size1}.katex .op-symbol.large-op{font-family:KaTeX_Size2}.katex .accent>.vlist-t,.katex .op-limits>.vlist-t{text-align:center}.katex .accent .accent-body{position:relative}.katex .accent .accent-body:not(.accent-full){width:0}.katex .overlay{display:block}.katex .mtable .vertical-separator{display:inline-block;min-width:1px}.katex .mtable .arraycolsep{display:inline-block}.katex .mtable .col-align-c>.vlist-t{text-align:center}.katex .mtable .col-align-l>.vlist-t{text-align:left}.katex .mtable .col-align-r>.vlist-t{text-align:right}.katex .svg-align{text-align:left}.katex svg{fill:currentColor;stroke:currentColor;display:block;height:inherit;position:absolute;width:100%}.katex svg path{stroke:none}.katex svg{fill-rule:nonzero;fill-opacity:1;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1}.katex img{border-style:none;max-height:none;max-width:none;min-height:0;min-width:0}.katex .stretchy{display:block;overflow:hidden;position:relative;width:100%}.katex .stretchy:after,.katex .stretchy:before{content:""}.katex .hide-tail{overflow:hidden;position:relative;width:100%}.katex .halfarrow-left{left:0;overflow:hidden;position:absolute;width:50.2%}.katex .halfarrow-right{overflow:hidden;position:absolute;right:0;width:50.2%}.katex .brace-left{left:0;overflow:hidden;position:absolute;width:25.1%}.katex .brace-center{left:25%;overflow:hidden;position:absolute;width:50%}.katex .brace-right{overflow:hidden;position:absolute;right:0;width:25.1%}.katex .x-arrow-pad{padding:0 .5em}.katex .cd-arrow-pad{padding:0 .55556em 0 .27778em}.katex .mover,.katex .munder,.katex .x-arrow{text-align:center}.katex .boxpad{padding:0 .3em}.katex .fbox,.katex .fcolorbox{border:.04em solid;box-sizing:border-box}.katex .cancel-pad{padding:0 .2em}.katex .cancel-lap{margin-left:-.2em;margin-right:-.2em}.katex .sout{border-bottom-style:solid;border-bottom-width:.08em}.katex .angl{border-right:.049em solid;border-top:.049em solid;box-sizing:border-box;margin-right:.03889em}.katex .anglpad{padding:0 .03889em}.katex .eqn-num:before{content:"(" counter(katexEqnNo) ")";counter-increment:katexEqnNo}.katex .mml-eqn-num:before{content:"(" counter(mmlEqnNo) ")";counter-increment:mmlEqnNo}.katex .mtr-glue{width:50%}.katex .cd-vert-arrow{display:inline-block;position:relative}.katex .cd-label-left{display:inline-block;position:absolute;right:calc(50% + .3em);text-align:left}.katex .cd-label-right{display:inline-block;left:calc(50% + .3em);position:absolute;text-align:right}.katex-display{display:block;margin:1em 0;text-align:center}.katex-display>.katex{display:block;text-align:center;white-space:nowrap}.katex-display>.katex>.katex-html{display:block;position:relative}.katex-display>.katex>.katex-html>.tag{position:absolute;right:0}.katex-display.leqno>.katex>.katex-html>.tag{left:0;right:auto}.katex-display.fleqn>.katex{padding-left:2em;text-align:left}body{counter-reset:katexEqnNo mmlEqnNo}
+
+</style>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid; break-after: avoid-page;
+  page-break-inside: avoid; break-inside: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid; break-after: avoid-page;
+  page-break-inside: avoid; break-inside: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px;
+  page-break-after: avoid; break-after: avoid-page;
+  page-break-inside: avoid; break-inside: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+  page-break-after: avoid; break-after: avoid-page;
+}
+/* 标题与紧跟其后的第一块正文捆绑：分页器不可拆开。 */
+.chapter .heading-group {
+  page-break-inside: avoid; break-inside: avoid-page;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Math (KaTeX) */
+.math-display {
+  margin: 14px 0 18px 0; text-align: center;
+  page-break-inside: avoid; break-inside: avoid-page;
+  font-size: 1.02em;
+}
+.chapter p .katex,
+.chapter li .katex { font-size: 1.02em; white-space: nowrap; }
+.katex-display { margin: 0 !important; }
+.katex .math-error { background: var(--surface, #f5f1ea); color: var(--fg, #1a1815); }
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block, .math-display, .heading-group {
+    page-break-inside: avoid; break-inside: avoid-page;
+  }
+  .chapter h2, .chapter h3, .chapter h4, .chapter h5 {
+    page-break-after: avoid; break-after: avoid-page;
+  }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+  .katex, .katex .mord, .katex .mbin, .katex .mrel, .katex .mopen, .katex .mclose, .katex .mpunct, .katex .minner, .katex .mop {
+    color: black !important;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>仪表位号规范</h1><p class="cover-subtitle">concept / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.8</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">解决什么问题</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">工作原理</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">关键公式与方法</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">典型应用</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">与其他概念的对比</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">常见误区</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">08</span>
+          <span class="toc-title">关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">09</span>
+          <span class="toc-title">待探讨</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">10</span>
+          <span class="toc-title">记忆口诀</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">11</span>
+          <span class="toc-title">来源</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">12</span>
+          <span class="toc-title">图示</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>定义</h2>
+<p>仪表位号规范是工业过程控制领域中用于标识和命名检测仪表、控制装置的标准化规则体系。该规范通过统一的字母编码系统，将仪表的测量功能、控制作用和报警功能等信息浓缩为简洁的符号组合，便于在工艺流程图、控制系统文件和工程文档中进行统一标注和交流。</p>
+<p>仪表位号通常由<strong>首字母（被测变量）</strong>和<strong>后续字母（功能）</strong>两部分组成，遵循国际通用的工程标注惯例。在制药工程、化工、石油炼制等过程工业中，仪表位号是带控制点工艺流程图（PID图）的核心组成部分，为工程设计、安装调试和操作维护提供了统一的技术语言。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>解决什么问题</h2>
+<div class="heading-group"><h3>信息传递效率问题</h3>
+<p>在大型化工装置中，可能涉及数百甚至数千个检测点和控制回路。如果每个仪表都使用文字描述，不仅图纸臃肿难读，还容易因描述不一致导致工程人员之间的沟通障碍。仪表位号规范通过简短的字母组合实现了信息的精确压缩：</p></div>
+<ul><li>一个  <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span>  三个字母即可表达&quot;温度指示控制器&quot;</li><li>避免冗长的文字描述</li><li>便于快速定位和识别</li></ul>
+<div class="heading-group"><h3>工程标准化问题</h3>
+<p>不同设计单位、不同工程项目如果采用各自的命名方式，将导致：</p></div>
+<ul><li>工程资料难以交接和传承</li><li>跨国项目合作时的语言障碍</li><li>控制系统组态和现场标识的不统一</li></ul>
+<p>仪表位号规范提供了一套全球工程界普遍认可的标准化语言，解决了跨项目、跨单位的协同问题。</p>
+<div class="heading-group"><h3>故障诊断效率问题</h3>
+<p>当生产过程出现异常时，操作人员需要根据仪表信号迅速判断故障原因。统一的位号规范使得：</p></div>
+<ul><li>报警信息易于理解（ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span>  闪烁即知是压力指示控制报警）</li><li>控制回路的上下游关系清晰可见</li><li>备件采购和维护计划可标准化执行</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>工作原理</h2>
+<div class="heading-group"><h3>字母编码体系</h3>
+<p>仪表位号采用多字母组合的形式，每个字母位置具有特定的含义：</p></div>
+<p><strong>第一位：被测变量字母</strong></p>
+<div class="comparison"><table><thead><tr><th>字母</th><th>英文</th><th>中文含义</th><th>典型应用</th></tr></thead><tbody><tr><td>T</td><td>Temperature</td><td>温度</td><td>反应器温度监测、换热器出口温度</td></tr><tr><td>P</td><td>Pressure</td><td>压力</td><td>贮罐压力、管道压力降</td></tr><tr><td>F</td><td>Flow</td><td>流量</td><td>进料流量、出料流量</td></tr><tr><td>L</td><td>Level</td><td>液位</td><td>贮罐液位、反应釜液位</td></tr><tr><td>A</td><td>Analysis</td><td>分析</td><td>pH值、浓度、密度</td></tr><tr><td>D</td><td>Density</td><td>密度</td><td>液体密度、气体密度</td></tr><tr><td>W</td><td>Weight</td><td>重量</td><td>料仓料位、反应物质量</td></tr><tr><td>V</td><td>Viscosity</td><td>粘度</td><td>流体粘度监测</td></tr></tbody></table></div>
+<p><strong>后续字母：功能字母</strong></p>
+<div class="comparison"><table><thead><tr><th>字母</th><th>英文</th><th>中文含义</th><th>说明</th></tr></thead><tbody><tr><td>I</td><td>Indicator</td><td>指示</td><td>现场或控制室显示测量值</td></tr><tr><td>C</td><td>Controller</td><td>控制</td><td>闭环控制功能</td></tr><tr><td>R</td><td>Recorder</td><td>记录</td><td>记录测量数据</td></tr><tr><td>A</td><td>Alarm</td><td>报警</td><td>越限报警功能</td></tr><tr><td>S</td><td>Switch</td><td>开关</td><td>开关量控制</td></tr><tr><td>T</td><td>Transmitter</td><td>变送</td><td>信号传输转换</td></tr><tr><td>J</td><td>Power</td><td>功率</td><td>功率测量</td></tr></tbody></table></div>
+<div class="heading-group"><h3>位号结构</h3>
+<p>标准的仪表位号结构如下：</p></div>
+<div class="code-block"><pre>[被测变量字母] + [功能字母序列] + [回路编号（可选）]
+     ↓              ↓                ↓
+     T              IC               101
+  温度           指示控制          回路编号</pre></div>
+<p><strong>完整示例</strong>：</p>
+<ul><li>TIC-101：温度指示控制器，回路编号101</li><li>PIC-202：压力指示控制器，回路编号202</li><li>FIC-301：流量指示控制器，回路编号301</li><li>LIA-401：液位指示报警器，回路编号401</li></ul>
+<div class="heading-group"><h3>在PID图中的应用</h3>
+<p>在带控制点工艺流程图（PID图）中，仪表位号的标注遵循以下规则：</p></div>
+<div class="code-block"><pre>┌─────────────────────────────────────┐
+│         带控制点工艺流程图          │
+│                                     │
+│    ┌──────┐    ┌──────┐            │
+│    │ 反   │    │ 换   │            │
+│    │ 应   │───→│ 热   │            │
+│    │ 釜   │    │ 器   │            │
+│    └──┬───┘    └──┬───┘            │
+│       │TIC-101    │TIC-102          │
+│       ↓           ↓                │
+│   ┌───────────────────────┐        │
+│   │  控制室DCS系统        │        │
+│   │  温度控制 TIC-101     │        │
+│   │  $TIC\text{-}101: 180±5℃$     │
+│   └───────────────────────┘        │
+└─────────────────────────────────────┘</pre></div>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>关键公式与方法</h2>
+<div class="heading-group"><h3>仪表位号识别规则</h3>
+<p><strong>规则一：首位字母确定被测变量</strong></p></div>
+<p>仪表位号的首字母决定了该仪表测量或控制的工艺参数类型。识别时首先关注首位字母：</p>
+<div class="comparison"><table><thead><tr><th>首位字母</th><th>含义</th><th>常见场景</th></tr></thead><tbody><tr><td>T</td><td>温度</td><td>反应控制、换热器</td></tr><tr><td>P</td><td>压力</td><td>贮罐、压缩机</td></tr><tr><td>F</td><td>流量</td><td>进料、出料</td></tr><tr><td>L</td><td>液位</td><td>贮罐、反应釜</td></tr></tbody></table></div>
+<p><strong>规则二：后续字母确定功能</strong></p>
+<p>功能字母按出现顺序表示仪表的具体功能：</p>
+<ul><li>单功能： <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> （温度指示）、 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> （压力指示）</li><li>双功能： <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> （温度指示控制）、 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> （流量指示控制）</li><li>三功能： <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> （温度指示控制记录）、 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal">A</span></span></span></span> （压力指示记录报警）</li></ul>
+<p><strong>规则三：常用组合速查表</strong></p>
+<div class="comparison"><table><thead><tr><th>仪表位号</th><th>全称</th><th>功能描述</th></tr></thead><tbody><tr><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> </td><td>Temperature Indicator</td><td>温度指示器</td></tr><tr><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> </td><td>Temperature Indicator Controller</td><td>温度指示控制器</td></tr><tr><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> </td><td>Temperature Indicator Controller Recorder</td><td>温度指示控制记录器</td></tr><tr><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal">A</span></span></span></span> </td><td>Temperature Indicator Alarm</td><td>温度指示报警器</td></tr><tr><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> </td><td>Pressure Indicator</td><td>压力指示器</td></tr><tr><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> </td><td>Pressure Indicator Controller</td><td>压力指示控制器</td></tr><tr><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal">A</span></span></span></span> </td><td>Pressure Indicator Controller Alarm</td><td>压力指示控制报警器</td></tr><tr><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> </td><td>Flow Indicator</td><td>流量指示器</td></tr><tr><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> </td><td>Flow Indicator Controller</td><td>流量指示控制器</td></tr><tr><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> </td><td>Level Indicator</td><td>液位指示器</td></tr><tr><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> </td><td>Level Indicator Controller</td><td>液位指示控制器</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>典型应用</h2>
+<div class="heading-group"><h3>制药反应釜温度控制回路</h3>
+<p><strong>场景描述</strong>：</p></div>
+<p>某制药企业反应釜需要将反应温度控制在 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">180</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5℃</span></span></span></span> ，采用夹套循环热水加热方式。</p>
+<p><strong>仪表配置</strong>：</p>
+<div class="code-block"><pre>TIC-101：温度指示控制器
+├── 安装位置：反应釜夹套出口
+├── 测量范围：0-250℃
+├── 控制设定值：180℃
+├── 控制输出：调节热水流量调节阀（TV-101）
+└── 报警设定：高报警190℃，低报警170℃
+
+TIA-101：温度指示报警器
+├── 安装位置：反应釜内部
+├── 测量范围：0-250℃
+├── 报警设定：高报警195℃，低报警165℃
+└── 报警输出：声光报警，联锁关闭进料阀</pre></div>
+<p><strong>控制逻辑</strong>：</p>
+<div class="code-block"><pre>TIC-101 检测温度
+    ↓
+与设定值比较（180℃）
+    ↓
+偏差计算 → PID运算
+    ↓
+输出调节信号给 TV-101
+    ↓
+调节热水流量
+    ↓
+反应釜温度变化
+    ↓
+返回 TIC-101 重新检测</pre></div>
+<div class="heading-group"><h3>贮罐液位与压力监控</h3>
+<p><strong>场景描述</strong>：</p></div>
+<p>易燃有机溶剂贮罐需要同时监控液位和压力，配置安全联锁系统。</p>
+<p><strong>仪表配置</strong>：</p>
+<div class="code-block"><pre>LIC-201：液位指示控制器
+├── 功能：监控贮罐液位
+├── 高液位报警：90% → 停止进料
+├── 低液位报警：10% → 启动补充进料
+└── 联锁：与进料泵联锁控制
+
+PIC-201：压力指示控制器
+├── 功能：监控贮罐压力
+├── 高压力报警：0.6MPa → 启动泄压
+├── 超压联锁：0.7MPa → 打开安全阀
+└── 与阻火器配合使用
+
+LAHH-201：高液位高高报警
+├── 安装位置：贮罐顶部
+└── 功能：紧急联锁，关闭所有进料阀</pre></div>
+<div class="heading-group"><h3>连续反应器进料流量控制</h3>
+<p><strong>场景描述</strong>：</p></div>
+<p>连续搅拌釜式反应器（CSTR）需要精确控制两种原料的进料比例，以保证化学反应的选择性。</p>
+<p><strong>仪表配置</strong>：</p>
+<div class="code-block"><pre>FIC-101：原料A流量指示控制器（主回路）
+FIC-102：原料B流量指示控制器（从回路）
+├── 比值设定：FIC-102 = 1.5 × FIC-101
+└── 实现物料比例自动控制
+
+FICR-101：流量指示控制记录器
+├── 记录累计流量（用于物料衡算）
+└── 历史数据保存90天</pre></div>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>与其他概念的对比</h2>
+<h3>仪表位号 vs 设备位号</h3>
+<div class="comparison"><table><thead><tr><th>对比维度</th><th>仪表位号</th><th>设备位号</th></tr></thead><tbody><tr><td>标识对象</td><td>检测仪表、控制装置</td><td>工艺设备</td></tr><tr><td>字母体系</td><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord">/</span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord">/</span><span class="mord mathnormal">A</span></span></span></span> </td><td>设备类型缩写 + 序号</td></tr><tr><td>示例</td><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord text"><span class="mord">-</span></span><span class="mord">101</span></span></span></span> </td><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord text"><span class="mord">-</span></span><span class="mord">101</span><span class="mord mathnormal">A</span></span></span></span> </td></tr><tr><td>功能</td><td>测量、控制、报警</td><td>物料处理、反应、分离</td></tr><tr><td>命名规则</td><td>首位字母=被测变量</td><td>首位字母=设备类型</td></tr></tbody></table></div>
+<p><strong>设备位号示例</strong>：</p>
+<ul><li> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord text"><span class="mord">-</span></span><span class="mord">101</span><span class="mord mathnormal">A</span></span></span></span> ：第一台泵</li><li> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord text"><span class="mord">-</span></span><span class="mord">201</span></span></span></span> ：第二台反应器</li><li> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord text"><span class="mord">-</span></span><span class="mord">301</span></span></span></span> ：第三台塔器</li></ul>
+<h3>仪表位号 vs 工艺流程框图符号</h3>
+<div class="comparison"><table><thead><tr><th>对比维度</th><th>仪表位号</th><th>工艺流程框图符号</th></tr></thead><tbody><tr><td>用途</td><td>精确标注仪表功能</td><td>表示工艺流程结构</td></tr><tr><td>形式</td><td>字母组合符号</td><td>方框、圆框、线条</td></tr><tr><td>详细信息</td><td>包含控制功能、回路编号</td><td>仅表示操作类型</td></tr><tr><td>应用阶段</td><td>施工图设计（PID图）</td><td>方案设计（流程框图）</td></tr><tr><td>标准化程度</td><td>国际通用</td><td>基本一致，细节有差异</td></tr></tbody></table></div>
+<div class="heading-group"><h3>DCS系统中仪表位号的延伸</h3>
+<p>在分散控制系统（DCS）中，仪表位号通常与控制点地址对应：</p></div>
+<div class="comparison"><table><thead><tr><th>仪表位号</th><th>DCS标签</th><th>功能映射</th></tr></thead><tbody><tr><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord text"><span class="mord">-</span></span><span class="mord">101</span></span></span></span> </td><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9933em;vertical-align:-0.31em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord">_101</span></span></span></span> </td><td>温度变送器</td></tr><tr><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord text"><span class="mord">-</span></span><span class="mord">101</span></span></span></span> </td><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9933em;vertical-align:-0.31em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord">_101</span></span></span></span> </td><td>温度控制器</td></tr><tr><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord text"><span class="mord">-</span></span><span class="mord">101</span></span></span></span> </td><td> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9933em;vertical-align:-0.31em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord">_101</span></span></span></span> </td><td>温度控制阀</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>常见误区</h2>
+<div class="heading-group"><h3>误区一：位号字母越多越详细</h3>
+<p><strong>错误理解</strong>：认为 TICR 比 TIC 更&quot;高级&quot;，应该优先使用多字母位号。</p></div>
+<p><strong>正确理解</strong>：位号的选择应基于实际功能需要，而非&quot;完整度&quot;追求。如果只需要指示功能，使用 TI 即可，无需添加不必要的功能字母。</p>
+<div class="heading-group"><h3>误区二：不同项目的位号规则相同</h3>
+<p><strong>错误理解</strong>：认为所有项目都严格遵循同一套位号规则。</p></div>
+<p><strong>正确理解</strong>：虽然被测变量字母（T/P/F/L）和基本功能字母（I/C/R/A）是通用的，但部分行业或企业可能有特殊规定（如增加额外的功能字母或编号规则）。工程中应以项目仪表规格书为准。</p>
+<div class="heading-group"><h3>误区三：仪表位号直接对应硬件</h3>
+<p><strong>错误理解</strong>：认为 TIC-101 就是一台温度指示控制器仪表。</p></div>
+<p><strong>正确理解</strong>：TIC-101 可能包含温度传感器（TE-101）、温度变送器（TT-101）、温度控制器（TC-101）和控制阀（TV-101）等多个硬件。位号标识的是控制功能点，而非单一硬件。</p>
+<div class="heading-group"><h3>误区四：忽略位号与管道的关联</h3>
+<p><strong>错误理解</strong>：在管道上标注的流量计只需要标注 FI，不需要考虑安装位置和管道编号的关联。</p></div>
+<p><strong>正确理解</strong>：完整的仪表标注应包含管道信息，例如在 PID 图中标注为 &quot;FIC-301\n└── FI-301\n└── FT-301&quot;，以明确各元件的关联和安装位置。</p>
+      </section>
+
+      <section class="chapter" id="chapter-8">
+        <div class="chapter-number">08</div>
+        <h2>关联知识</h2>
+<div class="heading-group"><h3>上级概念</h3>
+<ul><li>[[concept-process-design|工艺流程设计]]：仪表位号规范是工艺流程设计的重要组成部分</li></ul></div>
+<div class="heading-group"><h3>相关概念</h3>
+<ul><li>[[concept-heat-balance|热量平衡]]：温度测量与热量平衡计算密切相关</li><li>[[concept-equipment-capacity-matching|设备能力匹配]]：设备操作周期监控需要相应的仪表配置</li></ul></div>
+<div class="heading-group"><h3>相关实体</h3>
+<ul><li>[[entity-pid-diagram|带控制点工艺流程图]]：仪表位号的主要应用载体</li><li>[[entity-instrument-tag|仪表位号]]：标准化的符号表示</li><li>[[entity-safety-facilities|安全设施]]：安全仪表系统（SIS）基于标准位号构建</li><li>[[entity-continuous-stirred-tank-reactor|连续搅拌釜式反应器]]：连续反应过程的仪表配置典型对象</li></ul></div>
+<div class="heading-group"><h3>工程实践延伸</h3>
+<ul><li><strong>仪表规格书</strong>：定义每种位号的具体技术要求</li><li><strong>控制策略说明</strong>：阐述复杂控制回路的设计依据</li><li><strong>仪表索引表</strong>：列出所有仪表位号及其技术参数</li></ul></div>
+      </section>
+
+      <section class="chapter" id="chapter-9">
+        <div class="chapter-number">09</div>
+        <h2>待探讨</h2>
+<ol class="numbered"><li><strong>功能字母的完整列表</strong>：教材中仅列出了 I、C、R、A 等基本功能字母，实际工程中可能涉及更多功能字母（如 J-功率、H-手操、P-比例等），需要进一步查阅国际标准或行业规范。</li></ol>
+<ol class="numbered"><li><strong>复杂控制回路的位号扩展</strong>：对于串级控制、比值控制、选择控制等复杂控制结构，仪表位号的标注规则如何扩展和细化，目前资料中未详细说明。</li></ol>
+<ol class="numbered"><li><strong>SIS安全仪表系统的位号区别</strong>：功能安全标准 IEC 61511 对安全仪表系统有特殊要求，其位号命名规则与基本控制回路的区别有待深入研究。</li></ol>
+<ol class="numbered"><li><strong>现场仪表与控制室显示的位号对应关系</strong>：同一测量点可能既有现场仪表又有二次显示，其位号分配规则需要进一步确认。</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-10">
+        <div class="chapter-number">10</div>
+        <h2>记忆口诀</h2>
+<div class="heading-group"><h3>位号速记</h3>
+<p><strong>被测变量（首位字母）</strong>：</p></div>
+<div class="quote"><p>温压流液 T-P-F-L 温度 Temperature 压力 Pressure 流量 Flow 液位 Level</p></div>
+<p><strong>功能字母（后续字母）</strong>：</p>
+<div class="quote"><p>指控记报 I-C-R-A 指示 Indicator 控制 Controller 记录 Recorder 报警 Alarm</p></div>
+<p><strong>常用组合</strong>：</p>
+<div class="quote"><p>TIC = 温度指示控制（最常见的温度控制回路） PIC = 压力指示控制（压力容器必备） FIC = 流量指示控制（连续生产核心）</p></div>
+<div class="heading-group"><h3>选择题要点汇总</h3>
+<ol class="numbered"><li>仪表位号的第一位字母表示<strong>被测变量</strong></li><li>TIC 表示<strong>温度指示控制器</strong></li><li>PIC 表示<strong>压力指示控制器</strong></li><li>功能字母中 I 表示<strong>指示</strong>，C 表示<strong>控制</strong></li></ol></div>
+<hr>
+      </section>
+
+      <section class="chapter" id="chapter-11">
+        <div class="chapter-number">11</div>
+        <h2>来源</h2>
+<p>本概念页整理自《制药工程学》第3章工艺流程设计相关内容，主要参考仪表位号规范的标准应用。[^1]</p>
+<p>[^1]: src-20260504-ch03-第3章-工艺流程设计</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+
+      <section class="chapter" id="chapter-12">
+        <div class="chapter-number">12</div>
+        <h2>图示</h2>
+<div class="code-block"><span class="code-label">MERMAID</span><pre>graph TB
+    A[仪表位号] --&gt; B[第一位字母
+被测变量]
+    A --&gt; C[后续字母
+功能]
+    
+    B --&gt; B1[T 温度]
+    B --&gt; B2[P 压力]
+    B --&gt; B3[F 流量]
+    B --&gt; B4[L 液位]
+    
+    C --&gt; C1[I 指示]
+    C --&gt; C2[C 控制]
+    C --&gt; C3[R 记录]
+    C --&gt; C4[A 报警]
+    
+    D[常见组合] --&gt; D1[TIC 温度指示控制器]
+    D --&gt; D2[PIC 压力指示控制器]
+    D --&gt; D3[FIC 流量指示控制器]</pre></div>
+<div class="quote"><p>仪表位号规范组成结构思维导图</p></div>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>仪表位号规范</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

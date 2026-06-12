@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>间歇硝化与连续硝化对比</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>间歇硝化与连续硝化对比</h1><p class="cover-subtitle">comparison / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.6</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">概述</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">对比维度总表</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">各自优缺点</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">选择建议</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">工艺参数控制对比</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">安全考量</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">交叉引用</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>概述</h2>
+<p>在化学制药工艺中，硝化反应可采用间歇操作或连续操作两种方式进行。两种操作模式在设备选型、安全控制、工艺优化和质量保证等方面存在显著差异。间歇操作灵活性高，适合小批量多品种生产；连续操作效率高，适合大规模连续生产。本对比页面系统分析两种操作方式的特点，为工艺选择提供科学依据。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>对比维度总表</h2>
+<div class="comparison"><table><thead><tr><th>对比维度</th><th>间歇硝化</th><th>连续硝化</th></tr></thead><tbody><tr><td><strong>操作方式</strong></td><td>分批进行，一批次完成后进入下一批次</td><td>连续进料、连续反应、连续出料</td></tr><tr><td><strong>设备类型</strong></td><td>[[entity-batch-stirred-tank-reactor</td><td>间歇搅拌釜反应器]]</td><td>[[entity-continuous-stirred-tank-reactor</td><td>连续搅拌釜反应器]]或[[entity-plug-flow-reactor</td><td>管式反应器]]</td></tr><tr><td><strong>适用规模</strong></td><td>小批量、多品种</td><td>大规模、单一产品</td></tr><tr><td><strong>灵活性</strong></td><td>高，可快速切换产品</td><td>低，切换产品困难</td></tr><tr><td><strong>温度控制</strong></td><td>批次间可精确控制</td><td>需要稳态控制</td></tr><tr><td><strong>安全风险</strong></td><td>需严格控制单批次热量</td><td>热量分散，风险相对可控</td></tr><tr><td><strong>产品质量</strong></td><td>批次间可能存在波动</td><td>产品质量稳定一致</td></tr><tr><td><strong>设备投资</strong></td><td>较低</td><td>较高</td></tr><tr><td><strong>生产成本</strong></td><td>较高（人工、辅助时间）</td><td>较低（自动化程度高）</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>各自优缺点</h2>
+<h3>间歇硝化</h3>
+<h4>优点</h4>
+<ol class="numbered"><li><strong>操作灵活性高</strong>：可根据市场需求快速调整生产计划和产品种类</li><li><strong>设备通用性强</strong>：同一设备可用于不同产品的生产</li><li><strong>适合小批量生产</strong>：降低库存风险，适合定制化生产</li><li><strong>工艺开发周期短</strong>：实验室到生产的放大相对简单</li><li><strong>质量控制灵活</strong>：每个批次可独立检测和调整</li></ol>
+<h4>缺点</h4>
+<ol class="numbered"><li><strong>生产效率较低</strong>：存在装卸料、清洗等辅助时间</li><li><strong>批次间差异</strong>：人为操作可能引入批次间波动</li><li><strong>安全控制要求高</strong>：单批次热量集中释放</li><li><strong>人工成本高</strong>：需要频繁人工操作</li><li><strong>放大效应明显</strong>：大规模间歇反应传热问题突出</li></ol>
+<h3>连续硝化</h3>
+<h4>优点</h4>
+<ol class="numbered"><li><strong>生产效率高</strong>：无辅助时间，适合大规模生产</li><li><strong>产品质量稳定</strong>：稳态操作，批次间差异小</li><li><strong>自动化程度高</strong>：减少人为误差</li><li><strong>热量分散</strong>：反应热分散到连续物流中，温升可控</li><li><strong>占地面积小</strong>：紧凑型设备设计</li><li><strong>利于安全控制</strong>：连续监控和调节</li></ol>
+<h4>缺点</h4>
+<ol class="numbered"><li><strong>设备投资大</strong>：需要专用连续反应器</li><li><strong>灵活性差</strong>：产品切换困难</li><li><strong>工艺开发难度大</strong>：需要建立稳态模型</li><li><strong>故障影响大</strong>：一旦停机影响整个生产线</li><li><strong>不适合小批量</strong>：经济性差</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>选择建议</h2>
+<h3>选择间歇硝化的场景</h3>
+<ul><li><strong>小批量多品种生产</strong>：年产量小于1000吨</li><li><strong>产品种类经常变化</strong>：需要频繁切换产品</li><li><strong>工艺开发阶段</strong>：实验室到中试阶段</li><li><strong>特殊产品规格</strong>：需要精细控制的产品</li><li><strong>原料供应不稳定</strong>：无法保证连续供料</li></ul>
+<h3>选择连续硝化的场景</h3>
+<ul><li><strong>大规模单一产品生产</strong>：年产量大于5000吨</li><li><strong>产品需求稳定</strong>：长期稳定的订单</li><li><strong>工艺成熟稳定</strong>：已完全掌握的工艺</li><li><strong>成本竞争激烈</strong>：需要降低单位生产成本</li><li><strong>安全要求高</strong>：需要严格控制反应热的场景</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>工艺参数控制对比</h2>
+<h3>间歇硝化控制</h3>
+<div class="comparison"><table><thead><tr><th>参数</th><th>控制要点</th></tr></thead><tbody><tr><td>加料速度</td><td>滴加控制，避免局部过热</td></tr><tr><td>反应温度</td><td>分段控温，设定报警值</td></tr><tr><td>反应时间</td><td>以转化率和产物分析为准</td></tr><tr><td>搅拌强度</td><td>确保混合均匀</td></tr><tr><td>pH值</td><td>必要时调节</td></tr></tbody></table></div>
+<h3>连续硝化控制</h3>
+<div class="comparison"><table><thead><tr><th>参数</th><th>控制要点</th></tr></thead><tbody><tr><td>进料流量</td><td>精确计量，控制配比</td></tr><tr><td>反应温度</td><td>移热速率与放热速率匹配</td></tr><tr><td>停留时间</td><td>由反应器体积和流量决定</td></tr><tr><td>物料浓度</td><td>稳态浓度分布</td></tr><tr><td>安全联锁</td><td>自动调节和紧急停车</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>安全考量</h2>
+<h3>间歇硝化安全要点</h3>
+<ul><li>严格控制加料速度，采用滴加方式</li><li>精确控制反应温度，设置双重监控</li><li>充分搅拌确保散热均匀</li><li>设置安全联锁和紧急排放装置</li><li>评估硝化产物稳定性</li></ul>
+<h3>连续硝化安全要点</h3>
+<ul><li>建立稳态运行模型，确保热平衡</li><li>设置多点温度监控</li><li>配置自动紧急切断系统</li><li>设计合理的泄压和安全排放设施</li><li>建立故障诊断和预警系统</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>交叉引用</h2>
+<h3>相关概念</h3>
+<ul><li>[[concept-reactor-operation-modes|反应器操作模式]]：理解操作方式的基础</li><li>[[concept-heat-balance|热量平衡]]：热安全管理理论基础</li><li>[[concept-scale-up-methods|放大方法]]：间歇转连续的放大挑战</li><li>[[concept-nitrification-safety|硝化安全]]：硝化反应的特殊安全要求</li></ul>
+<h3>相关实体</h3>
+<ul><li>[[entity-batch-stirred-tank-reactor|间歇搅拌釜反应器]]</li><li>[[entity-continuous-stirred-tank-reactor|连续搅拌釜反应器]]</li><li>[[entity-plug-flow-reactor|管式反应器]]</li></ul>
+<h3>相关对比</h3>
+<ul><li>[[comparison-cstr-vs-pfr|CSTR与PFR对比]]：连续反应器选型的另一维度</li></ul>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>间歇硝化与连续硝化对比</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

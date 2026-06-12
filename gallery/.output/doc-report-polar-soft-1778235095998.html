@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>制药工程学 — 第1章 反应器与反应工程基础</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 22mm 18mm 24mm 18mm; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: #e8e6e2;
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+}
+
+@media screen { .page { margin: 32px auto; box-shadow: 0 4px 24px rgba(0,0,0,0.08); } }
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  body { background: white; }
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>制药工程学 — 第1章 反应器与反应工程基础</h1><p class="cover-subtitle">从原子化笔记到讲述顺序，本卷由 KnowLever 7-stage pipeline 自动编译。</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v1</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">核心概念</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">章节结构</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">重点内容</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">二、制药工程中反应器选型原则</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">三、搅拌釜结构设计</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">考试重点</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>核心概念</h2>
+
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>章节结构</h2>
+<h3>理想反应器与物料流型</h3>
+<ul><li>理想混合(CSTR)</li><li>理想置换(平推流PFR)</li><li>间歇釜</li><li>管式反应器</li><li>空间时间tC</li><li>停留时间</li><li>转化率</li><li>选择率</li><li>容积效率</li></ul>
+<aside class="concept-box"><div class="concept-box-label">关键反应/公式</div><ul><li>等温等容下间歇釜反应时间t与管式空间时间tC关系（一级常相等）</li><li>一级不可逆：多釜串联 x_AN = 1 - 1/(1+kt)^N</li><li>间歇一级：t = (1/k) ln[1/(1-x_Af)]</li></ul></aside>
+<aside class="concept-box"><div class="concept-box-label">记忆要点</div><ul><li>平行反应主反应级数高→不宜连续釜；级数低→宜连续釜——选择题高频</li></ul></aside>
+<h3>过程放大</h3>
+<ul><li>逐级放大法</li><li>相似放大法</li><li>数学模拟放大法</li></ul>
+<aside class="concept-box"><div class="concept-box-label">记忆要点</div><ul><li>三种放大方法全选——模拟卷原题表述</li></ul></aside>
+<h3>釜式反应器操作方式</h3>
+<ul><li>间歇</li><li>半连续</li><li>连续</li><li>串联釜数一般不超过4</li></ul>
+<aside class="concept-box"><div class="concept-box-label">记忆要点</div><ul><li>自催化反应宜单釜连续——与化学制药工艺学反应类型呼应</li></ul></aside>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>重点内容</h2>
+<h3>来源：《制药工程学》试卷及答案-1.md</h3>
+<ol class="numbered"><li>化工及制药工业中常见的过程放大方法有____D____。<br>A. 逐级放大法和相似放大法                              B. 逐级放大法和数学模拟放大法<br>C. 相似放大法和数学模拟放大法<br>D. 逐级放大法、相似放大法和数学模拟放大法</li><li>釜式反应器可以采用的操作方式有____D____。<br>A. 间歇操作和连续操作                        B. 间歇操作和半连续操作<br>C. 连续操作和半连续操作                       D. 间歇操作、半连续操作及连续操作</li><li>釜式反应器串联操作时，串联的釜数以不超过____C____个为宜。<br>A. 2      B. 3    C. 4     D. 5</li><li>自催化反应宜采用____B____。<br>A. 间歇操作搅拌釜                              B. 单釜连续操作搅拌釜<br>C. 多个串联连续操作搅拌釜                          D. 管式反应器</li><li>理想管式反应器中进行的反应，反应器的空间时间tC 与物料在反应器中的停</li></ol>
+<p>留时间t之间的关系为：____D____。 A. t&gt;tC          B. t=tC      C. t&lt;tC       D. 不能确定</p>
+<ol class="numbered"><li>对于等温等容过程，同一反应在相同条件下，为了达到相同转化率，在间歇</li></ol>
+<ol class="numbered"><li>对于反应级数大于零的同一反应，达到一定转化率时，理想管式流动反应器</li></ol>
+<p>所需要的反应器体积与理想连续釜式反应器所需要的有效容积之比(称为容积效 率h)为____E____。 A. h=1     B. h³1      C. h=0       D. h£0        E.0£h£1</p>
+<ol class="numbered"><li>对于平行反应，若主反应级数高于副反应级数，则不宜选用____A____。<br>A. 连续釜式反应器            B. 管式反应器            C. 间歇釜式反应器</li><li>正常操作时，物料呈阶跃变化的反应器是____C____。<br>A. 间歇操作搅拌釜                        B. 单釜连续操作搅拌釜<br>C. 多个串联连续操作搅拌釜                    D. 管式反应器</li><li>理想反应器中的物料流型有____C____。<br>A. 滞流和湍流       B. 对流和涡流          C. 理想混合和理想置换<br>D. 稳定流动和不稳定流动                    E.并流和逆流</li><li>在反应系统中, 反应消耗掉的反应物的摩尔数与反应物的起始摩尔数之比称</li></ol>
+<p>为____D____。 A. 瞬时收率      B. 总收率 C. 选择率            D. 转化率       E. 反应速率</p>
+<p>A. 间歇反应釜       B. 理想混合反应器            C. 理想置换反应器 D. 多个串联反应釜           E. 实际管式反应器.</p>
+<ol class="numbered"><li>有一平行反应：<br>A+B®R (目的产物)           rR = k1C Aa C Bb ，活化能为 E1<br>1   1</li></ol>
+<p>A+B®S                  rS = k 2 C Aa2 C Bb2 ，活化能为 E2</p>
+<p>若 E1&gt;E2 时，则提高温度将使选择性____A____。 A. 提高               B.降低               C.不变 D. a1&gt;a2，b1&gt;b2 时提高         E. a1&lt;a2，b1&lt;b2 时提高</p>
+<ol class="numbered"><li>对于高粘度液体的搅拌，宜采用____D____。</li></ol>
+<p>1、用硫酸为催化剂，把 CHP 分解成苯酚和丙酮的反应是一级反应，今在一间歇 反应釜中进行反应，当反应经历 30s 时取样分析 CHP 的转化率为 90%，欲使转 化率达到 99%，还需要多少时间? 解：在间歇反应釜中 进行一级反应，有： 1    1 t = ln                                               (3 分) k 1 - x Af</p>
+<p>代入数据得： 1    1 30 =     ln k 1 - 0.9 解得：k=0.0768s ­1                                                (2 分)</p>
+<p>第 5 页                             共   7   页</p>
+<p>使最终转化率达到 72%，试计算：(1) 该多釜串联系统的总体积；(2) 各釜的出 口浓度。 1 解：（1）                            x AN = 1 -                                        (1 分) (1 + kt ) 2 代入数据得： 1 0.72 = 1 - (1 + 0.0006t ) 2 解得：t=1483s                                                                      (2 分) 1483 VT = 2V0t = 2 ´ 4.5 ´       = 3.71m 3                     (2 分) 3600 C A0 （2）                         C AN =                                            (1 分)</p>
+<p>为了保证甲醇有足够的转化率，在进料中空气过量 50%，甲醇的转化率可达 75%。 已知甲醇的流量为 3200kg/h，试对这一过程进行物料衡算，并将结果汇总于附表 中。 解：用空气氧化甲醇制取甲醛的反应方程式如下：</p>
+<p>CH3OH + 0.5 O2                        HCHO + H 2O 分子量                  32       0.5´32                      30       18</p>
+<p>物料衡算示意图如下：</p>
+<p>第 6 页                                共   7   页 ì甲醇 ï 甲醇：3200kg/h 甲醇                 ïï甲醛</p>
+<h3>来源：《制药工程学》试卷及答案-5.md</h3>
+<p>A(g)=C(g)+D(g)，则反应时间t与空间时间tC之间的关系为：____C____。 A. t&gt;tC      B. t=tC        C. t&lt;tC      D. 不能确定</p>
+<ol class="numbered"><li>若忽略间歇釜式反应器的辅助操作时间，则间歇釜式反应器的生产能力</li></ol>
+<p>____B____管式反应器的生产能力。 A. 大于      B. 等于       C. 小于</p>
+<ol class="numbered"><li>对于反应级数较低，且要求的转化率不高的液相或自催化反应，宜选用</li></ol>
+<p>____B____。 A. 间歇釜式反应器                            B. 单台连续釜式反应器 C. 多台串联连续操作釜式反应器                      D. 管式反应器</p>
+<p>第 2 页                   共   5   页</p>
+<ol class="numbered"><li>有一等温平行反应，反应方程式为<br>A®R (目标产物)             rR = k1C aA  1</li></ol>
+<p>A. 间歇釜式反应器                            B. 单台连续釜式反应器 C. 多台串联连续操作釜式反应器                      D. 管式反应器</p>
+<ol class="numbered"><li>涡轮式搅拌器可视为____B____。<br>A. 无外壳的轴流泵                         B. 无外壳的离心泵<br>C. 无外壳的旋涡泵                         D. 无外壳的真空泵</li><li>对于低粘度均相液体的混合，宜采用____A____。<br>A. 螺旋浆式搅拌器                         B. 涡轮式搅拌器<br>C. 锚式搅拌器                           D. 框式搅拌器                E. 螺带式搅拌器</li><li>对于热可塑性药物，其粉碎宜采用____C____。<br>A. 干法粉碎            B. 湿法粉碎        C. 低温粉碎</li><li>根据《建筑模数协调统一标准》，建筑物的柱距、跨度以及门、窗洞口在墙</li></ol>
+<p>的水平或垂直方向的尺寸等均为____B____mm的整数倍。 A. 200      B. 300      C. 400           D. 500</p>
+<ol class="numbered"><li>设置于两个或两个以上房间之间的具有两扇或两扇以上门的密封空间称为</li></ol>
+<p>____A____。</p>
+<p>二、(20 分)     在搅拌良好的间歇釜式反应器中，用乙酸和丁醇生产乙酸丁酯，反 应方程式为 100 OC CH3COOH + C4H9OH                        CH3COOC 4H9 + H2O 浓 H2SO4 第 3 页                           共    5   页 当丁醇过量时，反应动力学方程式为 rA = kC 2A 式中CA为乙酸浓度，kmol×m­3。已知反应速度常数k为 1.04m3×kmol­1×h­1，乙酸的 初始浓度为 1.75 kmol×m­3，每小时处理的物料体积为 1.23m3×h­1。若要求乙酸的 转化率达到 50%，每批辅助操作时间为 0.5h，装料系数j为 0.7，试计算所需反 应器的有效容积和总容积。 x Af                   0.5 解：                    t=                     =                        = 0.55 h            (8 分) kC A 0 (1 - x Af ) 1.04 ´ 1.75 ´ (1 - 0.5)</p>
+<p>反应拟在间歇釜式反应器中进行，请简要设计该过程的工艺流程图。 要求：1、设计范围从原料投料至过滤出料； 2、注明有关物料名称，包括加热或冷却介质名称； 3、流程中所用设备必须采用附图中的图例；</p>
+<p>反应釜              阀门                 冷凝器                        过滤器</p>
+<p>附图         设备图例</p>
+<p>解：参考答案如图所示。                                                             回流冷凝器 氟化钾                               冷却水 流程总体思路是否合理 10                                环丁砜</p>
+<h3>来源：制药工程学过程性考核答案（四次）.md</h3>
+<p>3、用苯氯化制备一氯苯时，每100mol苯与40mol氯反应，反应产物中含38mol氯苯、1mol二氯苯以及61mol未反应的苯。反应产物经分离后可回收60mol的苯，损失1mol苯，则苯的总转化率为                                              (  D  ) A. 39.0%        B. 60%           C. 61%           D. 97.5% 4、一般工艺设计中，热量平衡方程式中热效应的符号规定为             (  B  ) A. 吸热为正，放热为负            B. 吸热为负，放热为正 C. 吸热或放热均取正值            D. 吸热或放热均取负值 5、已知1mol H2SO4和6mol H2O组成的H2SO4水溶液的积分溶解热为60.79 kJ⋅mol-1，1mol H2SO4和1mol H2O组成的H2SO4水溶液的积分溶解热为28.09 kJ⋅mol-1。现向由1mol H2SO4和1mol H2O组成的溶液中加入5mol水进行稀释，则该过程的浓度变化热为                                                           (  A  ) A. 32.70kJ       B. 88.88kJ        C. 275.86kJ          D. 336.65kJ 6、某反应体系的温度为90℃，已知体系中无热敏性组分，则宜采用      (  A  ) A. 低压饱和水蒸气加热   B. 导热油加热     C. 电加热    D. 烟道气加热 7、某反应体系的温度为80℃，已知体系中存在热敏性组分，其受热温度不能超过102℃，则宜采用                                                  (  A  ) A. 热水加热    B. 低压饱和水蒸气加热      C. 电加热    D. 导热油加热 8、某反应体系的温度为175℃，则宜采用                            (  B  ) A. 低压饱和水蒸气加热   B. 导热油加热     C. 电加热    D. 烟道气加热 9、某设备的热量平衡方程式为 EMBED Equation.3</p>
+<p>A. 间歇操作                        B. 半连续或半间歇操作 C. 间歇操作和连续操作              D. 间歇操作、半连续操作和连续操作 11、理想反应器中的物料流型有(  C  )两种理想极限。 A. 滞流和湍流             B. 对流和涡流        C. 理想混合和理想置换 D. 稳定流动和不稳定流动   E. 并流和逆流 12、根据物料在反应器内的流动状况不同，反应器可分为                 (  B  ) A. 均相反应器和非均相反应器  B. 理想反应器和非理想反应器 C. 等温反应器和变温反应器    D. 层流反应器、过渡流反应器和湍流反应器 13、对于釜式反应器，下列说法正确的是                               (  D  ) A. 所有在间歇釜式反应器中进行的反应，反应时间越长则收率越高。 B. 间歇操作时，反应器内物料的温度和组成均随时间和位置而变化。 C. 连续操作时，反应器内物料的温度和组成均随时间和位置而变化。 D. 在间歇釜式反应器中进行的反应均可按等容过程处理。 14、实际生产中，搅拌充分的单台连续釜式反应器操作达到稳定时可视为理想混合反应器，则反应器内的                                              (  C  ) A. 温度、组成与位置无关        B. 温度、组成与时间无关</p>
+<p>15、实际生产中，细长型的管式反应器最接近于                         (  B  ) A. 理想混合反应器              B. 理想置换反应器 C. 理想滞流反应器              D. 理想湍流反应器 16、在理想间歇釜式反应器中进行的反应，达到一定转化率所需的反应时间仅与(  C  )有关。 A. 反应物的初始浓度             B. 化学反应速度 C. 反应物的初始浓度和化学反应速度 D. 反应物的初始浓度、化学反应速度和反应器的装料体积 17、釜式反应器串联操作时，串联的釜数以不超过(  C  )个为宜。 A. 2            B. 3             C. 4             D. 5 18、对于等温等容过程，同一反应在相同条件下，为了达到相同转化率，在间歇理想釜式反应器内所需要的反应时间τ与在管式理想置换反应器中所需要的空间时间τC之间的关系为                                                   (  B  ) A. τ&gt;τC         B. τ=τC           C. τ&lt;τC          D. 不能确定 19、在管式反应器中进行气相等温等压反应，已知反应方程式可表示为：A(g)+B(g)= C(g)+D(g)，则反应时间τ与空间时间τC之间的关系为                    (  B  ) A. τ&gt;τC         B. τ=τC           C. τ&lt;τC          D. 不能确定 20、对于零级反应，当其它条件相同时，下列说法正确的是               (  C  ) A. 采用单台连续釜式反应器所需的有效容积要大于管式反应器的有效容积 B. 采用单台连续釜式反应器所需的有效容积要小于管式反应器的有效容积 C. 采用单台连续釜式反应器所需的有效容积与管式反应器的有效容积相同 D. 采用单台连续釜式反应器所需的总容积与管式反应器的有效容积相同</p>
+<p>A. 采用间歇釜式反应器所需的有效容积要大于管式反应器的有效容积 B. 采用间歇釜式反应器所需的有效容积要小于管式反应器的有效容积 C. 采用间歇釜式反应器所需的有效容积与管式反应器的有效容积相同 D. 采用间歇釜式反应器所需的总容积与管式反应器的有效容积相同 22、对于自催化反应，宜选用                                         (  B  ) A. 间歇釜式反应器                 B. 单台连续釜式反应器 C. 多台串联连续操作釜式反应器     D. 管式反应器 23、对于热效应很大且反应速度很快的液相反应，宜采用(  D  )反应器。 A. 间歇釜式    B. 单台连续釜式    C. 多釜串联     D. 管式 24、对于反应速度较慢，且要求的转化率较高的液相反应，宜选用        (  A  ) A. 间歇釜式反应器                 B. 单台连续釜式反应器 C. 多台串联连续操作釜式反应器     D. 管式反应器 25、对于平行反应      EMBED Equation.3  (目标产物)   主反应 EMBED Equation.3  (副产物)     副反应 主、副反应速度之比为 EMBED Equation.3  。若a1&lt;a2，则仅从提高目标产物选择性的角度，宜采用                                                 (  B  ) A. 间歇釜式反应器                   B. 单台连续釜式反应器 C. 多台串联连续操作釜式反应器       D. 管式反应器</p>
+<p>A. 采用单釜连续反应器               B. 采用管式反应器 C. 采用间歇釜式反应器，操作时将A、B缓缓滴入 D. 采用间歇釜式反应器，同时使用稀释剂降低CA和CB 27、螺旋浆式搅拌器可视为                                          (  A  ) A. 无外壳的轴流泵                   B. 无外壳的离心泵 C. 无外壳的计量泵                   B. 无外壳的旋涡泵 28、涡轮式搅拌器可视为                                            (  B  ) A. 无外壳的轴流泵                   B. 无外壳的离心泵 C. 无外壳的计量泵                   B. 无外壳的旋涡泵 29、在搅拌釜内装设挡板可抑制或消除打旋现象。设N为挡板数，W为挡板宽度，D为釜内径，则下列各组挡板中符合全挡板条件的是                      (  D  ) A. N=2，W=0.25D                    B. N=3，W=0.1D C. N=4，W=0.15D                    D. N=5，W=0.08D 30、搅拌低粘度液体时，装设导流筒可抑制或消除打旋现象。下列说法正确的是(  C  ) A. 若为螺旋浆式搅拌器，导流筒应装在叶轮的上方 B. 若为螺旋浆式搅拌器，导流筒应装在叶轮的下方</p>
+<p>某一级反应的反应速度常数k为0.0926min-1，要求反应物的转化率为80%，试分别计算在下列几种理想反应器中所需的反应时间。(1) 间歇釜式反应器；(2) 管式反应器；(3) 单台连续釜式反应器；(4) 两釜(各釜等温等容)串联连续釜式反应器。 解：(1) 间歇釜式反应器 EMBED Equation.3                      (3分) 代入数据得 EMBED Equation.3 解得                         τ=17.38min                   (2分) (2) 管式反应器 EMBED Equation.3  =17.38min                (5分) (3) 单台连续釜式反应器 EMBED Equation.3  =43.2min        (5分) (4) 两釜串联连续釜式反应器 EMBED Equation.3 EMBED Equation.3 解得 τ=13.38min                     (3分)</p>
+<p>C. 平转式连续提取器            D. 罐组式逆流提取机组 9、下列四种设备中可用于丸剂泛制生产的设备是                      (  D  ) A. 丸条机     B. 双滚筒式制丸机     C. 光电自控制丸机   D. 包衣机 10、滴制装置制备的丸剂，其形状可以是                             (  A  ) A. 球形          B. 正方形          C. 椭球形           D. 任意形状 11、摇摆式颗粒机内装有一个可旋转的滚筒，工作时滚筒作(  C  )转动。 A. 顺时针        B. 逆时针          C. 正反向           D. 正反向偏心 12、高效混合造粒机是一种(  B  )造粒设备。 A. 干法           B. 湿法           C. 敞口式           D. 半封闭式 13、对于沸腾造粒机，下列说法错误的是                              (  C  ) A. 沸腾造粒机是一种利用固体流态化原理进行工作的设备 B. 沸腾造粒机可将混合、造粒、干燥等操作在一台设备中完成 C. 沸腾造粒机是一种干法造粒设备 D. 沸腾造粒机设有反冲装置或振动装置，其作用是防止袋滤器堵塞 14、旋转式多冲压片机工作时，下列说法正确的是                       (  D  )</p>
+<p>C. 工作时，在有安瓿的情况下，凸轮的连续转动最终被转换为压杆的摆动 D. 安瓿封口采用拉丝封口工艺时，常采用电加热方式将安瓿颈部加热至熔融 23、车间的布置形式有两种，即                                      (  C  ) A. 分散式和集中式       B. 分散式和单体式        C. 集中式和单体式 24、根据《建筑模数协调统一标准》，建筑物的柱距、跨度以及门、窗洞口在墙的水平或垂直方向的尺寸等均为(  B  )mm的整数倍。 A. 200             B. 300            C. 400              D. 500 25、按照《建筑模数协调统一标准》，下列说法正确的是                (  A  ) A. 基本模数为100mm，建筑物的柱距、跨度等均为300mm的整数倍 B. 基本模数为300mm，建筑物的柱距、跨度等均为300mm的整数倍 C. 基本模数为500mm，建筑物的柱距、跨度等均为500mm的整数倍 D. 基本模数为1000mm，建筑物的柱距、跨度等均为500mm的整数倍 26、厂房建筑的承重柱在平面中排列所形成的网格称为柱网，沿厂房长度方向的各承重柱自左而右用(  B  )⋅⋅⋅⋅⋅⋅依次编号。 A. 1、2、3         B.   、  、      C. A、B、C         D.   、  、 27、厂房建筑的承重柱在平面中排列所形成的网格称为柱网，沿厂房宽度方向的各承重柱自下而上用(  D  )⋅⋅⋅⋅⋅⋅依次编号。 A. 1、2、3         B.   、  、      C. A、B、C         D、  、  、</p>
+<h3>来源：《制药工程学》试卷及答案-6.md</h3>
+<p>的苯，损失 1mol苯，则苯的总转化率为( D )。 A、39.0%            B、60%              C、61%             D、97.5% 9、已知 1mol H2SO4 和 6mol H2O 组成的 H2SO4 水溶液的积分溶解热为 60.79 kJ×mol­1，1mol H2SO4 和 1mol H2O 组成的 H2SO4 水溶液的积分溶解热为 28.09 kJ×mol­1。现向由 1mol H2SO4 和 1mol H2O 组成的溶液中 加入 5mol 水进行稀释，则该过程的浓度变化热为( A )。 A、32.70kJ          B、88.88kJ          C、275.86kJ        D、336.65kJ o 10、某反应体系的温度为 260 C，则宜采用( D )。 A、低压饱和水蒸汽加热            B、导热油加热        C、道生油加热           D. 电加热 11、根据反应器内流体混合状况的不同，理想反应器有(                    D )种理想极限。 A、滞流和过渡流两                              B、过渡流和湍流两 C、层流、过渡流和湍流三                          D、理想混合和理想置换两 12、在管式反应器中进行气相等温等压反应，已知反应方程式可表示为：A(g)+2B(g)=C(g)+D(g)，则反 应时间t与空间时间tC之间的关系为(             A )。 A、t&gt;tC             B、t=tC             C、t&lt;tC            D、不能确定</p>
+<p>A、间歇釜式反应器                              B、单台连续釜式反应器 C、多台串联连续操作釜式反应器                       D、管式反应器 14、已知间歇釜式反应器的辅助操作时间为 1h，则在等温等容条件下，同一反应在同一条件下达到相同 转化率时，间歇釜式反应器所需的有效容积( A )管式反应器的有效容积。 A、大于               B、等于                C、小于              D、小于或等于 15、下列几种搅拌器中，( B )属于大直径低转速搅拌器。 A、推进式搅拌器           B、锚式搅拌器             C、直叶涡轮式搅拌器        D、弯叶涡轮式搅拌器 16、对于固体药物的溶解过程，宜采用(               B )。 A、螺旋浆式搅拌器          B、涡轮式搅拌器            C、锚式或框式搅拌器        D、螺带式搅拌器 ­1 17、仅含有机污染物的废水经(           B )后，BOD5 通常可降至 20~30mg×L ，水质可达到规定的排放标准。 A、一级处理             B、二级处理              C、三级处理            D、过滤并调节pH值 18、(   B )处理废水过程中可产生大量的生物能——沼气。 A、好氧生物             B、厌氧生物              C、好氧或厌氧生物         D、活性污泥法 19、按照生产过程中使用或产生物质的危险性，生产的火灾危险性可分为甲、乙、丙、丁、戊五类，其</p>
+<p>1、在搅拌良好的间歇釜式反应器中，用乙酸和丁醇生产乙酸丁酯，反应方程式为 100 OC CH3COOH + C4H9OH         CH3COOC4H9 + H2O 浓 H2SO4 当丁醇过量时，反应动力学方程式为 rA = kC 2A 式中CA为乙酸浓度，kmol×m­3。已知反应速度常数k为 1.04m3×kmol­1×h­1，乙酸的初始浓度为 1.5 kmol×m­3， 每小时处理的物料体积为 1.5m3×h­1，乙酸的最终转化率为 50%。试分别计算下列 3 种情况所需反应器的 总有效体积。(1) 采用间歇釜式反应器，辅助操作时间为 1h；(2) 采用单台连续釜式反应器；(3) 采用管 式反应器。 解：(1) 采用间歇釜式反应器 x Af                  0.5 t=                     =                       = 0.641 h                  (4 分) kC A 0 (1 - x Af ) 1.04 ´ 1.5 ´ (1 - 0.5) 3</p>
+<p>(2) 采用单台连续釜式反应器 x Af                            0. 5 VR = Vh t = Vh                         = 1. 5 ´                          = 1.923m 3   (6 分) kC A 0 (1 - x Af ) 2          1.04 ´ 1.5 ´ (1 - 0.5) 2 (3) 采用管式反应器 x Af                           0.5 VR = Vh t = Vh   = 1. 5 ´                        = 0.962m 3                          (6 分) kC A 0 (1 - x Af )          1.04 ´ 1.5 ´ (1 - 0.5) 2、某一级水解反应的反应速度方程式为 rA = 0.158C A 式中 CA 的单位为 mol/cm3，r A 的单位为 mol/(cm3×min)。已知 CA0=1.5´104 mol/cm3，进料流量为 500cm3/min。 现有 2 个有效容积为 2L 及 1 个有效容积为 4L 的搅拌反应釜可供利用，试确定：(1) 用 1 个 4L 或 2 个 2L 的搅拌釜串联操作，何者转化率高？(2) 若用 2 个 2L 的搅拌釜并联操作，能否提高转化率？ 注意：第(1)道小题需通过计算来说明，结论正确但无计算过程者不得分。 解：(1) 1 个 4L 的搅拌釜操作时</p>
+<p>故串联转化率较高。                                                                                            (2 分) (2) 2 个 2L 的搅拌釜并联操作 2 个 2L 的连续釜并联相当于 1 个 4L 的连续釜，故不能提高转化率。                                                           (7 分) 试题第 3页（共 5 页） 2                x Af 或                                            -3 = 250 ´ 10      0 .158 ´ (1 - x Af ) 解得                                            x Af = 0.558                                              (5 分) 故不能提高转化率。                                                                                               (2 分)</p>
+<p>得 分       评卷人 三、分析题        (20 分)</p>
+<p>用混酸硝化氯苯制备混合硝基氯苯。已知混酸的组成为：HNO3 47%、H2SO4 49%、H2O 4%；氯苯</p>
+<h3>来源：web-supplement-反应器与传热传质.md</h3>
+<h3>1. 间歇搅拌釜式反应器 (Batch Stirred Tank Reactor)</h3>
+<ul><li><strong>操作方式</strong>：周期性操作，物料一次加入后反应完毕排出</li><li><strong>特点</strong>：搅拌使釜内浓度和温度均匀，无需考虑传质影响</li><li><strong>应用</strong>：精细化工、液相反应、液固反应</li><li><strong>优点</strong>：操作灵活、适应小批量多品种生产</li><li><strong>缺点</strong>：辅助操作时间长（加料、卸料、清洗）、产品质量批次间可能不稳定</li></ul>
+<h3>2. 连续管式反应器 (Continuous Tubular Reactor, PFR)</h3>
+<ul><li><strong>操作方式</strong>：反应物从一端加入，产物从另一端引出</li><li><strong>特点</strong>：反应物浓度沿流动方向逐渐降低（活塞流）</li><li><strong>优点</strong>：停留时间分布窄、转化率高</li><li><strong>缺点</strong>：温度控制困难、不适合慢速反应</li></ul>
+<h3>3. 连续搅拌釜反应器 (Continuous Stirred Tank Reactor, CSTR)</h3>
+<ul><li><strong>操作方式</strong>：物料连续加入，产物连续流出</li></ul>
+<ul><li>多个 CSTR 串联，兼具连续操作和较高转化率的优点</li><li>釜数越多越接近管式反应器的性能</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>二、制药工程中反应器选型原则</h2>
+<h3>制药行业反应器选择的核心原则</h3>
+<p>由于药品生产规模小、品种多、工艺条件复杂，间歇操作搅拌釜因装置简单、操作灵活、适应性强，在制药工业中得到广泛应用，是制药工业主要采用的反应器类型。</p>
+<h3>选型关键考虑因素</h3>
+<div class="comparison"><table><thead><tr><th>因素</th><th>推荐反应器</th><th>原因</th></tr></thead><tbody><tr><td>高放热反应</td><td>CSTR</td><td>温度控制最均匀</td></tr><tr><td>最大转化率</td><td>PFR/管式</td><td>单位体积效率最高</td></tr><tr><td>大规模单一产品</td><td>连续式(CSTR/PFR)</td><td>经济性好</td></tr><tr><td>小批量多品种</td><td>间歇釜式</td><td>操作灵活</td></tr></tbody></table></div>
+<p>间歇式反应器初始资本成本低但运营成本高；连续式反应器前期投资大但大规模生产时运营成本更低。</p>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>三、搅拌釜结构设计</h2>
+<h3>壳体材质选择</h3>
+<div class="comparison"><table><thead><tr><th>材质</th><th>特点</th><th>适用场景</th></tr></thead><tbody><tr><td>碳钢</td><td>成本低</td><td>非腐蚀性介质</td></tr><tr><td>不锈钢(304/316L)</td><td>耐腐蚀</td><td>药品生产首选</td></tr><tr><td>搪玻璃</td><td>优异耐蚀性</td><td>强酸碱反应</td></tr><tr><td>钛合金</td><td>极强耐蚀</td><td>特殊腐蚀环境</td></tr></tbody></table></div>
+<h3>搅拌装置</h3>
+<ul><li><strong>小直径高转速</strong>：推进式(适合低粘度混合)、涡轮式(强剪切分散)</li><li><strong>大直径低转速</strong>：锚式/框式(高粘度)、螺带式(极高粘度)</li></ul>
+<h3>来源：《制药工程学》试卷及答案-3.md</h3>
+<p>A. 间歇操作             B. 半连续或半间歇操作 C. 间歇操作和连续操作        D. 间歇操作、半连续操作和连续操作</p>
+<ol class="numbered"><li>对于釜式反应器，下列说法正确的是____D____。<br>A. 所有在间歇釜式反应器中进行的反应，反应时间越长则收率越高。<br>B. 间歇操作时，反应器内物料的温度和组成均随时间和位置而变化。<br>C. 连续操作时，反应器内物料的温度和组成均随时间和位置而变化。<br>D. 在间歇釜式反应器中进行的反应均可按等容过程处理。</li><li>实际生产中，细长型的管式反应器最接近于____B____。<br>A. 理想混合反应器      B. 理想置换反应器</li><li>在理想间歇釜式反应器中进行的反应，达到一定转化率所需的反应时间仅与</li></ol>
+<p>____C____有关。 A. 反应物的初始浓度      B. 化学反应速度 C. 反应物的初始浓度和化学反应速度 D. 反应物的初始浓度、化学反应速度和反应器的装料体积</p>
+<ol class="numbered"><li>对于等温等容过程，同一反应在相同条件下，为了达到相同转化率，在间歇</li></ol>
+<p>理想釜式反应器内所需要的反应时间t与在管式理想置换反应器中所需要的空间 时间tC 之间的关系为：____B____。 A. t&gt;tC          B. t=tC      C. t&lt;tC            D. 不能确定</p>
+<ol class="numbered"><li>对于零级反应，当其它条件相同时，下列说法正确的是____C____。<br>A. 采用单台连续釜式反应器所需的有效容积要大于管式反应器的有效容积<br>B. 采用单台连续釜式反应器所需的有效容积要小于管式反应器的有效容积<br>C. 采用单台连续釜式反应器所需的有效容积与管式反应器的有效容积相同<br>D. 采用单台连续釜式反应器所需的总容积与管式反应器的有效容积相同</li><li>对于反应速度较慢，且要求的转化率较高的液相反应，宜选用____A____。<br>A. 间歇釜式反应器                               B. 单台连续釜式反应器<br>C. 多台串联连续操作釜式反应器 D. 管式反应器<br>k1</li><li>对于平行反应    A ¾¾® R (目标产物) 主反应<br>k2</li></ol>
+<p>A. 间歇釜式反应器                               B. 单台连续釜式反应器 C. 多台串联连续操作釜式反应器                         D. 管式反应器</p>
+<ol class="numbered"><li>螺旋浆式搅拌器可视为____A____。<br>A. 无外壳的轴流泵                              B. 无外壳的离心泵</li><li>对于粘度大于 50Pa×s 的液体搅拌，为了提高轴向混合效果，则最宜采用</li></ol>
+<p>____E____。 A. 螺旋浆式搅拌器                              B. 涡轮式搅拌器 C. 锚式搅拌器                                D. 框式搅拌器           E. 螺带式搅拌器</p>
+<ol class="numbered"><li>搅拌低粘度液体时，装设导流筒可抑制或消除打旋现象。下列说法正确的是</li></ol>
+<p>____C____。</p>
+<p>第 2 页                      共   6   页 A. 若为螺旋浆式搅拌器，导流筒应装在叶轮的上方 B. 若为螺旋浆式搅拌器，导流筒应装在叶轮的下方 C. 若为涡轮式搅拌器，导流筒应装在叶轮的上方</p>
+<p>已知以硫酸、硝酸和硝化废酸(含硫酸)配制硝化混酸的过程可在间歇搅拌釜 中进行，试设计混酸配制过程的工艺流程图。 要求：1、设计范围从原料贮罐开始到混合釜出料； 2、注明主要阀门以及有关物料的名称和流向，包括加热或冷却介质； 3、部分图例如附图所示。</p>
+<p>计量罐            搅拌釜                  泵           贮罐            视镜        阀门</p>
+<p>附图            设备图例 参考答案：</p>
+<p>1.(15 分)    在等温操作的间歇釜式反应器中进行一级液相反应，由测试知：反 应物转化掉 70%所需的反应时间为 13min。试计算：(1) 该反应在理想管式反应 器中进行时，达到相同转化率所需的反应时间；(2) 该反应在单台理想连续釜式 反应器中进行时，达到相同转化率所需的反应时间。 解：在间歇反应釜中进行一级反应，有： 1    1 t = ln                                               (3 分) k 1 - x Af</p>
+<p>代入数据得： 1    1 13 =     ln k 1 - 0.7 解得：k=0.0926min ­1                                              (2 分) (1) 理想管式反应器：</p>
+<p>(2) 单台理想连续釜式反应器： x Af            0.7 t=             =                   =25.2min           (5 分) k(1 - x Af ) 0.0926 ´ (1 - 0.7)</p>
+<ol class="numbered"><li>(10 分)   当水大量过量时，醋酐水解反应为一级反应。已知 400C 时，反应</li></ol>
+<p>速度常数 k=0.38min­1，醋酐的进料浓度为 2mol/L，进料流量为 50L/min。现采用 4 个等温等容搅拌釜串联操作，要求转化率为 99%，试计算所需反应器的总有效 容积。 解：多釜等容串联反应器： 1 x AN = 1 -                            (3 分) (1 + kt) N 代入数据得： 1 0.99 = 1 -                               (2 分)</p>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>考试重点</h2>
+<h3>历年真题考点</h3>
+<ul><li><strong>理想反应器与釜式/管式/串联CSTR（转化率、容积效率、平行反应选器）</strong>（频次：['模拟试卷1', '模拟试卷2', '学习指导']）</li><li><strong>一级反应：间歇釜时间与多釜串联计算</strong>（频次：['模拟试卷1', '模拟试卷2']）</li></ul>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>制药工程学 — 第1章 反应器与反应工程基础</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

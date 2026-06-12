@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多釜串联系统</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>多釜串联系统</h1><p class="cover-subtitle">entity / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.75</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">详细属性</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">工作原理</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">使用场景</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">原文证据</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">来源</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>定义</h2>
+<p>多釜串联系统（Multi-CSTR Series System）是指将两个或两个以上[[entity-continuous-stirred-tank-reactor 连续釜式反应器]]首尾相连组成的连续反应装置。物料依次进入每个反应器完成反应，每个釜内物料充分混合均匀，整体呈现多级理想混合的流动特征。</p>
+<p>在制药工程知识体系中，多釜串联系统属于<strong>反应器设计</strong>这一核心概念范畴，是实现中等至较高转化率需求的标准工程方案。该系统兼具连续操作的生产效率和较高转化率，是化学制药工艺中应用广泛的反应装置。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>详细属性</h2>
+<h3>基本参数规格</h3>
+<div class="comparison"><table><thead><tr><th>参数名称</th><th>符号</th><th>说明</th><th>典型取值</th></tr></thead><tbody><tr><td>串联釜数</td><td>N</td><td>反应器串联的个数</td><td>一般≤4</td></tr><tr><td>每釜空间时间</td><td>τ</td><td>单釜有效容积/体积流量</td><td>由反应动力学决定</td></tr><tr><td>反应速率常数</td><td>k</td><td>与温度相关的动力学参数</td><td>由反应本身决定</td></tr><tr><td>总空间时间</td><td>N·τ</td><td>所有釜空间时间之和</td><td>—</td></tr><tr><td>单釜容积</td><td>V</td><td>单个反应釜的有效容积</td><td>根据处理量计算</td></tr><tr><td>总容积</td><td>V&lt;sub&gt;T&lt;/sub&gt;</td><td>所有反应釜容积之和</td><td>N·V</td></tr></tbody></table></div>
+<h3>工作条件</h3>
+<ul><li><strong>温度控制</strong>：各釜可独立控温，实现等温或变温操作</li><li><strong>压力条件</strong>：常压至加压均可，视反应性质而定</li><li><strong>物料状态</strong>：适用于液相反应，特别是中低粘度流体</li><li><strong>混合要求</strong>：各釜需配置高效搅拌器，确保釜内理想混合</li></ul>
+<h3>适用范围</h3>
+<ul><li>转化率要求在 50%~90% 之间的液相反应</li><li>反应级数大于零的动力学体系</li><li>需要连续化生产的中等规模制药工艺</li><li>不宜采用单釜但也无需管式反应器的中间场景</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>工作原理</h2>
+<h3>流动特征</h3>
+<p>多釜串联系统中的物料流动遵循<strong>理想混合</strong>模型。在每个釜内，物料进入后与釜内原有物料瞬间混合均匀，浓度和温度在釜内各点一致。各釜之间则像串联的阶梯，物料从前一釜流出后直接进入下一釜继续反应。这种多级串联的结构使物料经历多次“混合-反应”的过程，有效提升了总体转化率。</p>
+<h3>转化率计算</h3>
+<p>对于<strong>等温等容</strong>条件下的<strong>一级不可逆反应</strong>，N釜串联系统的出口转化率由以下公式计算：</p>
+<div class="code-block"><pre>x_AN = 1 - 1/(1+kτ)^N</pre></div>
+<p>其中：</p>
+<ul><li>x&lt;sub&gt;AN&lt;/sub&gt; 为 N 釜串联后的总转化率</li><li>k 为反应速率常数（s&lt;sup&gt;-1&lt;/sup&gt; 或 min&lt;sup&gt;-1&lt;/sup&gt;）</li><li>τ 为每釜的空间时间</li><li>N 为串联的釜数</li></ul>
+<h3>设计原理</h3>
+<p>多釜串联系统的设计核心在于：根据目标转化率和反应动力学特性，确定所需的串联釜数和每釜的空间时间。当给定总处理量和转化率要求时，可通过公式反推所需的每釜空间时间，进而计算各釜容积。</p>
+<p>总容积计算公式为：</p>
+<div class="code-block"><pre>V_T = N · V_0 · τ</pre></div>
+<p>其中 V&lt;sub&gt;0&lt;/sub&gt; 为进料体积流量。</p>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>使用场景</h2>
+<h3>典型应用</h3>
+<ol class="numbered"><li><strong>药物合成中间体生产</strong>：如乙酸丁酯、苯酚丙酮等需要中等转化率的反应</li><li><strong>酶催化反应</strong>：自催化特性不明显，需要多级反应完成转化</li><li><strong>硝化反应</strong>：放热量较大，可分段控制温度</li><li><strong>酯化反应</strong>：如乙酸与丁醇的酯化反应</li></ol>
+<h3>工程优势</h3>
+<div class="comparison"><table><thead><tr><th>优势</th><th>说明</th></tr></thead><tbody><tr><td>提高转化率</td><td>相比单釜，可显著提升总体转化效果</td></tr><tr><td>降低单釜容积</td><td>多级反应分担转化任务，单釜容积可减小</td></tr><tr><td>温度控制灵活</td><td>各釜可独立调节温度，适应反应特性</td></tr><tr><td>操作弹性大</td><td>可通过调节进料浓度或流量改变生产能力</td></tr><tr><td>便于维护</td><td>单釜故障可隔离检修，不影响整体运行</td></tr></tbody></table></div>
+<h3>潜在不足</h3>
+<div class="comparison"><table><thead><tr><th>不足</th><th>说明</th></tr></thead><tbody><tr><td>设备投资增加</td><td>多台反应釜及辅助设备成本较高</td></tr><tr><td>控制复杂性</td><td>多点温度、流量需要协调控制</td></tr><tr><td>占地面积大</td><td>需要足够的安装空间</td></tr><tr><td>容积效率限制</td><td>相比[[entity-plug-flow-reactor 管式反应器]]，仍存在一定返混损失</td></tr></tbody></table></div>
+<h3>注意事项</h3>
+<ol class="numbered"><li><strong>串联数量限制</strong>：根据工程经验，串联釜数一般<strong>不超过4个</strong>，过多的串联会降低经济效益</li><li><strong>各釜等温假设</strong>：计算时通常假设各釜操作温度相同（等温过程），变温情况计算更复杂</li><li><strong>搅拌效率保证</strong>：确保每个釜内物料达到理想混合状态，否则实际转化率低于理论值</li><li><strong>放大效应</strong>：从实验室到工业规模放大时，需考虑传热、混合效率的变化</li></ol>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>原文证据</h2>
+<h3>核心公式来源</h3>
+<p>根据《制药工程学》教材及试题资料，多釜串联系统的转化率计算公式为：</p>
+<div class="code-block"><pre>x_AN = 1 - 1/(1+kt)^N</pre></div>
+<p>其中 N 为串联釜数，t 为每釜的空间时间。</p>
+<h3>设计规范</h3>
+<p>教材明确指出：&quot;釜式反应器串联操作时，串联的釜数以<strong>不超过4个</strong>为宜。&quot;这一规定综合考虑了设备投资、操作复杂度和经济效益。</p>
+<h3>计算实例</h3>
+<p>某一级不可逆反应在两个串联等温等容釜中进行，已知：</p>
+<ul><li>反应速率常数 k = 0.0006 s&lt;sup&gt;-1&lt;/sup&gt;</li><li>进料体积流量 V&lt;sub&gt;0&lt;/sub&gt; = 4.5 m&lt;sup&gt;3&lt;/sup&gt;/h</li><li>初始浓度 C&lt;sub&gt;A0&lt;/sub&gt; = 1 kmol/m&lt;sup&gt;3&lt;/sup&gt;</li><li>要求最终转化率达到 72%</li></ul>
+<p>代入公式求得每釜空间时间 t = 1483 s，总容积 V&lt;sub&gt;T&lt;/sub&gt; = 3.71 m&lt;sup&gt;3&lt;/sup&gt;。</p>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>关联知识</h2>
+<p>多釜串联系统与以下知识存在密切关联：</p>
+<ul><li>[[entity-continuous-stirred-tank-reactor 连续釜式反应器]]：多釜串联系统的组成单元</li><li>[[entity-plug-flow-reactor 管式反应器]]：对比参照，两者可相互替代</li><li>[[concept-ideal-mixing 理想混合]]：多釜串联系统的流型基础</li><li>[[concept-volume-efficiency 容积效率]]：评价多釜系统与管式反应器性能差异的关键指标</li><li>[[concept-space-time 空间时间]]：多釜系统设计的基本参数</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>来源</h2>
+<p>本词条内容整理自《制药工程学》第1章「反应器与反应工程基础」教材及配套试题资料（src-ch01-reactor-fundamentals）。</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>多釜串联系统</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

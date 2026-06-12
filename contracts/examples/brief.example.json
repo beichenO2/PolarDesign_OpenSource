@@ -1,0 +1,28 @@
+[
+  {
+    "_comment": "KnowLever wiki page 场景",
+    "skill": "web/page",
+    "system": "polar-tech",
+    "title": "竞争性酶抑制",
+    "sections": [
+      { "heading": "我们在做什么", "content_md": "研究酶的抑制动力学..." },
+      { "heading": "遇到什么困难", "content_md": "区分竞争性与非竞争性抑制..." },
+      { "heading": "采取什么方法", "content_md": "通过 Lineweaver-Burk 图..." },
+      { "heading": "有什么利弊", "content_md": "Km 升高但 Vmax 不变..." },
+      { "heading": "下一步深入", "content_md": "参见 [[concept-enzyme-regulation]]..." }
+    ],
+    "lang": "zh"
+  },
+  {
+    "_comment": "KnowLever PDF 知识手册场景",
+    "skill": "doc/report",
+    "system": "polar-tech",
+    "title": "药理学知识手册 — pharm-study",
+    "sections": [
+      { "heading": "第一章：酶动力学", "content_md": "## 1.1 基本概念\n..." },
+      { "heading": "第二章：受体理论", "content_md": "## 2.1 受体分类\n..." },
+      { "heading": "附录：本卷如何被编译出来", "content_md": "### Stage 1\n选用 Qwen3-Embedding-4B...", "render_hint": "tech-decisions" }
+    ],
+    "lang": "zh"
+  }
+]

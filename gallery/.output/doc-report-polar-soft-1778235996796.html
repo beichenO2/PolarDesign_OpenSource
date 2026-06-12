@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>优势结构与骨架跃迁</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #f4f1ec;
+  --surface-2: #edeae4;
+  --surface-3: #e6e3dc;
+  --fg: #1a1815;
+  --fg-2: #4a4640;
+  --fg-3: #8a8580;
+  --fg-4: #b0aba5;
+  --accent: #e07028;
+  --accent-hover: #c86020;
+  --accent-muted: rgba(224, 112, 40, 0.10);
+  --success: #2d8a50;
+  --warning: #d4890a;
+  --error: #c83030;
+  --info: #3a7ab8;
+  --border: rgba(26, 24, 21, 0.08);
+  --border-2: rgba(26, 24, 21, 0.14);
+  --border-3: rgba(26, 24, 21, 0.22);
+  --font-sans: Inter Variable, DM Sans, -apple-system, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Lora, "Source Serif 4", Georgia, "Songti SC", serif;
+  --font-mono: JetBrains Mono, ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--bg, #faf8f5);
+  color: var(--fg, #1a1815);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  margin: 0;
+  background: var(--bg, #faf8f5);
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Cover */
+.cover {
+  padding: 96px 56px 64px;
+  border-bottom: 1px solid var(--border-2, rgba(0,0,0,0.14));
+  page-break-after: always;
+}
+.cover-eyebrow {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--accent, #e07028); margin-bottom: 24px;
+}
+.cover h1 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 44px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  margin-bottom: 20px; color: var(--fg);
+}
+.cover-subtitle {
+  font-size: 17px; font-weight: 400; color: var(--fg-2, #4a4640);
+  line-height: 1.6; margin-bottom: 56px; max-width: 560px;
+}
+.cover-meta { display: flex; gap: 48px; flex-wrap: wrap; }
+.cover-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.cover-meta-label {
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3, #8a8580);
+}
+.cover-meta-value { font-size: 14px; font-weight: 500; color: var(--fg-2); }
+
+/* TOC */
+.toc {
+  padding: 48px 56px;
+  border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+  page-break-after: always;
+}
+.toc h2 {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 600; margin-bottom: 24px;
+  letter-spacing: -0.01em; padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+}
+.toc-list { list-style: none; }
+.toc-item {
+  display: flex; align-items: baseline; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.toc-number {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent); width: 36px; flex-shrink: 0;
+}
+.toc-title { font-size: 15px; font-weight: 500; color: var(--fg); }
+.toc-dots {
+  flex: 1; border-bottom: 1px dotted var(--border-2);
+  margin: 0 12px; min-width: 40px; align-self: end; margin-bottom: 6px;
+}
+
+/* Content */
+.content { padding: 48px 56px 24px; }
+.chapter { margin-bottom: 56px; }
+.chapter:last-child { margin-bottom: 0; }
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.10em;
+  color: var(--accent); margin-bottom: 6px;
+}
+.chapter h2 {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 600; line-height: 1.22; letter-spacing: -0.01em;
+  color: var(--fg); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--fg);
+  page-break-after: avoid;
+}
+.chapter h3 {
+  font-size: 19px; font-weight: 600; line-height: 1.35;
+  color: var(--fg); margin-top: 32px; margin-bottom: 14px;
+  page-break-after: avoid;
+}
+.chapter h4 {
+  font-size: 15.5px; font-weight: 700; color: var(--fg);
+  margin-top: 22px; margin-bottom: 10px; page-break-after: avoid;
+}
+.chapter h5 {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg-2); margin-top: 18px; margin-bottom: 8px;
+}
+.chapter p {
+  font-size: 15px; line-height: 1.78; color: var(--fg-2);
+  margin-bottom: 14px; text-align: justify; text-justify: inter-ideograph;
+  hyphens: auto; orphans: 3; widows: 3;
+}
+.chapter strong { color: var(--fg); font-weight: 700; }
+.chapter em { font-style: italic; color: var(--fg-2); }
+.chapter code {
+  font-family: var(--font-mono); font-size: 13.5px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 3px; color: var(--fg);
+}
+
+/* Lists - consistent custom markers */
+.chapter ul {
+  list-style: none; margin: 8px 0 16px 0; padding-left: 24px;
+}
+.chapter ul li {
+  position: relative; font-size: 15px; line-height: 1.75;
+  color: var(--fg-2); margin-bottom: 6px;
+}
+.chapter ul li::before {
+  content: "·"; position: absolute; left: -16px; top: 0;
+  font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1.2;
+}
+.chapter ol.numbered {
+  list-style: none; counter-reset: q-counter;
+  margin: 12px 0 18px 0; padding-left: 0;
+}
+.chapter ol.numbered li {
+  counter-increment: q-counter;
+  position: relative; padding-left: 40px; margin-bottom: 14px;
+  font-size: 14.5px; line-height: 1.75; color: var(--fg-2);
+  page-break-inside: avoid;
+}
+.chapter ol.numbered li::before {
+  content: counter(q-counter, decimal-leading-zero);
+  position: absolute; left: 0; top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--accent);
+  border: 1px solid var(--border-3);
+  width: 28px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+
+/* Concept callout — print-safe (border + label, NOT only background) */
+.concept-box {
+  position: relative;
+  border-left: 3px solid var(--fg);
+  background: var(--surface);
+  padding: 16px 20px 14px 20px;
+  margin: 20px 0 22px 0;
+  page-break-inside: avoid;
+  border-radius: 0 4px 4px 0;
+}
+.concept-box-label {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--fg); margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border-2);
+}
+.concept-box p { color: var(--fg); margin-bottom: 8px; }
+.concept-box p:last-child { margin-bottom: 0; }
+.concept-box ul { margin: 4px 0 0 0; padding-left: 20px; }
+.concept-box ul li { margin-bottom: 4px; color: var(--fg); }
+.concept-box ul li::before { color: var(--fg); }
+
+/* Quote */
+.quote {
+  border-left: 2px solid var(--fg);
+  padding: 12px 0 12px 20px; margin: 20px 0;
+}
+.quote p {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 16px; color: var(--fg); line-height: 1.6; margin-bottom: 0;
+}
+
+/* Code block */
+.code-block {
+  background: var(--surface); border: 1px solid var(--border-2); border-radius: 4px;
+  padding: 14px 18px; margin: 16px 0 20px 0; page-break-inside: avoid;
+}
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg-3); margin-bottom: 6px; display: block;
+}
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px; line-height: 1.6; color: var(--fg);
+  white-space: pre-wrap; word-wrap: break-word;
+}
+
+/* Table — print-safe (top double rule, no bg-only header) */
+.comparison { margin: 20px 0; page-break-inside: avoid; }
+.comparison table { width: 100%; border-collapse: collapse; }
+.comparison th {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: var(--fg); text-align: left;
+  padding: 10px 14px 8px;
+  border-top: 2px solid var(--fg); border-bottom: 1px solid var(--fg);
+}
+.comparison td {
+  font-size: 14px; padding: 10px 14px;
+  border-bottom: 1px solid var(--border-2);
+  color: var(--fg-2); vertical-align: top;
+}
+.comparison td:first-child { font-weight: 600; color: var(--fg); }
+.comparison tbody tr:last-child td { border-bottom: 2px solid var(--fg); }
+
+hr { border: 0; border-top: 1px solid var(--border-2); margin: 28px 0; }
+
+/* Footer */
+.page-footer {
+  padding: 18px 56px 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; letter-spacing: 0.04em; color: var(--fg-3);
+}
+
+/* Print hardening: all accent strokes degrade to black for B&W copies */
+@media print {
+  .page { box-shadow: none; margin: 0; max-width: none; }
+  .chapter, .concept-box, .comparison, .code-block { page-break-inside: avoid; }
+  .toc-number, .chapter-number, .cover-eyebrow,
+  .cover-meta-label, .code-label, .concept-box-label { color: black !important; }
+  .chapter ul li::before { color: black !important; }
+  .chapter ol.numbered li::before { color: black !important; border-color: black !important; }
+  .concept-box { border-left-color: black !important; }
+  .quote { border-left-color: black !important; }
+  .comparison th { border-top-color: black !important; border-bottom-color: black !important; }
+  .comparison tbody tr:last-child td { border-bottom-color: black !important; }
+  .chapter h2 { border-bottom-color: black !important; }
+  .toc h2 { border-bottom-color: black !important; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="cover">
+      <div class="cover-eyebrow">KNOWLEVER · 知识手册</div>
+      <h1>优势结构与骨架跃迁</h1><p class="cover-subtitle">concept / draft — KnowLever 7-stage pipeline auto-compiled.</p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">作者</span>
+          <span class="cover-meta-value">KnowLever</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">日期</span>
+          <span class="cover-meta-value">2026-05-04</span>
+        </div>
+        <div class="cover-meta-item">
+          <span class="cover-meta-label">版本</span>
+          <span class="cover-meta-value">v0.7</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc">
+      <h2>目录</h2>
+      <ol class="toc-list">
+        <li class="toc-item">
+          <span class="toc-number">01</span>
+          <span class="toc-title">定义</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">02</span>
+          <span class="toc-title">解决什么问题</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">03</span>
+          <span class="toc-title">工作原理</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">04</span>
+          <span class="toc-title">关键公式与方法</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">05</span>
+          <span class="toc-title">典型应用</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">06</span>
+          <span class="toc-title">与其他概念的对比</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">07</span>
+          <span class="toc-title">常见误区</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">08</span>
+          <span class="toc-title">关联知识</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">09</span>
+          <span class="toc-title">待探讨</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">10</span>
+          <span class="toc-title">来源</span>
+          <span class="toc-dots"></span>
+        </li>
+        <li class="toc-item">
+          <span class="toc-number">11</span>
+          <span class="toc-title">图示</span>
+          <span class="toc-dots"></span>
+        </li>
+      </ol>
+    </div>
+    <div class="content">
+      <section class="chapter" id="chapter-1">
+        <div class="chapter-number">01</div>
+        <h2>定义</h2>
+<h3>优势结构的定义</h3>
+<p>优势结构（Privileged Structure）是指具有不同药理活性的药物分子之间所共有的结构片段。这些结构片段之所以被称为&quot;优势&quot;，是因为它们能够在多种不同类型的生物靶点上表现出活性，或者能够成功地转化为多种具有不同治疗作用的药物分子。</p>
+<p>优势结构的核心特征是<strong>结构通用性</strong>和<strong>生物活性多样性</strong>。一个结构片段能够成为优势结构，通常需要满足以下条件：</p>
+<ol class="numbered"><li><strong>跨靶点活性</strong>：该结构片段在针对不同靶点的药物分子中反复出现</li><li><strong>可修饰性强</strong>：该结构上存在多个可供化学修饰的位置</li><li><strong>药代动力学友好</strong>：该结构本身具有良好的溶解性和代谢稳定性</li><li><strong>合成可行性</strong>：该结构可以通过常规有机合成方法制备</li></ol>
+<h3>骨架跃迁的定义</h3>
+<p>骨架跃迁（Scaffold Hopping）是一种药物分子设计策略，指从已知的活性分子结构出发，通过变换分子的母核结构（即骨架），从而获得具有相同或相似生物活性但结构类型全新的分子的过程。</p>
+<p>骨架跃迁的目的是突破专利限制、开发具有自主知识产权的新药，以及寻找具有更好药代动力学特性的候选化合物。成功的骨架跃迁需要在保持关键药效团相对位置不变的前提下，实现母核结构的创新性变换。</p>
+      </section>
+
+      <section class="chapter" id="chapter-2">
+        <div class="chapter-number">02</div>
+        <h2>解决什么问题</h2>
+<h3>药物发现中的核心挑战</h3>
+<p>在新药研发过程中，先导化合物的优化是一个关键环节。药物化学家面临的主要挑战包括：</p>
+<ol class="numbered"><li><strong>结构新颖性不足</strong>：原始先导化合物的结构可能已被专利保护，需要开发新的结构类型</li><li><strong>药代动力学问题</strong>：先导化合物可能存在代谢过快、渗透性差、生物利用度低等问题</li><li><strong>选择性不足</strong>：化合物可能对多个靶点产生作用，导致不良反应</li><li><strong>毒性问题</strong>：某些结构类型可能具有难以克服的毒副作用</li></ol>
+<h3>优势结构解决的具体问题</h3>
+<p>优势结构概念的提出，主要是为了解决<strong>先导化合物优化过程中命中率低</strong>的问题。传统方法中，药物化学家通常针对特定靶点进行随机筛选或基于结构的理性设计，效率较低。</p>
+<p>通过识别和利用优势结构，药物化学家可以：</p>
+<ul><li><strong>提高优化效率</strong>：以已知的优势结构为起点，有更高的概率获得活性化合物</li><li><strong>增加成功可能性</strong>：优势结构在多个药物中的成功应用提供了结构-活性关系的经验</li><li><strong>扩展化学空间</strong>：为同一靶点或相关靶点寻找更多候选化合物</li></ul>
+<h3>骨架跃迁解决的具体问题</h3>
+<p>骨架跃迁策略主要解决以下问题：</p>
+<ul><li><strong>专利规避</strong>：通过改变母核结构，开发具有自主知识产权的药物</li><li><strong>改善药代动力学</strong>：不同的母核可能具有不同的代谢途径和稳定性</li><li><strong>降低毒副作用</strong>：某些母核结构可能与特定的毒副作用相关，骨架跃迁可以避免这些问题</li><li><strong>发现新作用机制</strong>：新的骨架可能与靶点产生不同的结合模式</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-3">
+        <div class="chapter-number">03</div>
+        <h2>工作原理</h2>
+<h3>优势结构的作用机制</h3>
+<h4>结构基础</h4>
+<p>优势结构之所以能够在不同的药物分子中发挥作用，主要基于以下结构特征：</p>
+<div class="code-block"><pre>┌─────────────────────────────────────────────────────────────┐
+│                      优势结构示意图                          │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│    ┌──────────┐                                             │
+│    │  核心骨架  │ ← 保守区域，保持三维构象                    │
+│    └────┬─────┘                                             │
+│         │                                                   │
+│    ┌────┴─────┐                                             │
+│    │  药效团   │ ← 可变区域，决定靶点选择性                    │
+│    └────┬─────┘                                             │
+│         │                                                   │
+│    ┌────┴─────┐                                             │
+│    │  连接基团  │ ← 连接区域，影响药代动力学                    │
+│    └──────────┘                                             │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘</pre></div>
+<h4>生物活性机制</h4>
+<p>优势结构发挥作用的生物学机制通常涉及以下几个方面：</p>
+<ol class="numbered"><li><strong>构象稳定性</strong>：优势结构通常具有刚性的环系，能够保持特定的三维构象，有利于与靶点的关键氨基酸残基形成稳定的相互作用</li></ol>
+<ol class="numbered"><li><strong>疏水包埋</strong>：许多优势结构富含芳香环或脂溶性基团，能够与靶点的疏水口袋发生范德华相互作用</li></ol>
+<ol class="numbered"><li><strong>氢键形成</strong>：优势结构上可能含有供氢或受氢的基团，能够与靶点形成方向性的氢键</li></ol>
+<ol class="numbered"><li><strong>水分子替代</strong>：某些优势结构能够模拟结合位点中的水分子，优化结合自由能</li></ol>
+<h3>骨架跃迁的实现方法</h3>
+<h4>常用策略</h4>
+<ol class="numbered"><li><strong>环系变换</strong>：将一个环系替换为大小、形状或电子性质相似的另一个环系</li></ol>
+<ol class="numbered"><li><strong>生物电子等排替换</strong>：使用电子等排体替换母核中的原子或基团</li></ol>
+<ol class="numbered"><li><strong>构象限制</strong>：通过引入桥连或环化，将柔性链转化为刚性环系</li></ol>
+<ol class="numbered"><li><strong>线性化</strong>：将复杂环系开环或简化为线性结构</li></ol>
+<h4>操作流程</h4>
+<div class="code-block"><pre>骨架跃迁操作流程
+
+    已知活性化合物
+          │
+          ▼
+    ┌─────────────┐
+    │  识别药效团  │ ← 确定保持的关键相互作用基团
+    └──────┬──────┘
+           │
+           ▼
+    ┌─────────────┐
+    │  分析母核特征 │ ← 评估母核的大小、电子性质、极性等
+    └──────┬──────┘
+           │
+           ▼
+    ┌─────────────┐
+    │  设计替代骨架 │ ← 根据相似性原则设计新骨架
+    └──────┬──────┘
+           │
+           ▼
+    ┌─────────────┐
+    │  合成新化合物 │ ← 保持药效团相对位置
+    └──────┬──────┘
+           │
+           ▼
+    ┌─────────────┐
+    │  活性测试    │ ← 验证骨架跃迁是否成功
+    └─────────────┘</pre></div>
+      </section>
+
+      <section class="chapter" id="chapter-4">
+        <div class="chapter-number">04</div>
+        <h2>关键公式与方法</h2>
+<h3>优势结构识别方法</h3>
+<h4>结构相似性度量</h4>
+<p>药物化学中常用的结构相似性计算方法包括：</p>
+<p><strong>1. 塔尼莫托系数（Tanimoto Coefficient）</strong></p>
+<p>$$T_c = \frac{c}{a + b - c}$$</p>
+<p>其中：</p>
+<ul><li>$a$：化合物A的指纹位点数</li><li>$b$：化合物B的指纹位点数</li><li>$c$：化合物A和B共同拥有的指纹位点数</li></ul>
+<p><strong>2. 基于分子指纹的相似性</strong></p>
+<p>$$Similarity_{MACCS} = \frac{M_{AB}}{M_A + M_B - M_{AB}}$$</p>
+<p>其中 $M_{AB}$ 为两个分子共同的MACCS指纹数量。</p>
+<h3>骨架跃迁的评估方法</h3>
+<h4>母核相似性度量</h4>
+<p>骨架跃迁成功与否通常通过以下指标评估：</p>
+<p><strong>1. 药效团重叠率</strong></p>
+<p>$$Overlap_{pharmacophore} = \frac{N_{common}}{N_{total}} \times 100\%$$</p>
+<p>其中 $N_{common}$ 为药效团元素重叠的数量，$N_{total}$ 为总药效团元素数量。</p>
+<p><strong>2. 三维构象相似性</strong></p>
+<p>使用RMSD（均方根偏差）评估：</p>
+<p>$$RMSD = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(r_i - r_i')^2}$$</p>
+<p>其中 $r_i$ 和 $r_i'$ 分别为参考分子和跃迁分子的原子坐标。</p>
+      </section>
+
+      <section class="chapter" id="chapter-5">
+        <div class="chapter-number">05</div>
+        <h2>典型应用</h2>
+<h3>苯并卓环——经典优势结构实例</h3>
+<p>苯并卓环（Benzodiazepine）是一个经典的药物化学优势结构实例。在不同治疗领域的药物分子中均发现了这一结构：</p>
+<h4>实例1：地西泮（Diazepam）</h4>
+<div class="code-block"><pre>药物类型：镇静催眠药
+作用靶点：GABA_A受体
+结构特点：1,4-苯并二氮杂䓬环
+临床应用：抗焦虑、镇静催眠、抗癫痫</pre></div>
+<h4>实例2：地伐西派（Divaplon）</h4>
+<div class="code-block"><pre>药物类型：神经性疼痛治疗药
+作用靶点：GABA_A受体
+结构特点：含苯并卓环母核
+临床应用：镇痛、抗焦虑</pre></div>
+<h4>实例3：考尼伐坦（Conivaptan）</h4>
+<div class="code-block"><pre>药物类型：利尿药
+作用靶点：V1a/V2加压素受体
+结构特点：含苯并卓环结构片段
+临床应用：低钠血症、抗利尿激素分泌不当综合征</pre></div>
+<p><strong>共同特征分析</strong>：</p>
+<div class="comparison"><table><thead><tr><th>药物</th><th>治疗领域</th><th>靶点类型</th><th>苯并卓环的作用</th></tr></thead><tbody><tr><td>地西泮</td><td>中枢神经系统</td><td>GABA受体</td><td>保持受体结合构象</td></tr><tr><td>地伐西派</td><td>镇痛</td><td>GABA受体</td><td>维持活性必需的刚性和方向性</td></tr><tr><td>考尼伐坦</td><td>内分泌</td><td>肽受体</td><td>提供疏水相互作用表面</td></tr></tbody></table></div>
+<h3>骨架跃迁成功案例</h3>
+<h4>案例：西汀类抗抑郁药</h4>
+<p>从选择性5-羟色胺再摄取抑制剂（SSRI）的发展可以看出骨架跃迁的应用：</p>
+<p><strong>氟西汀（Fluoxetine）</strong>：含苯氧基结构 <strong>帕罗西汀（Paroxetine）</strong>：含哌啶环结构 <strong>舍曲林（Sertraline）</strong>：含四氢萘结构</p>
+<p>虽然母核结构不同，但都保持了相同的关键药效团特征和作用机制。</p>
+      </section>
+
+      <section class="chapter" id="chapter-6">
+        <div class="chapter-number">06</div>
+        <h2>与其他概念的对比</h2>
+<h3>优势结构 vs 药效团</h3>
+<div class="comparison"><table><thead><tr><th>特征</th><th>优势结构</th><th>药效团</th></tr></thead><tbody><tr><td>定义</td><td>跨靶点共有的结构片段</td><td>与靶点相互作用的功能基团组合</td></tr><tr><td>关注点</td><td>结构新颖性</td><td>空间排列</td></tr><tr><td>应用范围</td><td>多靶点药物发现</td><td>单靶点优化</td></tr><tr><td>维度</td><td>二维结构</td><td>三维构象</td></tr></tbody></table></div>
+<h3>骨架跃迁 vs 生物电子等排</h3>
+<div class="comparison"><table><thead><tr><th>特征</th><th>骨架跃迁</th><th>生物电子等排</th></tr></thead><tbody><tr><td>变换范围</td><td>母核结构</td><td>原子或基团</td></tr><tr><td>变化程度</td><td>较大</td><td>较小</td></tr><tr><td>活性保持</td><td>需重新验证</td><td>通常可预测</td></tr><tr><td>目的</td><td>专利突破</td><td>活性优化</td></tr></tbody></table></div>
+<h3>优势结构 vs 前药设计</h3>
+<div class="comparison"><table><thead><tr><th>特征</th><th>优势结构</th><th>前药设计</th></tr></thead><tbody><tr><td>原理</td><td>结构片段的普遍适用性</td><td>体外无活性/体内活化</td></tr><tr><td>优化重点</td><td>活性和选择性</td><td>药代动力学</td></tr><tr><td>应用阶段</td><td>先导化合物发现</td><td>候选化合物优化</td></tr></tbody></table></div>
+      </section>
+
+      <section class="chapter" id="chapter-7">
+        <div class="chapter-number">07</div>
+        <h2>常见误区</h2>
+<h3>关于优势结构的误区</h3>
+<p><strong>误区1：优势结构是万能的</strong></p>
+<p>实际情况：优势结构虽然具有跨靶点活性，但并非在所有靶点上都有效。应用优势结构时仍需进行系统的结构-活性关系研究。</p>
+<p><strong>误区2：只要含有优势结构的药物都具有活性</strong></p>
+<p>实际情况：优势结构需要与正确的取代基和药效团配置相结合才能发挥作用。孤立的优势结构片段不一定具有生物活性。</p>
+<p><strong>误区3：优势结构可以完全替代理性设计</strong></p>
+<p>实际情况：优势结构是药物设计的辅助工具，而非替代方法。成功的药物研发需要结合多种策略。</p>
+<h3>关于骨架跃迁的误区</h3>
+<p><strong>误区1：骨架跃迁一定能保持活性</strong></p>
+<p>实际情况：骨架跃迁可能破坏关键的空间取向，导致活性显著下降甚至丧失。</p>
+<p><strong>误区2：只要改变母核就是骨架跃迁</strong></p>
+<p>实际情况：骨架跃迁强调保持药效团的相对位置，简单的基团替换不等同于骨架跃迁。</p>
+<p><strong>误区3：骨架跃迁后的化合物一定具有专利新颖性</strong></p>
+<p>实际情况：需要评估新结构是否真正具有新颖性和非显而易见性。</p>
+      </section>
+
+      <section class="chapter" id="chapter-8">
+        <div class="chapter-number">08</div>
+        <h2>关联知识</h2>
+<h3>相关概念</h3>
+<ul><li>[[concept-lead-compound-optimization]] — 先导化合物优化的整体策略，优势结构和骨架跃迁是其重要组成部分</li><li>[[concept-prodrug-design]] — 前药设计，与骨架跃迁同为药物化学修饰方法</li><li>[[concept-gaba-receptor]] — GABA受体，作为苯并卓环优势结构的重要作用靶点</li></ul>
+<h3>相关实体</h3>
+<ul><li>[[entity-diazepam]] — 地西泮，含苯并卓环优势结构的镇静催眠药</li><li>[[entity-estazolam]] — 艾司唑仑，三唑环修饰的苯二氮䓬类药物</li></ul>
+<h3>相关来源</h3>
+<ul><li>[[src-20260504-ch05-第五章-镇静催眠药和抗癫痫药]] — 本概念的主要知识来源</li></ul>
+      </section>
+
+      <section class="chapter" id="chapter-9">
+        <div class="chapter-number">09</div>
+        <h2>待探讨</h2>
+<ol class="numbered"><li><strong>新兴优势结构的发现方法</strong>：随着AI和机器学习在药物设计中的应用，是否有更系统的方法来识别和预测优势结构？</li></ol>
+<ol class="numbered"><li><strong>骨架跃迁的成功率提升</strong>：如何利用计算化学方法更准确地预测骨架跃迁后化合物的活性？</li></ol>
+<ol class="numbered"><li><strong>多靶点药物设计</strong>：优势结构概念是否可以扩展到多靶点药物的设计中？</li></ol>
+<ol class="numbered"><li><strong>骨架跃迁的局限性</strong>：对于某些靶点（如蛋白-蛋白相互作用界面），骨架跃迁策略是否仍然适用？</li></ol>
+<hr>
+      </section>
+
+      <section class="chapter" id="chapter-10">
+        <div class="chapter-number">10</div>
+        <h2>来源</h2>
+<p>[^1]: 2025版药物化学（合集），第五章 镇静催眠药和抗癫痫药</p>
+<p>&lt;div align=&quot;right&quot; style=&quot;opacity: 0.5; font-size: 0.8em;&quot;&gt;✨ &lt;i&gt;Compiled by MiniMax-M2.7-highspeed&lt;/i&gt;&lt;/div&gt;</p>
+      </section>
+
+      <section class="chapter" id="chapter-11">
+        <div class="chapter-number">11</div>
+        <h2>图示</h2>
+<div class="code-block"><span class="code-label">MERMAID</span><pre>mindmap
+  root((先导化合物&lt;br/&gt;优化方法))
+    优化目的
+      提高选择性&lt;br/&gt;特异性
+      增强活性强度
+      提高代谢稳定性
+      改善药动学
+    优势结构&lt;br/&gt;Privileged Structure
+      定义&lt;br/&gt;不同药理活性药物&lt;br/&gt;共有的结构片段
+      示例&lt;br/&gt;苯并卓环&lt;br/&gt;地西泮+地伐西派&lt;br/&gt;+考尼伐坦
+    骨架跃迁&lt;br/&gt;Scaffold Hopping
+      定义&lt;br/&gt;变换母核结构&lt;br/&gt;获得新结构类型
+      方法&lt;br/&gt;环替代&lt;br/&gt;电子等排&lt;br/&gt;链环转换
+    结构修饰&lt;br/&gt;基团变换
+      苯巴比妥&lt;br/&gt;→硫喷妥</pre></div>
+<div class="quote"><p>先导化合物优化方法思维导图</p></div>
+      </section>
+    </div>
+    <div class="page-footer">
+      <span>优势结构与骨架跃迁</span>
+      <span>Generated by PolarDesign · polar-soft</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -35,7 +35,7 @@
     {
       "id": "polardesign.design.preview",
       "service_name": "polardesign-preview",
-      "description": "实时预览服务 — 将 HTML 工件托管在本地 HTTP 服务（默认 7700 端口），支持热更新和 Gallery 索引页",
+      "description": "实时预览服务 — 工件写入 gallery/.preview，由 PolarProcess 托管 HTTP 进程、PolarPort 分配 preferred 7700，支持热更新和 Gallery 索引页",
       "transport": "skill",
       "tool_name": "design_preview",
       "idempotent": false,

@@ -2,7 +2,7 @@
   "name": "PolarDesign",
   "_meta": {
     "schema_version": "1.0",
-    "last_synced_at": "2026-06-10T00:00:00+08:00"
+    "last_synced_at": "2026-07-16T08:54:00+08:00"
   },
   "description": "Polarisor 生态的视觉质量层 — Design-as-a-Service 工具包。为 Agent 提供设计系统解析、工件生成、Anti-AI-Slop 质检和实时预览能力。覆盖网页/PPT/PDF/海报全格式。",
   "tier": "lib",
@@ -119,14 +119,37 @@
         {
           "name": "预览服务",
           "description": "design_preview(html) → 本地 URL，支持热更新",
-          "status": "planned",
-          "test_status": "passed"
+          "status": "done",
+          "test_status": "passed",
+          "behavior": [
+            "预览 HTTP 服务作为独立前台进程运行，由 PolarProcess 管理生命周期",
+            "监听端口由 Start/start.sh 向 PolarPort 申领 preferred 7700",
+            "提供 /health 健康端点并从 gallery/.preview 读取工件",
+            "库调用只写入预览工件，不在调用方进程内启动监听器"
+          ],
+          "evidence": [
+            {
+              "date": "2026-07-16",
+              "description": "npm test：5 个测试文件、28 项测试全部通过，含独立 server 与 launcher 治理回归测试"
+            },
+            {
+              "date": "2026-07-16",
+              "description": "npm run build 通过；polar-runtime-governance 项目审计 exit 0"
+            },
+            {
+              "date": "2026-07-16",
+              "description": "PolarProcess 注册 polardesign-preview：status=stopped、pid=null、auto_start=false；PolarPort 无 active 记录且 7700 无监听器"
+            }
+          ]
         },
         {
           "name": "Demo Gallery",
           "description": "所有设计系统 × Skill 组合的预渲染 Demo 索引",
           "status": "planned",
-          "test_status": "passed"
+          "test_status": "not_tested",
+          "behavior": [
+            "预览服务索引页按文件系统中的 HTML 工件生成列表"
+          ]
         }
       ]
     }
@@ -138,7 +161,15 @@
       "role": "参考库：设计系统/Skill/Craft 规则的上游来源"
     }
   ],
-  "service_management": null,
+  "service_management": {
+    "install_command": "npm ci && npm run build",
+    "start_command": "bash Start/start.sh",
+    "restart_command": "bash Start/start.sh",
+    "health_endpoint": "http://127.0.0.1:7700/health",
+    "preferred_port": 7700,
+    "service_id": "polardesign-preview",
+    "auto_start": false
+  },
   "downstream": [
     {
       "name": "PolarClaw",
@@ -156,5 +187,10 @@
       "name": "KnowLever",
       "role": "Wiki 站点 (R2.1) + 知识手册 PDF (R2.3) 双链路消费方"
     }
-  ]
+  ],
+  "contacts": {
+    "owner": "mac",
+    "last_updated": "2026-07-16",
+    "updated_by": "codex"
+  }
 }

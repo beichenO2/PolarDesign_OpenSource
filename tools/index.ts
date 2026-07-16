@@ -8,4 +8,10 @@
 export { designResolve, toolDefinition as resolveToolDef } from './resolve.js';
 export { designCritique, toolDefinition as critiqueToolDef } from './critique.js';
 export { designGenerate, postProcess, toolDefinition as generateToolDef } from './generate.js';
-export { startPreviewServer, addPreview, toolDefinition as previewToolDef } from './preview.js';
+export {
+  startPreviewServer,
+  addPreview,
+  writePreviewArtifact,
+  toolDefinition as previewToolDef,
+} from './preview.js';
+export { createPreviewServer } from './preview-server.js';
